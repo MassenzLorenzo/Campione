@@ -1,0 +1,36 @@
+name: Bug
+description: Qualcosa non funziona come dovrebbe
+title: "Bug · "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: cosa
+    attributes:
+      label: Cosa succede
+      description: Cosa hai fatto, cosa ti aspettavi, cosa è successo
+    validations:
+      required: true
+  - type: textarea
+    id: riprodurre
+    attributes:
+      label: Come riprodurlo
+      value: |
+        1.
+        2.
+    validations:
+      required: true
+  - type: input
+    id: dove
+    attributes:
+      label: Dove
+      description: Link all'anteprima o "in locale", step del flusso
+  - type: dropdown
+    id: gravita
+    attributes:
+      label: Gravità
+      options:
+        - Blocca la demo
+        - Fastidioso ma si aggira
+        - Cosmetico
+    validations:
+      required: true

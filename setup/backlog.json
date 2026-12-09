@@ -1,0 +1,980 @@
+{
+  "_info": "Backlog del prototipo di Campione. Ogni voce diventa una issue GitHub con il prompt per Claude Code. Le dipendenze puntano ad altri id: lo script crea le issue nell'ordine giusto e sostituisce gli id con i numeri #N.",
+  "sprints": [
+    {
+      "n": 1,
+      "title": "Sprint 1 · Fondamenta e motore",
+      "goal": "Lo scheletro dell'app è online e il motore risponde a \"Lo compreresti?\" per un prodotto, da riga di comando."
+    },
+    {
+      "n": 2,
+      "title": "Sprint 2 · Dal prodotto alla risposta",
+      "goal": "Un utente descrive il prodotto, sceglie il target e vede le percentuali sì/forse/no con l'indice di affidabilità."
+    },
+    {
+      "n": 3,
+      "title": "Sprint 3 · Prezzo e margini",
+      "goal": "Il percorso include il pricing per fascia d'età e la preview dei margini con banda d'errore; prima validazione del motore."
+    },
+    {
+      "n": 4,
+      "title": "Sprint 4 · Decidere e chiudere il ciclo",
+      "goal": "Review con verdetto e scenari a confronto, persone vere e vendite inserite a mano, demo a 3 persone esterne."
+    }
+  ],
+  "issues": [
+    {
+      "id": "INF-01",
+      "title": "Crea il monorepo con apps/web, apps/api e docs",
+      "sprint": 1,
+      "priority": "P0",
+      "size": "S",
+      "step": "Fondamenta",
+      "area": "infra",
+      "type": "infra",
+      "good_first": false,
+      "depends": [],
+      "context": "Tutto il codice vive in un solo repo, così chi entra o esce dal team trova tutto in un posto. Struttura descritta in docs/architettura.md.",
+      "todo": [
+        "Cartelle apps/web (Next.js + TypeScript), apps/api (FastAPI, Python 3.12, uv), docs/",
+        "File .env.example per web e api, .gitignore, .editorconfig",
+        "README con i comandi per avviare tutto in locale in meno di 10 minuti",
+        "Docker Compose con Postgres locale"
+      ],
+      "done": [
+        "Un nuovo membro clona il repo e avvia web + api + db seguendo solo il README",
+        "GET /health dell'api risponde 200 e la home web la chiama"
+      ],
+      "prompt": "Crea la struttura del monorepo descritta in docs/architettura.md e nell'ADR 0001: apps/web con Next.js (App Router, TypeScript strict, Tailwind, shadcn/ui), apps/api con FastAPI su Python 3.12 gestito con uv, docker-compose.yml con Postgres 16 per lo sviluppo locale, .env.example per web e api, .gitignore ed .editorconfig. Aggiungi GET /health nell'api e fai mostrare il suo stato nella home del web. Aggiorna la sezione Comandi di CLAUDE.md e il README con i comandi per avviare tutto in locale da zero, e verificali eseguendoli."
+    },
+    {
+      "id": "INF-02",
+      "title": "CI su GitHub Actions: lint, tipi, test e build",
+      "sprint": 1,
+      "priority": "P0",
+      "size": "S",
+      "step": "Fondamenta",
+      "area": "infra",
+      "type": "infra",
+      "good_first": true,
+      "depends": [
+        "INF-01"
+      ],
+      "context": "Con persone che entrano ed escono, la CI è la rete di sicurezza: nessuna PR entra se rompe qualcosa.",
+      "todo": [
+        "Job api: ruff, mypy (base), pytest",
+        "Job web: eslint, tsc --noEmit, next build",
+        "Regola di protezione su main: CI verde + 1 review"
+      ],
+      "done": [
+        "Una PR con un errore di lint viene bloccata",
+        "La CI completa gira in meno di 5 minuti"
+      ],
+      "prompt": "Crea .github/workflows/ci.yml con due job, su pull request e su push a main: api (uv sync, ruff check, ruff format --check, mypy su apps/api, pytest) e web (npm ci, eslint, tsc --noEmit, next build). Usa la cache delle dipendenze. Aggiungi almeno un test pytest su /health, così il job ha qualcosa da eseguire. Nel README spiega come lanciare gli stessi controlli in locale."
+    },
+    {
+      "id": "INF-03",
+      "title": "Database Postgres in UE, migrazioni e schema iniziale",
+      "sprint": 1,
+      "priority": "P0",
+      "size": "M",
+      "step": "Fondamenta",
+      "area": "backend",
+      "type": "infra",
+      "good_first": false,
+      "depends": [
+        "INF-01"
+      ],
+      "context": "Vincolo: dati in UE e budget quasi zero. Va bene un Postgres gestito con piano gratuito in regione europea.",
+      "todo": [
+        "Scegliere il provider (Neon o Supabase, regione UE) e annotarlo in un ADR",
+        "SQLAlchemy 2 + Alembic",
+        "Tabelle: test, prodotto, target, run_simulazione, risposta_simulata, risultato, scenario",
+        "Seed con un prodotto demo"
+      ],
+      "done": [
+        "alembic upgrade head crea lo schema da zero, sia in locale sia in remoto",
+        "Schema documentato in docs/architettura.md"
+      ],
+      "prompt": "Configura SQLAlchemy 2 (stile tipizzato) e Alembic in apps/api/db. Crea i modelli e la prima migrazione per le tabelle elencate in docs/architettura.md, con chiavi, indici e timestamp. Aggiungi uno script di seed con un prodotto demo. La connessione arriva da DATABASE_URL. Scrivi un ADR breve in docs/decisions sulla scelta tra Neon e Supabase (regione UE, piano gratuito) con pro e contro, lasciando la decisione finale a Lorenzo."
+    },
+    {
+      "id": "INF-04",
+      "title": "Deploy di anteprima: web su Vercel, api su Railway (regione UE)",
+      "sprint": 1,
+      "priority": "P0",
+      "size": "M",
+      "step": "Fondamenta",
+      "area": "infra",
+      "type": "infra",
+      "good_first": false,
+      "depends": [
+        "INF-01",
+        "INF-03"
+      ],
+      "context": "Ogni PR deve avere un link da aprire: serve alla review e alla demo del venerdì.",
+      "todo": [
+        "Progetto Vercel collegato a apps/web con anteprima per PR",
+        "Servizio Railway per apps/api in regione UE, con healthcheck",
+        "Variabili d'ambiente nei due servizi, niente segreti nel repo"
+      ],
+      "done": [
+        "Ogni PR mostra un link di anteprima funzionante",
+        "main è sempre online su un URL fisso"
+      ],
+      "prompt": "Prepara il deploy: configura apps/web per Vercel (root directory apps/web, variabile NEXT_PUBLIC_API_URL) e apps/api per Railway (Dockerfile, avvio con uvicorn, healthcheck su /health, migrazioni Alembic all'avvio). Configura CORS nell'api per il dominio Vercel e le anteprime delle PR. Non creare account e non scrivere segreti: elenca in docs/deploy.md i passi manuali da fare sulle dashboard di Vercel e Railway, regione UE inclusa."
+    },
+    {
+      "id": "DES-01",
+      "title": "Design system minimo e pagine statiche degli step 1–5 e 7",
+      "sprint": 1,
+      "priority": "P0",
+      "size": "M",
+      "step": "Fondamenta",
+      "area": "frontend",
+      "type": "design",
+      "good_first": false,
+      "depends": [],
+      "context": "Base: flusso finale del Crazy 8 (schede B1, B2, C5, C6, D6, B7 in docs/flusso-utente.pdf). Si disegna direttamente in codice con Claude Code. Il rischio segnalato nel business plan è sembrare l'ennesimo tool di previsione: il test del prodotto nuovo deve essere evidente fin dalla prima schermata.",
+      "todo": [
+        "Token di colori, tipografia e spaziature",
+        "Componenti: Stepper con le 4 fasi, CardRisultato, BadgeAffidabilita, GraficoConBanda",
+        "Pagine statiche con dati finti per gli step 1, 2, 3, 4, 5 e 7",
+        "Testi in italiano, tono semplice"
+      ],
+      "done": [
+        "Lorenzo approva le pagine nell'anteprima della PR",
+        "Le issue UI degli step riusano questi componenti"
+      ],
+      "prompt": "Leggi docs/flusso-utente.md e guarda i disegni in docs/flusso-utente.pdf: il flusso finale in 8 step e le schede vincenti B1, B2, C5, C6, D6, B7. In apps/web crea un mini design system (colori, tipografia e spaziature come token Tailwind) e questi componenti riusabili: Stepper con le 4 fasi Prepara, Simula, Verifica, Decidi; CardRisultato; BadgeAffidabilita; GraficoConBanda (Recharts) con banda d'errore. Poi crea le pagine statiche con dati finti per gli step 1, 2, 3, 4, 5 e 7, alla rotta /demo/step/[n]. Testi in italiano, semplici. Il test di un prodotto nuovo deve essere chiaro fin dalla prima schermata."
+    },
+    {
+      "id": "RIC-01",
+      "title": "Studiare il metodo SSR di PyMC Labs e decidere come adattarlo all'italiano",
+      "sprint": 1,
+      "priority": "P0",
+      "size": "S",
+      "step": "Motore",
+      "area": "motore",
+      "type": "ricerca",
+      "good_first": true,
+      "depends": [],
+      "context": "Il metodo più validato chiede al cliente simulato un commento scritto e lo converte in voto confrontandolo con frasi di riferimento (Semantic Similarity Rating). L'implementazione di PyMC Labs è open source con licenza Apache 2.0.",
+      "todo": [
+        "Leggere paper e repo, provare l'esempio",
+        "Scrivere le frasi di riferimento in italiano per i 5 livelli di intenzione d'acquisto",
+        "Scegliere il modello di embedding multilingue",
+        "ADR: cosa riusiamo, cosa cambiamo, come mappiamo 1–5 in sì/forse/no"
+      ],
+      "done": [
+        "ADR in docs/decisions con le scelte e i motivi",
+        "Notebook con un esempio funzionante su un prodotto italiano"
+      ],
+      "prompt": "Studia il metodo SSR (Semantic Similarity Rating) di PyMC Labs: il paper \"LLMs Reproduce Human Purchase Intent via Semantic Similarity Elicitation of Likert Ratings\" e il repo open source di pymc-labs che lo implementa (licenza Apache 2.0). Crea apps/api/notebooks/ssr_italiano.ipynb che lo applica a un prodotto italiano di esempio, con 5 frasi di riferimento in italiano per i livelli 1–5 di intenzione d'acquisto e un modello di embedding multilingue. Scrivi l'ADR docs/decisions/0002-metodo-ssr.md: cosa riusiamo, cosa cambiamo, come mappiamo 1–5 in sì/forse/no, quale modello di embedding e perché. Se non riesci ad accedere al paper o al repo, dimmelo invece di ricostruirli a memoria."
+    },
+    {
+      "id": "MOT-01",
+      "title": "Livello LLM unico: provider configurabile, retry, cache e costo per run",
+      "sprint": 1,
+      "priority": "P0",
+      "size": "M",
+      "step": "Motore",
+      "area": "motore",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "INF-01"
+      ],
+      "context": "Tutte le chiamate ai modelli passano da un solo modulo: possiamo cambiare provider e controllare la spesa, che con budget quasi zero è il rischio principale.",
+      "todo": [
+        "Interfaccia unica per chat ed embedding, provider scelto da variabile d'ambiente",
+        "Retry con backoff, timeout, chiamate in parallelo con limite",
+        "Cache delle risposte (stesso prompt + seed = stessa risposta) per i test",
+        "Registro di token e costo stimato per run"
+      ],
+      "done": [
+        "Cambiare provider richiede solo una variabile d'ambiente",
+        "Ogni run salva costo e numero di chiamate",
+        "Test con provider finto, senza chiamate reali"
+      ],
+      "prompt": "Crea il modulo apps/api/llm: un'interfaccia unica con chat(...) ed embed(testi), e il provider scelto dalla variabile LLM_PROVIDER (almeno un provider reale più uno finto per i test). Aggiungi retry con backoff, timeout, concorrenza limitata con asyncio.Semaphore, cache con chiave hash(prompt, modello, seed) e un registro di token e costo stimato per chiamata, sommabile per run. Nessun altro modulo deve importare direttamente gli SDK dei provider. Test completi con il provider finto, senza chiamate di rete."
+    },
+    {
+      "id": "DAT-01",
+      "title": "Generatore di profili italiani dai dati Istat",
+      "sprint": 1,
+      "priority": "P0",
+      "size": "M",
+      "step": "Motore",
+      "area": "dati",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "INF-01"
+      ],
+      "context": "Il panel simulato deve rispecchiare la popolazione italiana. Dati Istat con licenza CC BY 4.0 (citare la fonte).",
+      "todo": [
+        "Scaricare le distribuzioni per età, sesso, macro-regione, reddito, tipo di famiglia",
+        "Campionamento stratificato di N profili (100 o 200) riproducibile con un seed",
+        "Ogni profilo diventa un breve testo in prima persona da usare nel prompt",
+        "Script in apps/api/data con fonte e data di download"
+      ],
+      "done": [
+        "Con lo stesso seed escono gli stessi profili",
+        "Le quote per età e area del campione sono entro ±3 punti da Istat (test automatico)"
+      ],
+      "prompt": "Crea apps/api/motore/profili.py e uno script in apps/api/data/istat/ che salva in CSV le distribuzioni Istat per età, sesso, macro-regione, reddito e tipo di famiglia, con fonte e data di download (licenza CC BY 4.0, va citata). Se non riesci a scaricare i dati, prepara lo script e un CSV di esempio marcato chiaramente come provvisorio, e dimmelo. La funzione genera_profili(n, seed, target=None) fa un campionamento stratificato riproducibile e trasforma ogni profilo in un breve testo in prima persona da usare nei prompt. Test: stesso seed, stessi profili; quote per età e area entro ±3 punti dalle distribuzioni."
+    },
+    {
+      "id": "MOT-02",
+      "title": "Motore \"Lo compreresti?\": commento scritto → voto → sì/forse/no",
+      "sprint": 1,
+      "priority": "P0",
+      "size": "L",
+      "step": "Motore",
+      "area": "motore",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "MOT-01",
+        "DAT-01",
+        "RIC-01"
+      ],
+      "context": "Il cuore del prodotto. Si chiede un commento scritto e lo si converte in voto, invece di chiedere un numero da 1 a 5. I clienti simulati gradiscono tutto più delle persone vere: il risultato grezzo va sempre mostrato con questo avviso finché non c'è calibrazione.",
+      "todo": [
+        "Funzione pura: (prodotto, profili, seed) → risposte con commento, distribuzione 1–5, classe sì/forse/no",
+        "Aggregati: % sì/forse/no totale e per segmento",
+        "Comando CLI per lanciarlo su un prodotto in JSON",
+        "Test con LLM finto"
+      ],
+      "done": [
+        "Da CLI, un prodotto e 100 profili producono il risultato in meno di 3 minuti",
+        "Ripetuto con lo stesso seed dà lo stesso risultato (grazie alla cache)"
+      ],
+      "prompt": "Implementa apps/api/motore/compreresti.py seguendo l'ADR sul metodo SSR in docs/decisions. Funzione pura: (prodotto, profili, seed) → per ogni profilo un commento scritto generato tramite il modulo llm, la distribuzione 1–5 ottenuta per similarità con le frasi di riferimento e la classe sì/forse/no; più gli aggregati totali e per segmento. Aggiungi un comando CLI (python -m motore.compreresti prodotto.json --n 100 --seed 42) che stampa il risultato. Il motore non importa nulla di FastAPI né del database. Test con il provider finto."
+    },
+    {
+      "id": "VAL-01",
+      "title": "Preparare la validazione con segnali di mercato e 15–20 persone della rete",
+      "sprint": 1,
+      "priority": "P1",
+      "size": "M",
+      "step": "Validazione",
+      "area": "ricerca",
+      "type": "ricerca",
+      "good_first": true,
+      "depends": [],
+      "context": "Il prototipo vale solo se il motore indovina, ma 50 persone vere sono difficili da trovare. La validazione usa due fonti: segnali pubblici su prodotti italiani già lanciati (voto medio e numero di recensioni su Amazon.it o sullo shop del brand, posizione in classifica) e un sondaggio a 15–20 persone della rete del team. Sotto 5 classifiche su 10 coincidenti ci si ferma.",
+      "todo": [
+        "Scegliere 5–8 prodotti food o beauty italiani reali e simili tra loro, con scheda descrittiva",
+        "Raccogliere a mano i segnali pubblici di ogni prodotto, con link e data",
+        "Questionario breve (Google Form) con commento scritto e intenzione d'acquisto, da girare a 15–20 persone"
+      ],
+      "done": [
+        "Segnali raccolti in data/validazione con le fonti",
+        "Questionario provato da 2 persone",
+        "Schede prodotto nel formato di input del motore"
+      ],
+      "prompt": "Prepara la validazione descritta nella issue. Crea data/validazione/README.md con il metodo; un template CSV per i segnali di mercato (prodotto, fonte, url, data, voto_medio, n_recensioni, posizione_classifica); un file JSON per ogni prodotto nel formato di input del motore, con i campi da compilare; e il testo del questionario in data/validazione/questionario.md, che chiede prima un commento libero e poi l'intenzione d'acquisto. Non inventare dati sui prodotti: lascia vuoti i campi che vanno raccolti a mano."
+    },
+    {
+      "id": "APP-01",
+      "title": "Accesso con email e dashboard con l'elenco dei test",
+      "sprint": 2,
+      "priority": "P1",
+      "size": "M",
+      "step": "Cornice app",
+      "area": "frontend",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "INF-03",
+        "INF-04"
+      ],
+      "context": "Schede C1–C3: cornice dell'app, non passaggi del test. Per il prototipo basta un accesso semplice con un provider gestito.",
+      "todo": [
+        "Accesso con link via email (provider gestito, es. Supabase Auth o Clerk)",
+        "Dashboard: elenco test con stato e data, pulsante Nuovo test",
+        "Ogni test appartiene a un utente"
+      ],
+      "done": [
+        "Un utente vede solo i propri test",
+        "Si crea un test e si arriva allo step 1"
+      ],
+      "prompt": "Aggiungi l'accesso con link via email usando un provider gestito. Prima di iniziare proponimi Supabase Auth o Clerk, con pro e contro sul piano gratuito e sui dati in UE. Proteggi le rotte del web e gli endpoint dell'api: ogni test appartiene a un utente. Crea la dashboard con l'elenco dei test (nome del prodotto, step corrente, data) e il pulsante Nuovo test che porta allo step 1."
+    },
+    {
+      "id": "APP-02",
+      "title": "Stepper del percorso con stato salvato e ritorno agli step precedenti",
+      "sprint": 2,
+      "priority": "P0",
+      "size": "M",
+      "step": "Cornice app",
+      "area": "frontend",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "DES-01",
+        "INF-03"
+      ],
+      "context": "Il flusso finale ha 8 step in 4 fasi. L'utente deve poter tornare indietro, cambiare un dato e rilanciare.",
+      "todo": [
+        "Layout con stepper 1–8 e fasi colorate come nel flusso",
+        "Stato del test salvato sul server a ogni step",
+        "Step 6 e 8 visibili ma marcati come \"manuali nel prototipo\""
+      ],
+      "done": [
+        "Ricaricando la pagina si torna allo step giusto con i dati salvati"
+      ],
+      "prompt": "Trasforma lo Stepper di DES-01 nella navigazione reale del percorso: rotta /test/[id]/step/[n], stato del test letto e salvato sull'api a ogni passaggio, possibilità di tornare a uno step precedente. Gli step 6 e 8 sono visibili con l'etichetta \"manuale nel prototipo\". Aggiungi gli endpoint api per leggere e aggiornare lo step corrente del test."
+    },
+    {
+      "id": "S1-01",
+      "title": "API step 1: creare e modificare la scheda prodotto",
+      "sprint": 2,
+      "priority": "P0",
+      "size": "S",
+      "step": "1 Descrivi",
+      "area": "backend",
+      "type": "feature",
+      "good_first": true,
+      "depends": [
+        "INF-03"
+      ],
+      "context": "Scheda B1. È l'input di tutto il motore: deve contenere quello che vedrebbe un consumatore.",
+      "todo": [
+        "Campi: nome, categoria (food, beauty, altro), descrizione, formato/confezione, prezzo indicativo, canale di vendita, immagine opzionale",
+        "Validazione con Pydantic, endpoint CRUD",
+        "Test"
+      ],
+      "done": [
+        "Endpoint documentati in /docs (OpenAPI) e coperti da test"
+      ],
+      "prompt": "Crea il router apps/api/routers/prodotto.py con gli endpoint CRUD della scheda prodotto (campi nella issue), schemi Pydantic con validazione (lunghezze, prezzo positivo, categoria tra food, beauty, altro) e salvataggio su db. L'immagine è opzionale: per ora salva solo un URL. Test pytest per creazione, modifica, lettura ed errori di validazione."
+    },
+    {
+      "id": "S1-02",
+      "title": "UI step 1 \"Descrivi il prodotto\"",
+      "sprint": 2,
+      "priority": "P0",
+      "size": "M",
+      "step": "1 Descrivi",
+      "area": "frontend",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "S1-01",
+        "DES-01",
+        "APP-02"
+      ],
+      "context": "Scheda B1 del flusso finale.",
+      "todo": [
+        "Form con i campi dell'API, salvataggio automatico in bozza",
+        "Anteprima di come il prodotto verrà mostrato ai clienti simulati",
+        "Esempi di compilazione per food e beauty"
+      ],
+      "done": [
+        "Si compila, si salva, si passa allo step 2"
+      ],
+      "prompt": "Collega la pagina statica dello step 1 all'API prodotto: form con validazione lato client (react-hook-form + zod), salvataggio automatico in bozza con debounce, anteprima di come il prodotto verrà mostrato ai clienti simulati, esempi di compilazione per food e beauty. Il pulsante Avanti porta allo step 2 solo se i campi obbligatori sono compilati."
+    },
+    {
+      "id": "S2-01",
+      "title": "API step 2: target come filtro e peso sui profili Istat",
+      "sprint": 2,
+      "priority": "P0",
+      "size": "S",
+      "step": "2 Target",
+      "area": "backend",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "DAT-01",
+        "INF-03"
+      ],
+      "context": "Scheda B2. Il target restringe o ripesa il panel: fasce d'età, sesso, area, reddito.",
+      "todo": [
+        "Modello target con segmenti predefiniti",
+        "Funzione che dal target produce il campione di profili",
+        "Avviso se il target è troppo stretto per avere almeno 50 profili"
+      ],
+      "done": [
+        "Dato un target, il campione rispetta i filtri (test)"
+      ],
+      "prompt": "Crea il modello target e il router apps/api/routers/target.py. Il target (fasce d'età, sesso, macro-area, fascia di reddito) filtra i profili generati da motore/profili.py. L'API restituisce quanti profili ci sono e come sono distribuiti, con un avviso se sono meno di 50. Test sui filtri."
+    },
+    {
+      "id": "S2-02",
+      "title": "UI step 2 \"Scegli il target\"",
+      "sprint": 2,
+      "priority": "P0",
+      "size": "M",
+      "step": "2 Target",
+      "area": "frontend",
+      "type": "feature",
+      "good_first": true,
+      "depends": [
+        "S2-01",
+        "APP-02"
+      ],
+      "context": "Scheda B2 del flusso finale.",
+      "todo": [
+        "Selettori per età, sesso, area, reddito, con un target predefinito \"popolazione italiana\"",
+        "Riepilogo: quanti profili e come sono distribuiti"
+      ],
+      "done": [
+        "Il target scelto è salvato e usato dallo step 3 e 4"
+      ],
+      "prompt": "Collega la pagina dello step 2 all'API target: selettori multipli per età, sesso, area e reddito, con il target predefinito \"popolazione italiana\". Mostra il riepilogo dei profili con un piccolo grafico della distribuzione e l'avviso se il target è troppo stretto."
+    },
+    {
+      "id": "MOT-03",
+      "title": "Esecuzione delle simulazioni in background con stato e avanzamento",
+      "sprint": 2,
+      "priority": "P0",
+      "size": "M",
+      "step": "Motore",
+      "area": "backend",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "INF-03",
+        "MOT-02"
+      ],
+      "context": "Una simulazione dura minuti: non può stare dentro una richiesta HTTP. Per il prototipo niente code esterne: tabella dei job e un worker nello stesso servizio.",
+      "todo": [
+        "Tabella run con stato (in coda, in corso, finito, errore) e percentuale",
+        "Worker che prende i job dalla tabella",
+        "Endpoint di stato interrogato dal frontend ogni 2 secondi",
+        "Gestione degli errori: un profilo che fallisce non blocca la run"
+      ],
+      "done": [
+        "Si lanciano 2 run in parallelo e finiscono entrambe",
+        "Riavviando l'api una run in corso viene ripresa o marcata come errore"
+      ],
+      "prompt": "Implementa apps/api/jobs: la tabella run_simulazione fa da coda (stato, percentuale, errore); un worker asincrono avviato con l'app prende i job in coda (concorrenza configurabile), aggiorna l'avanzamento e salva i risultati. Endpoint GET /run/{id} per lo stato. Un profilo che fallisce viene registrato e saltato. Al riavvio, le run rimaste in corso vengono marcate come errore. Test con il provider finto."
+    },
+    {
+      "id": "S4-01",
+      "title": "API step 4: lanciare \"Lo compreresti?\" e salvare risultati",
+      "sprint": 2,
+      "priority": "P0",
+      "size": "M",
+      "step": "4 Lo compreresti?",
+      "area": "backend",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "MOT-02",
+        "MOT-03",
+        "S1-01",
+        "S2-01"
+      ],
+      "context": "Scheda C6. Prima feature votata nel Crazy 8 del 18 novembre: si sviluppa prima del pricing anche se nel flusso viene dopo.",
+      "todo": [
+        "Endpoint che crea la run dal prodotto e dal target del test",
+        "Salvare risposte, distribuzione e aggregati per segmento",
+        "Selezionare 5 commenti rappresentativi (positivi, neutri, negativi)"
+      ],
+      "done": [
+        "Il risultato di una run si rilegge dall'API anche dopo giorni"
+      ],
+      "prompt": "Crea il router apps/api/routers/compreresti.py: POST che crea una run del motore compreresti, usando jobs, dal prodotto e dal target del test; GET dei risultati (risposte, distribuzione, aggregati per segmento, intervalli di affidabilità) e di 5 commenti rappresentativi scelti tra positivi, neutri e negativi. Test end-to-end con il provider finto."
+    },
+    {
+      "id": "S4-02",
+      "title": "UI step 4 \"Lo compreresti?\": percentuali, commenti e avviso",
+      "sprint": 2,
+      "priority": "P0",
+      "size": "M",
+      "step": "4 Lo compreresti?",
+      "area": "frontend",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "S4-01",
+        "MOT-04",
+        "DES-01",
+        "APP-02"
+      ],
+      "context": "Scheda C6. L'utente deve capire subito il risultato e quanto fidarsi.",
+      "todo": [
+        "Barre sì/forse/no totali e per segmento",
+        "Badge di affidabilità (da MOT-04)",
+        "Commenti rappresentativi",
+        "Avviso fisso: i clienti simulati tendono a essere più positivi delle persone vere"
+      ],
+      "done": [
+        "Durante la run si vede l'avanzamento, alla fine i risultati senza ricaricare"
+      ],
+      "prompt": "Collega la pagina dello step 4 all'API: pulsante per lanciare la simulazione, con la stima del costo se disponibile; barra di avanzamento con polling ogni 2 secondi; poi barre sì/forse/no totali e per segmento con intervalli, BadgeAffidabilita, commenti rappresentativi e l'avviso fisso che i clienti simulati tendono a essere più positivi delle persone vere."
+    },
+    {
+      "id": "MOT-04",
+      "title": "Indice di affidabilità v0 basato sulla stabilità tra ripetizioni",
+      "sprint": 2,
+      "priority": "P0",
+      "size": "M",
+      "step": "Motore",
+      "area": "motore",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "MOT-02"
+      ],
+      "context": "Il margine di errore dichiarato è uno dei vantaggi di Campione. Senza dati reali la v0 misura quanto il risultato cambia ripetendo la simulazione; la versione calibrata arriva con VAL-03.",
+      "todo": [
+        "Bootstrap sui profili e 3 seed diversi → intervallo per ogni percentuale",
+        "Regola per alta/media/bassa affidabilità documentata",
+        "Testo che spiega all'utente cosa significa"
+      ],
+      "done": [
+        "Ogni percentuale mostrata ha un intervallo",
+        "La regola è scritta in docs/decisions"
+      ],
+      "prompt": "Implementa apps/api/motore/affidabilita.py: intervalli per ogni percentuale con bootstrap sui profili e 3 seed diversi, e un indice alto/media/bassa con una regola semplice basata sull'ampiezza degli intervalli e sul numero di profili. Scrivi la regola in un ADR in docs/decisions e prepara un testo per l'utente che spiega cosa significa. Collega l'indice ai risultati di compreresti. Test."
+    },
+    {
+      "id": "MOT-05",
+      "title": "Motore prezzo: intenzione d'acquisto a più prezzi e fascia per età",
+      "sprint": 3,
+      "priority": "P0",
+      "size": "L",
+      "step": "Motore",
+      "area": "motore",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "MOT-02"
+      ],
+      "context": "Feature Pricing. Ogni profilo valuta il prodotto a 5–7 prezzi (approccio Gabor-Granger con commento scritto). I modelli esagerano le differenze tra segmenti da 2 a 4 volte: le fasce per età vanno mostrate come indicative.",
+      "todo": [
+        "Griglia di prezzi attorno al prezzo indicativo dello step 1",
+        "Curva intenzione-prezzo totale e per fascia d'età",
+        "Prezzo che massimizza il ricavo atteso e fascia consigliata"
+      ],
+      "done": [
+        "Da CLI il motore restituisce curva e fascia per un prodotto demo",
+        "Test: a prezzo più alto l'intenzione non sale mai"
+      ],
+      "prompt": "Implementa apps/api/motore/prezzo.py: dalla scheda prodotto genera una griglia di 5–7 prezzi attorno al prezzo indicativo; per ogni profilo e prezzo chiedi un commento e convertilo in intenzione d'acquisto con lo stesso metodo SSR di compreresti (riusa il codice, non duplicarlo). Calcola la curva intenzione-prezzo totale e per fascia d'età, il prezzo che massimizza il ricavo atteso (prezzo × intenzione) e la fascia consigliata. La curva non deve salire al crescere del prezzo. Comando CLI come per compreresti. Attenzione al costo: le chiamate sono profili × prezzi, quindi usa la cache e un n più piccolo di default."
+    },
+    {
+      "id": "S3-01",
+      "title": "API step 3 Pricing: run e fascia consigliata per segmento",
+      "sprint": 3,
+      "priority": "P0",
+      "size": "M",
+      "step": "3 Pricing",
+      "area": "backend",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "MOT-05",
+        "MOT-03",
+        "S1-01",
+        "S2-01"
+      ],
+      "context": "Scheda C5.",
+      "todo": [
+        "Endpoint che lancia la run prezzo e salva la curva",
+        "Salvare il prezzo scelto dall'utente: è l'input degli step 4 e 5"
+      ],
+      "done": [
+        "Il prezzo scelto passa allo step 4 e allo step 5"
+      ],
+      "prompt": "Crea il router apps/api/routers/pricing.py: POST che lancia la run del motore prezzo tramite jobs; GET con curva e fascia consigliata, totale e per fascia d'età; PUT che salva sul test il prezzo scelto dall'utente, che diventa l'input degli step 4 e 5. Test."
+    },
+    {
+      "id": "S3-02",
+      "title": "UI step 3 \"Pricing\": curva, fascia e scelta del prezzo",
+      "sprint": 3,
+      "priority": "P0",
+      "size": "M",
+      "step": "3 Pricing",
+      "area": "frontend",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "S3-01",
+        "DES-01",
+        "APP-02"
+      ],
+      "context": "Scheda C5 del flusso finale.",
+      "todo": [
+        "Grafico intenzione-prezzo con fascia consigliata evidenziata",
+        "Tabella per fascia d'età con l'avviso sulle differenze esagerate",
+        "Cursore per scegliere il prezzo"
+      ],
+      "done": [
+        "L'utente sceglie un prezzo e lo ritrova negli step successivi"
+      ],
+      "prompt": "Collega la pagina dello step 3 all'API pricing: grafico intenzione-prezzo con la fascia consigliata evidenziata, tabella per fascia d'età con l'avviso che i modelli tendono a esagerare le differenze tra segmenti, cursore per scegliere il prezzo, che viene salvato sul test."
+    },
+    {
+      "id": "MOT-06",
+      "title": "Stima del costo prima di lanciare una run e limite per test",
+      "sprint": 3,
+      "priority": "P1",
+      "size": "S",
+      "step": "Motore",
+      "area": "backend",
+      "type": "feature",
+      "good_first": true,
+      "depends": [
+        "MOT-01",
+        "MOT-03"
+      ],
+      "context": "Collegato alla decisione aperta sui crediti: prima di sapere se ogni simulazione consuma crediti, misuriamo quanto costa davvero.",
+      "todo": [
+        "Stima in euro prima del lancio, mostrata all'utente",
+        "Limite massimo di spesa per test da variabile d'ambiente"
+      ],
+      "done": [
+        "Una run oltre il limite viene rifiutata con un messaggio chiaro"
+      ],
+      "prompt": "Aggiungi al modulo llm una funzione che stima il costo di una run prima di lanciarla (numero di chiamate × token medi × prezzo del modello). Esponila in un endpoint di stima e mostrala nell'interfaccia prima del lancio. Rifiuta le run sopra MAX_EURO_PER_TEST con un messaggio chiaro. Test."
+    },
+    {
+      "id": "S5-01",
+      "title": "API step 5: calcolo margini e scenari di volume con banda d'errore",
+      "sprint": 3,
+      "priority": "P0",
+      "size": "M",
+      "step": "5 Preview margini",
+      "area": "backend",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "S3-01",
+        "S4-01"
+      ],
+      "context": "Scheda D6 \"Preview: quanto ci guadagni?\". Scelta del team: margini invece della previsione di vendita, perché i dati di vendita delle aziende sono difficili da avere.",
+      "todo": [
+        "Input: costo unitario, IVA, commissioni del canale, spedizione, costi fissi di lancio",
+        "Output: margine per pezzo in euro e %, punto di pareggio in pezzi",
+        "Tre scenari di volume (prudente, base, ottimista) derivati dall'intenzione d'acquisto corretta, con intervallo"
+      ],
+      "done": [
+        "Calcoli coperti da test con casi a mano"
+      ],
+      "prompt": "Implementa apps/api/motore/margini.py e il router margini: dati prezzo scelto, costo unitario, IVA, commissioni del canale, spedizione e costi fissi di lancio, calcola margine per pezzo in euro e in percentuale e punto di pareggio in pezzi. Aggiungi tre scenari di volume (prudente, base, ottimista) derivati dall'intenzione d'acquisto di compreresti, con intervallo. Scrivi in chiaro le ipotesi usate per passare da intenzione a volume, così Lorenzo può rivederle. Test con casi calcolati a mano."
+    },
+    {
+      "id": "S5-02",
+      "title": "UI step 5 \"Preview margini\" con grafico e banda d'errore",
+      "sprint": 3,
+      "priority": "P0",
+      "size": "M",
+      "step": "5 Preview margini",
+      "area": "frontend",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "S5-01",
+        "DES-01",
+        "APP-02"
+      ],
+      "context": "Scheda D6 del flusso finale.",
+      "todo": [
+        "Form costi, riepilogo margine e pareggio",
+        "Grafico dei tre scenari con banda d'errore visibile"
+      ],
+      "done": [
+        "Cambiando un costo il risultato si aggiorna subito"
+      ],
+      "prompt": "Collega la pagina dello step 5 all'API margini: form dei costi con aggiornamento immediato del risultato, riepilogo di margine e pareggio, grafico dei tre scenari con GraficoConBanda e la banda d'errore ben visibile."
+    },
+    {
+      "id": "VAL-02",
+      "title": "Eseguire la validazione: simulati contro segnali di mercato e persone della rete",
+      "sprint": 3,
+      "priority": "P1",
+      "size": "M",
+      "step": "Validazione",
+      "area": "ricerca",
+      "type": "ricerca",
+      "good_first": false,
+      "depends": [
+        "VAL-01",
+        "MOT-02"
+      ],
+      "context": "Soglia di riferimento: 7 classifiche su 10 coincidenti. I segnali di mercato misurano il successo di un prodotto, non l'intenzione d'acquisto: sono un confronto indiretto e il report lo deve dire.",
+      "todo": [
+        "Raccogliere le risposte delle 15–20 persone",
+        "Far classificare gli stessi prodotti al motore",
+        "Confrontare le classifiche a coppie, separatamente per le due fonti"
+      ],
+      "done": [
+        "Tabella con le coincidenze per coppia di prodotti, separata per fonte"
+      ],
+      "prompt": "Scrivi apps/api/validazione/confronta.py: legge prodotti e segnali da data/validazione, lancia il motore sugli stessi prodotti con seed fissi, costruisce le classifiche e calcola per ogni coppia di prodotti se l'ordine coincide, separatamente per segnali di mercato e per risposte della rete. Salva i risultati in data/validazione/risultati.csv e stampa un riepilogo (coincidenze sul totale, correlazione di Spearman). Test sul calcolo con dati finti."
+    },
+    {
+      "id": "S7-01",
+      "title": "API step 7: riepilogo e verdetto lancia / modifica / fermati",
+      "sprint": 4,
+      "priority": "P0",
+      "size": "M",
+      "step": "7 Review e scenari",
+      "area": "backend",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "S4-01",
+        "S3-01",
+        "S5-01"
+      ],
+      "context": "Scheda B7, ispirata a \"Lancia, modifica o fermati\" del Crazy 8. Il verdetto deve seguire regole scritte, non un'opinione del modello.",
+      "todo": [
+        "Regole con soglie su % sì corretta, affidabilità e margine",
+        "Spiegazione in una frase del perché del verdetto",
+        "Soglie in un file di configurazione, documentate"
+      ],
+      "done": [
+        "Con gli stessi dati il verdetto è sempre lo stesso (test)"
+      ],
+      "prompt": "Implementa apps/api/motore/verdetto.py e il router review: riepilogo di prezzo, intenzione, margini e affidabilità del test, e verdetto lancia / modifica / fermati con regole a soglia lette da un file di configurazione (proponi i valori iniziali in un ADR). Restituisci anche una frase che spiega il verdetto. Il verdetto non usa il modello linguistico. Test: stessi dati, stesso verdetto."
+    },
+    {
+      "id": "S7-02",
+      "title": "Scenari: duplicare un test cambiando parametri e confrontarli",
+      "sprint": 4,
+      "priority": "P0",
+      "size": "L",
+      "step": "7 Review e scenari",
+      "area": "backend",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "S7-01",
+        "MOT-03"
+      ],
+      "context": "Feature Review: cambiare prezzo, target o confezione per confrontare gli scenari.",
+      "todo": [
+        "Endpoint che crea uno scenario dal test con parametri modificati e rilancia solo le run necessarie",
+        "Confronto fino a 3 scenari affiancati"
+      ],
+      "done": [
+        "Due scenari che cambiano solo il prezzo riusano lo stesso target"
+      ],
+      "prompt": "Implementa gli scenari: un endpoint duplica un test come scenario cambiando prezzo, target o confezione, rilancia solo le run che dipendono dai parametri cambiati e riusa le altre; un endpoint confronta fino a 3 scenari affiancati. Test."
+    },
+    {
+      "id": "S7-03",
+      "title": "UI step 7 \"Review e scenari\"",
+      "sprint": 4,
+      "priority": "P0",
+      "size": "M",
+      "step": "7 Review e scenari",
+      "area": "frontend",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "S7-01",
+        "S7-02",
+        "DES-01"
+      ],
+      "context": "Scheda B7 del flusso finale.",
+      "todo": [
+        "Verdetto in alto con il motivo",
+        "Riepilogo di prezzo, intenzione, margini, affidabilità",
+        "Pulsante Rifai e confronta e tabella scenari"
+      ],
+      "done": [
+        "Il percorso 1→7 si completa da browser senza errori"
+      ],
+      "prompt": "Collega la pagina dello step 7: verdetto in alto con il motivo, riepilogo dei risultati, pulsante \"Rifai e confronta\" che crea uno scenario, tabella di confronto tra scenari. Prova a mano il percorso completo dallo step 1 allo step 7 e descrivi nella PR cosa hai provato."
+    },
+    {
+      "id": "S6-01",
+      "title": "Step 6 \"Persone vere\" manuale: import CSV e confronto con i simulati",
+      "sprint": 4,
+      "priority": "P1",
+      "size": "M",
+      "step": "6 Persone vere",
+      "area": "fullstack",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "S4-01"
+      ],
+      "context": "Scheda D7. Nel prototipo niente interviste automatiche su Prolific: si importano le risposte raccolte a parte (es. Google Form). Resta aperto se servono 15 o 20 persone per test.",
+      "todo": [
+        "Formato CSV documentato con un file di esempio",
+        "Import e salvataggio come dati di calibrazione",
+        "Grafico simulati contro persone vere"
+      ],
+      "done": [
+        "Il CSV di esempio viene importato e mostrato correttamente"
+      ],
+      "prompt": "Implementa lo step 6 manuale: formato CSV documentato in docs/ con un file di esempio, endpoint di import che valida e salva in risposta_reale, pagina che confronta le percentuali dei simulati con quelle delle persone vere in un grafico affiancato, indicando quante persone hanno risposto."
+    },
+    {
+      "id": "VAL-03",
+      "title": "Report di validazione e indice di affidabilità calibrato",
+      "sprint": 4,
+      "priority": "P1",
+      "size": "S",
+      "step": "Validazione",
+      "area": "motore",
+      "type": "ricerca",
+      "good_first": false,
+      "depends": [
+        "VAL-02",
+        "MOT-04"
+      ],
+      "context": "Collega i risultati veri alla frase che l'utente legge, per esempio \"su 5 prodotti di prova la classifica ha coinciso in 7 coppie su 10, con 18 persone\".",
+      "todo": [
+        "Report breve in docs/ con risultati e limiti",
+        "Aggiornare il testo dell'indice di affidabilità con il dato reale",
+        "Correzione semplice dell'ottimismo dei simulati, se i dati la supportano"
+      ],
+      "done": [
+        "Il report è presentato nella demo finale"
+      ],
+      "prompt": "Leggi data/validazione/risultati.csv e scrivi docs/validazione.md: risultati, limiti (campione piccolo, segnali di mercato solo indiretti) e cosa significano per la decisione. Aggiorna il testo dell'indice di affidabilità, nel motore e nella UI, con il dato reale nella forma \"questa classifica ha coinciso con quella reale X volte su Y\". Se i dati mostrano che i simulati sono sistematicamente più ottimisti, proponi una correzione semplice e spiegala, ma non applicarla senza l'ok di Lorenzo."
+    },
+    {
+      "id": "S8-01",
+      "title": "Step 8 \"Dopo il lancio\" manuale: inserire le vendite reali",
+      "sprint": 4,
+      "priority": "P2",
+      "size": "M",
+      "step": "8 Dopo il lancio",
+      "area": "fullstack",
+      "type": "feature",
+      "good_first": false,
+      "depends": [
+        "S5-01"
+      ],
+      "context": "Scheda C11. Chiude il ciclo previsione → vendite reali, il dato più raro del settore. Nel prototipo l'inserimento è manuale, senza collegamento a Shopify.",
+      "todo": [
+        "Form per vendite reali per settimana e prezzo effettivo",
+        "Confronto con lo scenario stimato",
+        "Salvataggio come dato di calibrazione"
+      ],
+      "done": [
+        "Le vendite inserite compaiono accanto alla stima"
+      ],
+      "prompt": "Implementa lo step 8 manuale: form per inserire le vendite reali per settimana e il prezzo effettivo, salvataggio in vendita_reale, grafico che le mette accanto allo scenario stimato nello step 5. Questi dati serviranno alla calibrazione: salvali completi."
+    },
+    {
+      "id": "QA-01",
+      "title": "Test end-to-end del percorso 1→7 su un prodotto demo",
+      "sprint": 4,
+      "priority": "P1",
+      "size": "M",
+      "step": "Qualità",
+      "area": "infra",
+      "type": "infra",
+      "good_first": false,
+      "depends": [
+        "S7-03"
+      ],
+      "context": "Protegge la demo: se qualcuno rompe il percorso, la CI se ne accorge.",
+      "todo": [
+        "Playwright con LLM finto",
+        "Job nella CI"
+      ],
+      "done": [
+        "Il test gira nella CI in meno di 3 minuti"
+      ],
+      "prompt": "Configura Playwright in apps/web e scrivi un test end-to-end del percorso dallo step 1 allo step 7 su un prodotto demo, con l'api che usa il provider finto. Aggiungi il job alla CI e fai in modo che giri in meno di 3 minuti."
+    },
+    {
+      "id": "DEMO-01",
+      "title": "Tre prodotti demo precaricati (2 food, 1 beauty)",
+      "sprint": 4,
+      "priority": "P1",
+      "size": "S",
+      "step": "Qualità",
+      "area": "dati",
+      "type": "feature",
+      "good_first": true,
+      "depends": [
+        "S7-01"
+      ],
+      "context": "Chi prova il prototipo deve vedere subito un risultato completo, senza aspettare una simulazione.",
+      "todo": [
+        "Schede prodotto realistiche ma inventate",
+        "Run già calcolate salvate nel seed"
+      ],
+      "done": [
+        "Un nuovo utente vede i 3 test demo nella dashboard"
+      ],
+      "prompt": "Crea tre prodotti demo realistici ma inventati (due food, uno beauty), con target e run già calcolate, nello script di seed: chi entra vede subito tre test completi nella dashboard. Nessun marchio reale."
+    },
+    {
+      "id": "DAT-02",
+      "title": "Verificare licenze dei dataset e note privacy prima della beta",
+      "sprint": 4,
+      "priority": "P2",
+      "size": "S",
+      "step": "Qualità",
+      "area": "ricerca",
+      "type": "ricerca",
+      "good_first": true,
+      "depends": [],
+      "context": "Amazon Reviews 2023 non indica una licenza, Open Food Facts usa ODbL con condivisione dei dati derivati. Per una beta pubblica servono anche informativa privacy e dati in UE.",
+      "todo": [
+        "Tabella dataset → licenza → uso consentito",
+        "Bozza di informativa privacy per la beta",
+        "Elenco dei servizi usati con la regione dei dati"
+      ],
+      "done": [
+        "Documento in docs/ discusso nella demo finale"
+      ],
+      "prompt": "Scrivi docs/licenze-e-privacy.md: tabella dataset → licenza → uso consentito per Istat, Amazon Reviews 2023, Open Food Facts e M5, con link alle fonti; elenco dei servizi usati (hosting, database, provider dei modelli, autenticazione) con la regione dei dati; bozza di informativa privacy per la beta. Segna come \"da verificare\" tutto quello che non puoi confermare dalle fonti."
+    },
+    {
+      "id": "DEMO-02",
+      "title": "Demo finale e prova con 3 persone esterne (brand o agenzie)",
+      "sprint": 4,
+      "priority": "P1",
+      "size": "S",
+      "step": "Qualità",
+      "area": "ricerca",
+      "type": "ricerca",
+      "good_first": false,
+      "depends": [
+        "S7-03",
+        "DEMO-01"
+      ],
+      "context": "Il prototipo serve a decidere se pubblicare una beta. Il parere di chi lo userebbe conta più dell'opinione del team.",
+      "todo": [
+        "Script di 20 minuti: compito da svolgere, domande finali",
+        "3 sessioni online registrate (con consenso)",
+        "Ogni problema trovato diventa una issue"
+      ],
+      "done": [
+        "Note delle 3 sessioni in docs/feedback"
+      ],
+      "prompt": "Prepara docs/feedback/script-demo.md: un compito da far svolgere in 20 minuti a una persona esterna (brand o agenzia), le domande finali e una tabella per le note. Dopo le sessioni, quando Lorenzo ti passa le note, trasforma ogni problema in una issue con gh issue create e linkale nel file."
+    },
+    {
+      "id": "DEC-01",
+      "title": "Decidere: beta online, altro giro di prototipo o cambio di rotta",
+      "sprint": 4,
+      "priority": "P1",
+      "size": "S",
+      "step": "Qualità",
+      "area": "ricerca",
+      "type": "ricerca",
+      "good_first": false,
+      "depends": [
+        "VAL-03",
+        "DEMO-02"
+      ],
+      "context": "Chiude il prototipo con una decisione scritta, usando criteri decisi prima di vedere i risultati.",
+      "todo": [
+        "Applicare i criteri del documento di progetto (validazione, feedback esterni, costo per test)",
+        "ADR con la decisione e i prossimi passi"
+      ],
+      "done": [
+        "ADR approvato dal team"
+      ],
+      "prompt": "Raccogli i dati per la decisione: risultati della validazione, note delle demo esterne, costo medio dei modelli per test calcolato dalle run salvate. Scrivi un ADR in docs/decisions che applica i criteri del documento di progetto (almeno 7 classifiche su 10 coincidenti, 2 persone esterne su 3, meno di 5 € di modelli a test), con una raccomandazione motivata e i prossimi passi. La decisione finale resta a Lorenzo e al team."
+    }
+  ]
+}

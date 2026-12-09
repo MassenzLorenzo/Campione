@@ -1,0 +1,60 @@
+name: Task
+description: Un pezzo di lavoro che una persona può finire da sola in al massimo 3 giornate
+title: "XXX-00 · "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Una task è **Pronta** solo se chi non era alla riunione la capisce e la può iniziare senza chiedere nulla, e se ha il prompt per Claude Code.
+        Titolo: `ID · cosa si ottiene` (es. `S4-03 · Esportare i risultati in PDF`).
+  - type: textarea
+    id: contesto
+    attributes:
+      label: Contesto
+      description: Perché serve, quale scheda del flusso o quale decisione la motiva
+    validations:
+      required: true
+  - type: textarea
+    id: todo
+    attributes:
+      label: Cosa fare
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Fatto quando
+      description: Criteri verificabili da un'altra persona
+      value: |
+        - [ ]
+        - [ ] CI verde e PR approvata da Lorenzo
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Prompt per Claude Code
+      description: |
+        Il compito come lo daresti a Claude Code: file da toccare, comportamento atteso, test, vincoli.
+        Chi prende la task scrive `/lavora-issue <numero>` in Claude Code, oppure incolla questo testo.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: depends
+    attributes:
+      label: Dipende da
+      placeholder: "#12, #15"
+  - type: dropdown
+    id: size
+    attributes:
+      label: Dimensione
+      options:
+        - S (≤ mezza giornata)
+        - M (circa 1 giornata)
+        - L (2–3 giornate, valuta se dividerla)
+    validations:
+      required: true
