@@ -98,7 +98,7 @@ Per ogni fonte si mettono i prodotti in ordine dal più forte al più debole:
 - **Segnali di mercato**: *proposta da confermare con Lorenzo prima di vedere i risultati*:
   1. posizione in classifica, se tutti i prodotti sono nella stessa classifica della stessa fonte nello stesso giorno;
   2. altrimenti numero di recensioni sulla stessa fonte, come indicatore approssimato delle vendite;
-  3. il voto medio si riporta ma non si usa per ordinare, perché tende a essere alto per tutti i prodotti e distingue poco.
+  3. il voto medio si riporta ma non si usa per ordinare, perché misura quanto piace un prodotto a chi l'ha già comprato, non quanto si vende.
 
 Il criterio va scritto qui **prima** di raccogliere le risposte e di lanciare il motore, così non si sceglie quello che dà il risultato migliore.
 
@@ -106,7 +106,7 @@ Il criterio va scritto qui **prima** di raccogliere le risposte e di lanciare il
 
 Si confrontano le classifiche **a coppie**: per ogni coppia di prodotti (A, B) si guarda se il motore e la fonte mettono A e B nello stesso ordine. Il risultato è "coincide in X coppie su Y" (con 5 prodotti Y = 10). VAL-02 calcola anche la correlazione di Spearman.
 
-Le coppie in cui una delle due classifiche dà un pareggio non si contano come coincidenti né come non coincidenti: si riportano a parte. *Proposta da confermare con Lorenzo.*
+Le coppie in cui una delle due classifiche dà un pareggio non si contano come coincidenti né come non coincidenti: si tolgono dal totale Y e si riportano a parte (es. "6 su 9, più 1 pareggio"). *Proposta da confermare con Lorenzo.*
 
 Soglie, dal documento di progetto (`docs/contesto-progetto.md`):
 - **almeno 7 coppie su 10** coincidenti: riferimento per andare avanti;
