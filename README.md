@@ -9,7 +9,56 @@ Simulatore di clienti con l'AI: aiuta brand food e beauty italiani a capire se u
 - Come lavoriamo: `CONTRIBUTING.md`
 - Istruzioni per Claude Code: `CLAUDE.md`
 
-L'avvio in locale dell'app sarà descritto qui quando la issue INF-01 sarà unita.
+## Avvio in locale
+
+### Cosa serve sul computer
+- [Git](https://git-scm.com)
+- [Node.js](https://nodejs.org) 22 o successivo (con npm)
+- [uv](https://docs.astral.sh/uv/getting-started/installation/): installa da solo Python 3.12, non serve averlo già
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/), acceso, per il database
+
+### Struttura
+```
+apps/web   interfaccia, Next.js + TypeScript         → http://localhost:3000
+apps/api   API e motore, FastAPI + Python 3.12        → http://localhost:8000
+docs/      contesto, flusso, architettura, decisioni
+```
+
+### Primo avvio (tre terminali, dalla radice del repo)
+I comandi funzionano in Git Bash, nel terminale di macOS e Linux e in PowerShell.
+
+**1. Database**
+```bash
+docker compose up -d                     # Postgres 16 su localhost:5432
+docker compose ps                        # lo stato deve diventare "healthy"
+```
+
+**2. API**
+```bash
+cd apps/api
+cp .env.example .env                     # in PowerShell: Copy-Item .env.example .env
+uv sync
+uv run uvicorn main:app --reload
+```
+Controlla che risponda: apri http://localhost:8000/health (deve mostrare `{"status":"ok"}`). La documentazione delle API è su http://localhost:8000/docs.
+
+**3. Web**
+```bash
+cd apps/web
+cp .env.example .env.local               # in PowerShell: Copy-Item .env.example .env.local
+npm ci
+npm run dev
+```
+Apri http://localhost:3000: la home dice se l'API è raggiungibile.
+
+### Controlli prima di una PR
+```bash
+cd apps/api && uv run ruff check . && uv run ruff format --check . && uv run mypy . && uv run pytest
+cd apps/web && npm run lint && npx tsc --noEmit && npm run build
+```
+
+### Spegnere tutto
+`Ctrl+C` nei terminali di api e web, poi `docker compose down` (i dati restano; `docker compose down -v` li cancella).
 
 ---
 
