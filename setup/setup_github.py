@@ -54,7 +54,7 @@ class GH:
         if self.dry_run and mutating:
             print("  [dry-run]", " ".join(_short(a) for a in cmd))
             return None
-        res = subprocess.run(cmd, capture_output=True, text=True)
+        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if res.returncode != 0:
             raise RuntimeError(f"Comando fallito: {' '.join(cmd)}\n{res.stderr.strip()}")
         out = res.stdout.strip()
