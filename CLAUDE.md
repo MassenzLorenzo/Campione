@@ -38,16 +38,16 @@ Campione è un simulatore di clienti con l'AI: aiuta brand e negozi italiani a c
 
 ## Comandi
 ```bash
-# api
+# database (Postgres 16 locale)
+docker compose up -d
+# api (prima volta: cp apps/api/.env.example apps/api/.env)
 cd apps/api && uv sync && uv run uvicorn main:app --reload
 cd apps/api && uv run ruff check . && uv run ruff format --check . && uv run mypy . && uv run pytest
-# web
+# web (prima volta: cp apps/web/.env.example apps/web/.env.local)
 cd apps/web && npm ci && npm run dev
 cd apps/web && npm run lint && npx tsc --noEmit && npm run build
-# database
-docker compose up -d && cd apps/api && uv run alembic upgrade head
 ```
-Questi comandi diventano validi man mano che le issue INF-01, INF-02 e INF-03 vengono unite: se un comando non esiste ancora, non inventarlo, dillo.
+Validi da INF-01. Arrivano con le issue successive: le migrazioni (`cd apps/api && uv run alembic upgrade head`, INF-03) e la CI (INF-02). Se un comando non esiste ancora, non inventarlo, dillo.
 
 ## Cose da non fare mai
 - Committare segreti, chiavi API o file `.env`. Solo `.env.example`.
