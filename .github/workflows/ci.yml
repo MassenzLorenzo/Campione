@@ -21,6 +21,23 @@ jobs:
     defaults:
       run:
         working-directory: apps/api
+    # Same Postgres version as docker-compose.yml, for the migration and constraint tests
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: campione
+          POSTGRES_PASSWORD: campione
+          POSTGRES_DB: campione
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U campione -d campione"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://campione:campione@localhost:5432/campione
     steps:
       - uses: actions/checkout@v7
 
