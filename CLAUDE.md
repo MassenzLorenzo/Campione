@@ -46,6 +46,8 @@ cd apps/api && uv run ruff check . && uv run ruff format --check . && uv run myp
 # web (prima volta: cp apps/web/.env.example apps/web/.env.local)
 cd apps/web && npm ci && npm run dev
 cd apps/web && npm run lint && npx tsc --noEmit && npm test && npm run build
+# contratto API, dopo aver cambiato uno schema in apps/api/schemas (vedi docs/architettura.md)
+cd apps/api && uv run python -m scripts.esporta_openapi && cd ../web && npm run tipi:api
 ```
 Validi da INF-01. Le migrazioni (`cd apps/api && uv run alembic upgrade head`) da INF-03, la CI (`.github/workflows/ci.yml`) da INF-02. I test del database usano il Postgres di `docker compose` (database `campione_test`): se è spento vengono saltati in locale, nella CI falliscono. Se un comando non esiste ancora, non inventarlo, dillo.
 

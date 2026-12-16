@@ -81,6 +81,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # The TypeScript types must match lib/api/openapi.json (CTR-01)
+      - name: API contract types up to date
+        run: npm run tipi:api && git diff --exit-code lib/api/schema.d.ts
+
       - name: Lint
         run: npm run lint
 

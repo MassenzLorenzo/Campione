@@ -65,6 +65,26 @@ Quote e intervalli sono frazioni tra 0 e 1; i prezzi sono in euro con due decima
 
 Per cambiare lo schema: modifica `db/models.py`, poi `uv run alembic revision --autogenerate -m "cosa cambia"`, rileggi la migrazione generata e lancia `uv run alembic upgrade head`. Il test `test_models_match_migrations` fallisce se un modello cambia senza migrazione. Le migrazioni già in `main` non si modificano.
 
+## Contratto API
+Il contratto tra `apps/api` e `apps/web` sono gli schemi Pydantic in `apps/api/schemas/` (CTR-01). Da lì escono l'OpenAPI e i tipi TypeScript, così frontend e backend lavorano in parallelo.
+
+```
+apps/api/schemas/*.py ──► apps/web/lib/api/openapi.json ──► apps/web/lib/api/schema.d.ts
+                                                              ├── lib/api/tipi.ts        nomi brevi
+                                                              └── lib/api/dati-finti.ts  dati finti per ogni step
+```
+
+- Gli endpoint che non esistono ancora rispondono **501** e dicono quale issue li implementa. Una UI si sviluppa con `lib/api/dati-finti.ts`, senza avviare l'API.
+- Ogni percentuale è un `Percentuale`: valore da 0 a 100, intervallo e affidabilità. Pydantic rifiuta quelle senza intervallo o con il valore fuori dall'intervallo.
+- **Quando cambi uno schema**, nella stessa PR:
+  1. `cd apps/api && uv run python -m scripts.esporta_openapi`
+  2. `cd apps/web && npm run tipi:api`
+  3. `npx tsc --noEmit` e aggiorna i dati finti che segnala.
+
+  Se salti il passo 1 fallisce un test di pytest; se salti il 2 fallisce la CI del web.
+- Il database salva quote e intervalli come frazioni tra 0 e 1, l'API li espone da 0 a 100: la conversione la fa l'endpoint. Gli stati della run sono gli stessi del database.
+- I file `openapi.json` e `schema.d.ts` sono generati: non si modificano a mano.
+
 ## Cosa resta fuori dal prototipo
 - Collegamento a Shopify, WooCommerce o Amazon (modalità "con storico").
 - Interviste automatiche su Prolific: nel prototipo le risposte vere si importano da CSV.

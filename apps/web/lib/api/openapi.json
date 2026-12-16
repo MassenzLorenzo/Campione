@@ -1,0 +1,1784 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Campione API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Get Health",
+        "description": "Risponde se il servizio è acceso. Non controlla ancora il database.",
+        "operationId": "get_health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/test": {
+      "post": {
+        "tags": [
+          "1 · prodotto"
+        ],
+        "summary": "Crea Test",
+        "description": "Crea un test a partire dalla scheda prodotto dello step 1.",
+        "operationId": "crea_test_test_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProdottoInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Test"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Non ancora disponibile"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/test/{test_id}": {
+      "get": {
+        "tags": [
+          "1 · prodotto"
+        ],
+        "summary": "Leggi Test",
+        "operationId": "leggi_test_test__test_id__get",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Test"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Non ancora disponibile"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/test/{test_id}/prodotto": {
+      "put": {
+        "tags": [
+          "1 · prodotto"
+        ],
+        "summary": "Modifica Prodotto",
+        "operationId": "modifica_prodotto_test__test_id__prodotto_put",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProdottoInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Prodotto"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Non ancora disponibile"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/test/{test_id}/prezzo": {
+      "put": {
+        "tags": [
+          "1 · prodotto"
+        ],
+        "summary": "Scegli Prezzo",
+        "description": "Salva il prezzo scelto allo step 3: è l'input degli step 4 e 5.",
+        "operationId": "scegli_prezzo_test__test_id__prezzo_put",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrezzoSceltoInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Test"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Non ancora disponibile"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/test/{test_id}/target": {
+      "put": {
+        "tags": [
+          "2 · target"
+        ],
+        "summary": "Imposta Target",
+        "description": "Salva il target e restituisce quanti profili ci sono e come sono distribuiti.",
+        "operationId": "imposta_target_test__test_id__target_put",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TargetInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Target"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Non ancora disponibile"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/test/{test_id}/pricing": {
+      "post": {
+        "tags": [
+          "3 · pricing"
+        ],
+        "summary": "Lancia Pricing",
+        "operationId": "lancia_pricing_test__test_id__pricing_post",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Id"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunSimulazione"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Non ancora disponibile"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "3 · pricing"
+        ],
+        "summary": "Risultato Pricing",
+        "operationId": "risultato_pricing_test__test_id__pricing_get",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RisultatoPricing"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Non ancora disponibile"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/test/{test_id}/compreresti": {
+      "post": {
+        "tags": [
+          "4 · compreresti"
+        ],
+        "summary": "Lancia Compreresti",
+        "operationId": "lancia_compreresti_test__test_id__compreresti_post",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Id"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunSimulazione"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Non ancora disponibile"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "4 · compreresti"
+        ],
+        "summary": "Risultato Compreresti",
+        "operationId": "risultato_compreresti_test__test_id__compreresti_get",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RisultatoCompreresti"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Non ancora disponibile"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/test/{test_id}/margini": {
+      "put": {
+        "tags": [
+          "5 · margini"
+        ],
+        "summary": "Calcola Margini",
+        "operationId": "calcola_margini_test__test_id__margini_put",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CostiInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RisultatoMargini"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Non ancora disponibile"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/test/{test_id}/review": {
+      "get": {
+        "tags": [
+          "7 · review"
+        ],
+        "summary": "Leggi Review",
+        "description": "Riepilogo del test e verdetto lancia / modifica / fermati.",
+        "operationId": "leggi_review_test__test_id__review_get",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Review"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Non ancora disponibile"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/test/{test_id}/scenari": {
+      "post": {
+        "tags": [
+          "7 · review"
+        ],
+        "summary": "Crea Scenario",
+        "operationId": "crea_scenario_test__test_id__scenari_post",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScenarioInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scenario"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Non ancora disponibile"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "7 · review"
+        ],
+        "summary": "Confronta Scenari",
+        "description": "Fino a 3 scenari affiancati, compreso quello attuale.",
+        "operationId": "confronta_scenari_test__test_id__scenari_get",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Scenario"
+                  },
+                  "title": "Response Confronta Scenari Test  Test Id  Scenari Get"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Non ancora disponibile"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/run/{run_id}": {
+      "get": {
+        "tags": [
+          "run"
+        ],
+        "summary": "Stato Run",
+        "description": "Stato e avanzamento di una simulazione. Il frontend lo chiede ogni 2 secondi.",
+        "operationId": "stato_run_run__run_id__get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunSimulazione"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Non ancora disponibile"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Affidabilita": {
+        "properties": {
+          "livello": {
+            "type": "string",
+            "enum": [
+              "alta",
+              "media",
+              "bassa"
+            ],
+            "title": "Livello"
+          },
+          "punteggio": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Punteggio"
+          }
+        },
+        "type": "object",
+        "required": [
+          "livello"
+        ],
+        "title": "Affidabilita",
+        "description": "Quanto fidarsi di una stima. La regola che la calcola arriva con MOT-04."
+      },
+      "Commento": {
+        "properties": {
+          "risposta": {
+            "type": "string",
+            "enum": [
+              "si",
+              "forse",
+              "no"
+            ],
+            "title": "Risposta"
+          },
+          "profilo": {
+            "type": "string",
+            "title": "Profilo",
+            "description": "Descrizione breve, mai dati personali reali"
+          },
+          "testo": {
+            "type": "string",
+            "title": "Testo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "risposta",
+          "profilo",
+          "testo"
+        ],
+        "title": "Commento"
+      },
+      "Conteggio": {
+        "properties": {
+          "etichetta": {
+            "type": "string",
+            "title": "Etichetta"
+          },
+          "profili": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Profili"
+          }
+        },
+        "type": "object",
+        "required": [
+          "etichetta",
+          "profili"
+        ],
+        "title": "Conteggio"
+      },
+      "CostiInput": {
+        "properties": {
+          "costo_unitario": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Costo Unitario",
+            "description": "Euro per pezzo"
+          },
+          "costo_unitario_intervallo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Intervallo"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Se il costo è incerto: da quanto a quanto, in euro"
+          },
+          "iva_percento": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Iva Percento"
+          },
+          "commissioni_percento": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Commissioni Percento"
+          },
+          "spedizione": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Spedizione",
+            "description": "Euro per pezzo"
+          },
+          "costi_lancio": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Costi Lancio",
+            "description": "Costi fissi di lancio, in euro"
+          }
+        },
+        "type": "object",
+        "required": [
+          "costo_unitario",
+          "iva_percento",
+          "commissioni_percento",
+          "spedizione",
+          "costi_lancio"
+        ],
+        "title": "CostiInput"
+      },
+      "FasciaPrezzo": {
+        "properties": {
+          "da": {
+            "type": "number",
+            "title": "Da"
+          },
+          "a": {
+            "type": "number",
+            "title": "A"
+          }
+        },
+        "type": "object",
+        "required": [
+          "da",
+          "a"
+        ],
+        "title": "FasciaPrezzo"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "HealthResponse"
+      },
+      "Intervallo": {
+        "properties": {
+          "min": {
+            "type": "number",
+            "title": "Min"
+          },
+          "max": {
+            "type": "number",
+            "title": "Max"
+          }
+        },
+        "type": "object",
+        "required": [
+          "min",
+          "max"
+        ],
+        "title": "Intervallo",
+        "description": "Margine d'errore di una stima: il valore vero sta probabilmente tra min e max."
+      },
+      "Percentuale": {
+        "properties": {
+          "valore": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Valore"
+          },
+          "intervallo": {
+            "$ref": "#/components/schemas/Intervallo"
+          },
+          "affidabilita": {
+            "$ref": "#/components/schemas/Affidabilita"
+          }
+        },
+        "type": "object",
+        "required": [
+          "valore",
+          "intervallo",
+          "affidabilita"
+        ],
+        "title": "Percentuale",
+        "description": "Percentuale da 0 a 100 stimata dai clienti simulati.\n\nRegola 5 di CLAUDE.md: non esiste una percentuale senza intervallo e affidabilità."
+      },
+      "PrezzoPerEta": {
+        "properties": {
+          "fascia_eta": {
+            "type": "string",
+            "enum": [
+              "18-29",
+              "30-39",
+              "40-59",
+              "60+"
+            ],
+            "title": "Fascia Eta"
+          },
+          "prezzo_consigliato": {
+            "type": "number",
+            "title": "Prezzo Consigliato"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fascia_eta",
+          "prezzo_consigliato"
+        ],
+        "title": "PrezzoPerEta"
+      },
+      "PrezzoSceltoInput": {
+        "properties": {
+          "prezzo": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Prezzo",
+            "description": "Euro, IVA inclusa"
+          }
+        },
+        "type": "object",
+        "required": [
+          "prezzo"
+        ],
+        "title": "PrezzoSceltoInput"
+      },
+      "Prodotto": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "categoria": {
+            "type": "string",
+            "enum": [
+              "food",
+              "beauty",
+              "altro"
+            ],
+            "title": "Categoria"
+          },
+          "descrizione": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Descrizione"
+          },
+          "confezione": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Confezione"
+          },
+          "prezzo_indicativo": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Prezzo Indicativo",
+            "description": "Euro, IVA inclusa"
+          },
+          "canale_vendita": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Canale Vendita"
+          },
+          "immagine_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Immagine Url"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome",
+          "categoria",
+          "descrizione",
+          "confezione",
+          "prezzo_indicativo",
+          "canale_vendita",
+          "id"
+        ],
+        "title": "Prodotto"
+      },
+      "ProdottoInput": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "categoria": {
+            "type": "string",
+            "enum": [
+              "food",
+              "beauty",
+              "altro"
+            ],
+            "title": "Categoria"
+          },
+          "descrizione": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Descrizione"
+          },
+          "confezione": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Confezione"
+          },
+          "prezzo_indicativo": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Prezzo Indicativo",
+            "description": "Euro, IVA inclusa"
+          },
+          "canale_vendita": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Canale Vendita"
+          },
+          "immagine_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Immagine Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome",
+          "categoria",
+          "descrizione",
+          "confezione",
+          "prezzo_indicativo",
+          "canale_vendita"
+        ],
+        "title": "ProdottoInput"
+      },
+      "PuntoCurva": {
+        "properties": {
+          "prezzo": {
+            "type": "number",
+            "title": "Prezzo"
+          },
+          "si": {
+            "$ref": "#/components/schemas/Percentuale"
+          }
+        },
+        "type": "object",
+        "required": [
+          "prezzo",
+          "si"
+        ],
+        "title": "PuntoCurva"
+      },
+      "Review": {
+        "properties": {
+          "prezzo": {
+            "type": "number",
+            "title": "Prezzo"
+          },
+          "si": {
+            "$ref": "#/components/schemas/Percentuale"
+          },
+          "margine_per_pezzo": {
+            "$ref": "#/components/schemas/ValoreConIntervallo"
+          },
+          "pareggio_pezzi": {
+            "$ref": "#/components/schemas/ValoreConIntervallo"
+          },
+          "affidabilita": {
+            "$ref": "#/components/schemas/Affidabilita"
+          },
+          "verdetto": {
+            "type": "string",
+            "enum": [
+              "lancia",
+              "modifica",
+              "fermati"
+            ],
+            "title": "Verdetto"
+          },
+          "motivo": {
+            "type": "string",
+            "title": "Motivo",
+            "description": "Una frase che spiega il verdetto"
+          }
+        },
+        "type": "object",
+        "required": [
+          "prezzo",
+          "si",
+          "margine_per_pezzo",
+          "pareggio_pezzi",
+          "affidabilita",
+          "verdetto",
+          "motivo"
+        ],
+        "title": "Review"
+      },
+      "RisultatoCompreresti": {
+        "properties": {
+          "si": {
+            "$ref": "#/components/schemas/Percentuale"
+          },
+          "forse": {
+            "$ref": "#/components/schemas/Percentuale"
+          },
+          "no": {
+            "$ref": "#/components/schemas/Percentuale"
+          },
+          "run": {
+            "$ref": "#/components/schemas/RunSimulazione"
+          },
+          "prezzo": {
+            "type": "number",
+            "title": "Prezzo"
+          },
+          "distribuzione": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "minItems": 5,
+            "title": "Distribuzione",
+            "description": "Probabilità dei livelli 1–5 (metodo SSR)"
+          },
+          "per_segmento": {
+            "items": {
+              "$ref": "#/components/schemas/RisultatoSegmento"
+            },
+            "type": "array",
+            "title": "Per Segmento"
+          },
+          "commenti": {
+            "items": {
+              "$ref": "#/components/schemas/Commento"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "title": "Commenti"
+          }
+        },
+        "type": "object",
+        "required": [
+          "si",
+          "forse",
+          "no",
+          "run",
+          "prezzo",
+          "distribuzione",
+          "per_segmento",
+          "commenti"
+        ],
+        "title": "RisultatoCompreresti"
+      },
+      "RisultatoMargini": {
+        "properties": {
+          "prezzo": {
+            "type": "number",
+            "title": "Prezzo"
+          },
+          "costi": {
+            "$ref": "#/components/schemas/CostiInput"
+          },
+          "margine_per_pezzo": {
+            "$ref": "#/components/schemas/ValoreConIntervallo"
+          },
+          "margine_percento": {
+            "$ref": "#/components/schemas/ValoreConIntervallo"
+          },
+          "pareggio_pezzi": {
+            "$ref": "#/components/schemas/ValoreConIntervallo"
+          },
+          "scenari_volume": {
+            "items": {
+              "$ref": "#/components/schemas/ScenarioVolume"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Scenari Volume"
+          }
+        },
+        "type": "object",
+        "required": [
+          "prezzo",
+          "costi",
+          "margine_per_pezzo",
+          "margine_percento",
+          "pareggio_pezzi",
+          "scenari_volume"
+        ],
+        "title": "RisultatoMargini"
+      },
+      "RisultatoPricing": {
+        "properties": {
+          "run": {
+            "$ref": "#/components/schemas/RunSimulazione"
+          },
+          "curva": {
+            "items": {
+              "$ref": "#/components/schemas/PuntoCurva"
+            },
+            "type": "array",
+            "title": "Curva"
+          },
+          "fascia_consigliata": {
+            "$ref": "#/components/schemas/FasciaPrezzo"
+          },
+          "per_eta": {
+            "items": {
+              "$ref": "#/components/schemas/PrezzoPerEta"
+            },
+            "type": "array",
+            "title": "Per Eta"
+          },
+          "affidabilita": {
+            "$ref": "#/components/schemas/Affidabilita"
+          }
+        },
+        "type": "object",
+        "required": [
+          "run",
+          "curva",
+          "fascia_consigliata",
+          "per_eta",
+          "affidabilita"
+        ],
+        "title": "RisultatoPricing"
+      },
+      "RisultatoSegmento": {
+        "properties": {
+          "si": {
+            "$ref": "#/components/schemas/Percentuale"
+          },
+          "forse": {
+            "$ref": "#/components/schemas/Percentuale"
+          },
+          "no": {
+            "$ref": "#/components/schemas/Percentuale"
+          },
+          "segmento": {
+            "type": "string",
+            "title": "Segmento"
+          }
+        },
+        "type": "object",
+        "required": [
+          "si",
+          "forse",
+          "no",
+          "segmento"
+        ],
+        "title": "RisultatoSegmento"
+      },
+      "RunSimulazione": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "compreresti",
+              "prezzo"
+            ],
+            "title": "Tipo"
+          },
+          "stato": {
+            "type": "string",
+            "enum": [
+              "in_coda",
+              "in_corso",
+              "completata",
+              "fallita"
+            ],
+            "title": "Stato"
+          },
+          "avanzamento": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Avanzamento",
+            "description": "Percentuale di completamento"
+          },
+          "errore": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errore"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "modello": {
+            "type": "string",
+            "title": "Modello"
+          },
+          "versione_prompt": {
+            "type": "string",
+            "title": "Versione Prompt"
+          },
+          "costo_eur": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Costo Eur"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "tipo",
+          "stato",
+          "avanzamento",
+          "seed",
+          "modello",
+          "versione_prompt"
+        ],
+        "title": "RunSimulazione",
+        "description": "Una simulazione in background (MOT-03). Il frontend ne chiede lo stato ogni 2 secondi."
+      },
+      "Scenario": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "descrizione": {
+            "type": "string",
+            "title": "Descrizione"
+          },
+          "prezzo": {
+            "type": "number",
+            "title": "Prezzo"
+          },
+          "si": {
+            "$ref": "#/components/schemas/Percentuale"
+          },
+          "pareggio_pezzi": {
+            "$ref": "#/components/schemas/ValoreConIntervallo"
+          },
+          "attuale": {
+            "type": "boolean",
+            "title": "Attuale"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "descrizione",
+          "prezzo",
+          "si",
+          "pareggio_pezzi",
+          "attuale"
+        ],
+        "title": "Scenario"
+      },
+      "ScenarioInput": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Nome"
+          },
+          "prezzo": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prezzo"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TargetInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "confezione": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confezione"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome"
+        ],
+        "title": "ScenarioInput",
+        "description": "Cosa cambia rispetto al test. I campi lasciati vuoti restano come nel test."
+      },
+      "ScenarioVolume": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "enum": [
+              "prudente",
+              "base",
+              "ottimista"
+            ],
+            "title": "Nome"
+          },
+          "pezzi": {
+            "$ref": "#/components/schemas/ValoreConIntervallo"
+          },
+          "guadagno": {
+            "$ref": "#/components/schemas/ValoreConIntervallo"
+          },
+          "affidabilita": {
+            "$ref": "#/components/schemas/Affidabilita"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome",
+          "pezzi",
+          "guadagno",
+          "affidabilita"
+        ],
+        "title": "ScenarioVolume"
+      },
+      "Target": {
+        "properties": {
+          "fasce_eta": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "18-29",
+                "30-39",
+                "40-59",
+                "60+"
+              ]
+            },
+            "type": "array",
+            "title": "Fasce Eta",
+            "default": []
+          },
+          "sesso": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "donne",
+                "uomini"
+              ]
+            },
+            "type": "array",
+            "title": "Sesso",
+            "default": []
+          },
+          "aree": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "nord_ovest",
+                "nord_est",
+                "centro",
+                "sud",
+                "isole"
+              ]
+            },
+            "type": "array",
+            "title": "Aree",
+            "default": []
+          },
+          "fasce_reddito": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "basso",
+                "medio",
+                "alto"
+              ]
+            },
+            "type": "array",
+            "title": "Fasce Reddito",
+            "default": []
+          },
+          "profili_totali": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Profili Totali"
+          },
+          "per_eta": {
+            "items": {
+              "$ref": "#/components/schemas/Conteggio"
+            },
+            "type": "array",
+            "title": "Per Eta"
+          },
+          "per_area": {
+            "items": {
+              "$ref": "#/components/schemas/Conteggio"
+            },
+            "type": "array",
+            "title": "Per Area"
+          },
+          "avviso": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avviso",
+            "description": "Presente se il target ha meno di 50 profili"
+          }
+        },
+        "type": "object",
+        "required": [
+          "profili_totali",
+          "per_eta",
+          "per_area"
+        ],
+        "title": "Target"
+      },
+      "TargetInput": {
+        "properties": {
+          "fasce_eta": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "18-29",
+                "30-39",
+                "40-59",
+                "60+"
+              ]
+            },
+            "type": "array",
+            "title": "Fasce Eta",
+            "default": []
+          },
+          "sesso": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "donne",
+                "uomini"
+              ]
+            },
+            "type": "array",
+            "title": "Sesso",
+            "default": []
+          },
+          "aree": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "nord_ovest",
+                "nord_est",
+                "centro",
+                "sud",
+                "isole"
+              ]
+            },
+            "type": "array",
+            "title": "Aree",
+            "default": []
+          },
+          "fasce_reddito": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "basso",
+                "medio",
+                "alto"
+              ]
+            },
+            "type": "array",
+            "title": "Fasce Reddito",
+            "default": []
+          }
+        },
+        "type": "object",
+        "title": "TargetInput"
+      },
+      "Test": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "step_corrente": {
+            "type": "integer",
+            "maximum": 8.0,
+            "minimum": 1.0,
+            "title": "Step Corrente"
+          },
+          "prezzo_scelto": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prezzo Scelto"
+          },
+          "prodotto": {
+            "$ref": "#/components/schemas/Prodotto"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "step_corrente",
+          "prodotto"
+        ],
+        "title": "Test",
+        "description": "Un percorso 1–8 di un utente."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "ValoreConIntervallo": {
+        "properties": {
+          "valore": {
+            "type": "number",
+            "title": "Valore"
+          },
+          "intervallo": {
+            "$ref": "#/components/schemas/Intervallo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "valore",
+          "intervallo"
+        ],
+        "title": "ValoreConIntervallo",
+        "description": "Un numero (euro, pezzi) con il suo margine d'errore."
+      }
+    }
+  }
+}
