@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { nomeLivello, spiegazioneLivello, tacchePiene } from "./affidabilita";
+import {
+  SIGNIFICATO_AFFIDABILITA,
+  nomeLivello,
+  spiegazioneLivello,
+  tacchePiene,
+} from "./affidabilita";
 
 describe("affidabilita", () => {
   it("colora tante tacche quanto il punteggio arrotondato", () => {
@@ -18,5 +23,10 @@ describe("affidabilita", () => {
       expect(nomeLivello(livello)).toBe(livello);
       expect(spiegazioneLivello(livello).length).toBeGreaterThan(20);
     }
+  });
+
+  it("ricorda che l'indice misura la stabilità, non la vicinanza alle persone vere", () => {
+    expect(SIGNIFICATO_AFFIDABILITA).toContain("ripetendo la simulazione");
+    expect(SIGNIFICATO_AFFIDABILITA).toContain("persone vere");
   });
 });

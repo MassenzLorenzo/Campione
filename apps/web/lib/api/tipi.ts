@@ -21,6 +21,7 @@ export type StepInput = Schemi["StepInput"];
 
 export type TargetInput = Schemi["TargetInput"];
 export type Target = Schemi["Target"];
+export type Conteggio = Schemi["Conteggio"];
 
 export type RisultatoPricing = Schemi["RisultatoPricing"];
 export type RisultatoCompreresti = Schemi["RisultatoCompreresti"];

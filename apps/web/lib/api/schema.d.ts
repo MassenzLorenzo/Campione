@@ -266,7 +266,7 @@ export interface components {
     schemas: {
         /**
          * Affidabilita
-         * @description Quanto fidarsi di una stima. La regola che la calcola arriva con MOT-04.
+         * @description Quanto fidarsi di una stima. La regola è nell'ADR 0006 (motore/affidabilita.py).
          */
         Affidabilita: {
             /**
