@@ -49,7 +49,7 @@ cp .env.example .env.local               # in PowerShell: Copy-Item .env.example
 npm ci
 npm run dev
 ```
-Apri http://localhost:3000: la home dice se l'API è raggiungibile.
+Apri http://localhost:3000: la home dice se l'API è raggiungibile. La demo statica del percorso, con dati di esempio, è su http://localhost:3000/demo/step/1 e non ha bisogno dell'API.
 
 ### Controlli prima di una PR
 ```bash
