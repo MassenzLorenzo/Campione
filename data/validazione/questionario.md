@@ -9,7 +9,7 @@ Durata prevista: circa 10 minuti con 6 prodotti. Da verificare nella prova con 2
 - **Non raccogliere gli indirizzi email** (Impostazioni → Risposte → Raccogli indirizzi email: *Non raccogliere*).
 - **Non chiedere l'accesso a Google** e non limitare a una risposta per persona: entrambe le opzioni richiedono l'account.
 - **Una sezione per prodotto**, così la persona vede una scheda alla volta.
-- **Due versioni del modulo**: A con i prodotti in ordine 01 → 06, B in ordine 06 → 01. Si mandano in modo alterno e si annota nel foglio delle risposte quale versione è.
+- **Due versioni del modulo**: A con i prodotti in ordine 01, 03, 04, 05, 06, 07; B in ordine inverso 07, 06, 05, 04, 03, 01. Si mandano in modo alterno e si annota nel foglio delle risposte quale versione è. prodotto-02 è escluso (vedi `README.md`).
 - Nessuna domanda chiede nome, email, telefono o altri dati che identificano la persona.
 
 ---
@@ -44,7 +44,7 @@ Durata prevista: circa 10 minuti con 6 prodotti. Da verificare nella prova con 2
 - Isole (Sicilia, Sardegna)
 - Vivo all'estero
 
-**3. Quanto spesso compri prodotti di questo tipo ([categoria scelta, es. "creme per il viso"])?** *(obbligatoria, scelta singola)*
+**3. Quanto spesso compri creme idratanti per il viso?** *(obbligatoria, scelta singola)*
 - Almeno una volta al mese
 - Qualche volta all'anno
 - Raramente
@@ -52,7 +52,7 @@ Durata prevista: circa 10 minuti con 6 prodotti. Da verificare nella prova con 2
 
 ### Sezioni 2–7 · Un prodotto per sezione
 
-Ripetere questa sezione per ogni prodotto, copiando i dati dalla scheda `prodotti/prodotto-NN.json`. Il titolo della sezione è solo "Prodotto 1", "Prodotto 2" e così via, nell'ordine della versione del modulo.
+Ripetere questa sezione per ognuno dei 6 prodotti in `prodotti/`, copiando i dati dalla scheda `prodotto-NN.json`. Il titolo della sezione è solo "Prodotto 1", "Prodotto 2" e così via, nell'ordine della versione del modulo.
 
 > **Prodotto [N]**
 >
