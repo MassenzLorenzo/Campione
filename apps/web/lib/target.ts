@@ -130,13 +130,20 @@ export function larghezzaBarra(profili: number, gruppi: readonly Conteggio[]): n
 
 const unDecimale = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 });
 
-/** 15916412 → "15,9 milioni"; sotto il milione, il numero intero con i punti. */
+/** 15916412 → "15,9 milioni di persone"; sotto il milione 120000 → "120.000 persone". */
 export function personeInParole(persone: number): string {
-  if (persone >= 1_000_000) return `${unDecimale.format(persone / 1_000_000)} milioni`;
-  return formattaNumero(persone);
+  if (persone >= 1_000_000) {
+    const milioni = unDecimale.format(persone / 1_000_000);
+    return `${milioni} ${milioni === "1" ? "milione" : "milioni"} di persone`;
+  }
+  return `${formattaNumero(persone)} persone`;
 }
 
-/** 34.9 → "34,9%". Un decimale, così anche un target piccolo non diventa "0%". */
+/** Sotto questa quota il numero con un decimale diventerebbe "0%". */
+const QUOTA_MINIMA_MOSTRATA = 0.05;
+
+/** 34.9 → "34,9%"; una quota che con un decimale sarebbe "0%" → "meno dello 0,1%". */
 export function quotaInParole(quota: number): string {
+  if (quota < QUOTA_MINIMA_MOSTRATA) return "meno dello 0,1%";
   return `${unDecimale.format(quota)}%`;
 }
