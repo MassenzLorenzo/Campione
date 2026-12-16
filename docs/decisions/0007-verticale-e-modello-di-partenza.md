@@ -1,4 +1,4 @@
-# 0006 · Verticale e modello di partenza della direzione
+# 0007 · Verticale e modello di partenza della direzione
 
 - **Data:** 2026-12-16
 - **Stato:** accettata (16/12/2026)

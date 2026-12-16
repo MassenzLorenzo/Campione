@@ -32,7 +32,7 @@ I punteggi sono un indice di priorità basato su dati pubblici verificati, non m
 | **Tech: software e app** | 19 | **19** | Non rivisto con fonti primarie in questa review: escluso dal target "brand food e beauty". Resta la categoria più affollata di concorrenti e la più difficile da raggiungere in italiano con budget zero. |
 | **Elettronica di consumo** | 15 | **15** | Non rivisto con fonti primarie: pochi produttori italiani e acquisti guidati da specifiche tecniche. Fuori dal target pratico. |
 
-**Scelta approvata da Lorenzo il 16/12/2026 (dettagli nell'ADR 0006):** primo verticale **beauty/cosmetica**, con **food & beverage come secondo verticale**. La ricerca desk ponderata dà **beauty 82/100 e food 78/100** con i pesi di base; il margine è di 4 punti e non è robusto (se si pesa più il mercato, il food supera il beauty). Le **agenzie** restano un canale alternativo da provare con 3 contatti e 5 contatti commerciali (GTM-01 #45), non il primo cliente. Motivo: la cosmetica ha la maggiore propensione al commercio online tra i settori misurati, lanci documentati e un tessuto di imprese più strutturato; il food vince su dimensione del mercato e nuovi prodotti ma ha canale online meno documentato e molta frammentazione. **Nessuna delle due scelte è validata con clienti veri.**
+**Scelta approvata da Lorenzo il 16/12/2026 (dettagli nell'ADR 0007):** primo verticale **beauty/cosmetica**, con **food & beverage come secondo verticale**. La ricerca desk ponderata dà **beauty 82/100 e food 78/100** con i pesi di base; il margine è di 4 punti e non è robusto (se si pesa più il mercato, il food supera il beauty). Le **agenzie** restano un canale alternativo da provare con 3 contatti e 5 contatti commerciali (GTM-01 #45), non il primo cliente. Motivo: la cosmetica ha la maggiore propensione al commercio online tra i settori misurati, lanci documentati e un tessuto di imprese più strutturato; il food vince su dimensione del mercato e nuovi prodotti ma ha canale online meno documentato e molta frammentazione. **Nessuna delle due scelte è validata con clienti veri.**
 
 ### 1.3 Verifica delle fonti dei numeri citati
 
@@ -166,7 +166,7 @@ Lista aggiornata il 16 dicembre 2026. "Copertura italiano" significa che il sito
 - `traccia-domande.md`: domande sul **problema** (come decidono prezzo e lancio oggi, quanto spendono, cosa è andato male), non sulla nostra soluzione;
 - `modello-appunti.md`: modello anonimo con ID (per esempio `B-01`, `A-01`), solo tipo di azienda e ruolo, nessun nome, brand, email o telefono.
 
-Cosa misurare in ogni conversazione: quanti lanci all'anno, chi decide, quali dati usano, quanto spendono in ricerche/consulenze, quale ultimo lancio è andato male e perché, se il problema esiste davvero e quanto pesa. Non presentare la soluzione prima di aver capito il problema; solo alla fine, se chiedono, dire in una frase cosa facciamo. Se e quando verranno fatte, aggregare i risultati in questa review (sezione 1) e nell'ADR 0006.
+Cosa misurare in ogni conversazione: quanti lanci all'anno, chi decide, quali dati usano, quanto spendono in ricerche/consulenze, quale ultimo lancio è andato male e perché, se il problema esiste davvero e quanto pesa. Non presentare la soluzione prima di aver capito il problema; solo alla fine, se chiedono, dire in una frase cosa facciamo. Se e quando verranno fatte, aggregare i risultati in questa review (sezione 1) e nell'ADR 0007.
 
 ## 5. Rischi
 
@@ -239,4 +239,4 @@ In più: **checkpoint ogni venerdì** durante le settimane 6–10 (5 righe nel c
 
 ### Fonti consultate
 
-Tutte le fonti sono linkate nelle tabelle e in [`ricerca-desk-ponderata.md`](ricerca-desk-ponderata.md), dove sono divise tra **fonti 100% verificabili** e **fonti non 100% verificabili / parziali**, con i **dati mancanti** elencati senza stime nostre. Data di consultazione: **16 dicembre 2026**. I materiali per le conversazioni (ora in GTM-01 #45) sono in `docs/strategia/conversazioni/`. La decisione accettata è in `docs/decisions/0006-verticale-e-modello-di-partenza.md`; il pitch di 2 minuti è in `docs/strategia/pitch-2-min.md`.
+Tutte le fonti sono linkate nelle tabelle e in [`ricerca-desk-ponderata.md`](ricerca-desk-ponderata.md), dove sono divise tra **fonti 100% verificabili** e **fonti non 100% verificabili / parziali**, con i **dati mancanti** elencati senza stime nostre. Data di consultazione: **16 dicembre 2026**. I materiali per le conversazioni (ora in GTM-01 #45) sono in `docs/strategia/conversazioni/`. La decisione accettata è in `docs/decisions/0007-verticale-e-modello-di-partenza.md`; il pitch di 2 minuti è in `docs/strategia/pitch-2-min.md`.

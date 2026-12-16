@@ -41,5 +41,5 @@ Materiale preparato per STR-01 (#41) e ora spostato a **GTM-01 (#45)**. **Stato 
 Dopo ogni conversazione, aggiornare la tabella e scrivere il file anonimo. A conversazioni finite:
 
 1. riassumere in `docs/strategia/review-direzione.md` (sezioni 1 e 3) cosa conferma o smentisce il verticale beauty e l'interesse per uno studio a pagamento;
-2. aggiornare `docs/decisions/0006-verticale-e-modello-di-partenza.md` con l'esito;
+2. aggiornare `docs/decisions/0007-verticale-e-modello-di-partenza.md` con l'esito;
 3. segnalare solo numeri aggregati: quante aziende hanno un problema, quanto spendono oggi, quante chiedono un contatto.

@@ -2,7 +2,7 @@
 
 **Task:** STR-01 (#41) · **Data:** 16 dicembre 2026 · **Sostituisce**, con decisione approvata da Lorenzo il 16/12/2026, le 8 conversazioni previste da STR-01. Le conversazioni passano a GTM-01 (#45).
 
-> Cosa è e cosa non è: questa è una ricerca **desk** fatta su fonti pubbliche. Non è evidenza da clienti: non dimostra che un brand abbia il problema né che sia disposto a pagare 390 € o 1.490 €. Per questo la decisione dell'ADR 0006 resta da verificare con i primi contatti commerciali di GTM-01. Le fonti sono divise tra **100% verificabili** (ufficiali/primarie) e **non 100% verificabili** (terze parti, parziali o stime dichiarate); i dati che non esistono sono segnati come **dati mancanti** e **non vengono stimati da noi**. I punteggi sono un indice di priorità con regole dichiarate, non stime di fatturato.
+> Cosa è e cosa non è: questa è una ricerca **desk** fatta su fonti pubbliche. Non è evidenza da clienti: non dimostra che un brand abbia il problema né che sia disposto a pagare 390 € o 1.490 €. Per questo la decisione dell'ADR 0007 resta da verificare con i primi contatti commerciali di GTM-01. Le fonti sono divise tra **100% verificabili** (ufficiali/primarie) e **non 100% verificabili** (terze parti, parziali o stime dichiarate); i dati che non esistono sono segnati come **dati mancanti** e **non vengono stimati da noi**. I punteggi sono un indice di priorità con regole dichiarate, non stime di fatturato.
 
 ## 1. Risultato ponderato
 
@@ -28,7 +28,7 @@ Pesi decisi prima dei punteggi (somma 100), scala 1–5, punteggio finale su 100
 | **Mercato prevalente** (mercato 35, online 15, altri invariati) | 80 | **82** | Food |
 | **Online prevalente** (online 35, mercato 15, altri invariati) | **84** | 74 | Beauty |
 
-**Lettura:** con i pesi di base il **beauty è primo di 4 punti**, ma il margine non è robusto: se si dà più peso alla dimensione del mercato, il food supera il beauty; se si dà più peso al canale online, il beauty vince più nettamente. Il risultato sostiene la decisione dell'ADR 0006 (beauty primo, food secondo, accettata il 16/12/2026) con **confidenza media-bassa**, senza renderla definitiva. Anche il food resta un secondo verticale plausibile.
+**Lettura:** con i pesi di base il **beauty è primo di 4 punti**, ma il margine non è robusto: se si dà più peso alla dimensione del mercato, il food supera il beauty; se si dà più peso al canale online, il beauty vince più nettamente. Il risultato sostiene la decisione dell'ADR 0007 (beauty primo, food secondo, accettata il 16/12/2026) con **confidenza media-bassa**, senza renderla definitiva. Anche il food resta un secondo verticale plausibile.
 
 ### Agenzie: non incluse nel punteggio
 
@@ -101,4 +101,4 @@ Non ci sono dati verificati sulla spesa delle agenzie italiane per personas/synt
 
 **Dice:** con dati pubblici verificati e criteri dichiarati, il **beauty è il primo verticale di poco** (82 contro 78 su 100), grazie alla maggiore propensione al canale online e ai dati di mercato/lancio solidi; il food vince sulla dimensione del mercato e, se si pesa di più quel criterio, supera il beauty. Le agenzie hanno un tessuto ampio (oltre 28.000 agenzie pubblicitarie e 5.290 imprese di ricerche nel 2024) ma dati mancanti sul bisogno specifico.
 
-**Non dice:** se i brand pagherebbero 390 € o 1.490 €, quanto sia urgente il problema, quanto spendano oggi in test. Queste erano le domande delle 8 conversazioni, che non sono state fatte. Quindi la decisione accettata nell'ADR 0006 è **basata sulla ricerca desk** e va verificata con i primi contatti di GTM-01 (#45); non va presentata nei materiali commerciali come validata da clienti.
+**Non dice:** se i brand pagherebbero 390 € o 1.490 €, quanto sia urgente il problema, quanto spendano oggi in test. Queste erano le domande delle 8 conversazioni, che non sono state fatte. Quindi la decisione accettata nell'ADR 0007 è **basata sulla ricerca desk** e va verificata con i primi contatti di GTM-01 (#45); non va presentata nei materiali commerciali come validata da clienti.
