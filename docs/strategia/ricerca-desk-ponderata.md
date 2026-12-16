@@ -1,8 +1,8 @@
 # Ricerca di mercato ponderata (desk research)
 
-**Task:** STR-01 (#41) · **Data:** 16 dicembre 2026 · **Sostituisce**, su decisione dell'assegnatario del 16/12/2026 (da ratificare con Lorenzo nella review), le 8 conversazioni previste da STR-01. Le conversazioni restano un'attività utile per GTM-01 (#45).
+**Task:** STR-01 (#41) · **Data:** 16 dicembre 2026 · **Sostituisce**, con decisione approvata da Lorenzo il 16/12/2026, le 8 conversazioni previste da STR-01. Le conversazioni passano a GTM-01 (#45).
 
-> Cosa è e cosa non è: questa è una ricerca **desk** fatta su fonti pubbliche. Non è evidenza da clienti: non dimostra che un brand abbia il problema né che sia disposto a pagare 390 € o 1.490 €. Per questo la decisione resta una **proposta** da rivedere con i primi contatti commerciali. Le fonti sono divise tra **100% verificabili** (ufficiali/primarie) e **non 100% verificabili** (terze parti, parziali o stime dichiarate); i dati che non esistono sono segnati come **dati mancanti** e **non vengono stimati da noi**. I punteggi sono un indice di priorità con regole dichiarate, non stime di fatturato.
+> Cosa è e cosa non è: questa è una ricerca **desk** fatta su fonti pubbliche. Non è evidenza da clienti: non dimostra che un brand abbia il problema né che sia disposto a pagare 390 € o 1.490 €. Per questo la decisione dell'ADR 0006 resta da verificare con i primi contatti commerciali di GTM-01. Le fonti sono divise tra **100% verificabili** (ufficiali/primarie) e **non 100% verificabili** (terze parti, parziali o stime dichiarate); i dati che non esistono sono segnati come **dati mancanti** e **non vengono stimati da noi**. I punteggi sono un indice di priorità con regole dichiarate, non stime di fatturato.
 
 ## 1. Risultato ponderato
 
@@ -10,7 +10,7 @@ Pesi decisi prima dei punteggi (somma 100), scala 1–5, punteggio finale su 100
 
 | Criterio | Peso | Beauty | Food & beverage | Perché (dato verificato) |
 |---|---:|---:|---:|---|
-| **Dimensione e crescita del mercato** | 25 | **4** | **5** | Food: industria 204 mld € nel 2025 (stima CREA, +5,4% alimentare, −1,4% bevande; Eurostat +3,5% fatturato aggregato). Beauty: fatturato 18 mld € nel 2025 (+2,5%), consumi 12,8 mld (+3,2%). |
+| **Dimensione e crescita del mercato** | 25 | **4** | **5** | Food: industria 204 mld € nel 2025 (CREA, +5,4% alimentare, −1,4% bevande; Eurostat +3,5% fatturato aggregato). Beauty: fatturato 18 mld € nel 2025 (+2,5%), consumi 12,8 mld (+3,2%). |
 | **Propensione al canale online** | 25 | **5** | **3** | Beauty: 35,3% delle aziende del settore ha e-commerce (massima incidenza tra i settori, 2026); consumi digitali +11,2% nel 2025 contro +2,3% dei canali tradizionali; e-commerce 9,4% dei consumi 2024. Food: acquisti online Food & Grocery 4,9 mld € nel 2025 (+7% consuntivo), ma la spesa domestica resta in supermercati/ipermercati/discount (quote 2025 pubblicate); l'incidenza % delle aziende food con e-commerce **non è pubblicata**. |
 | **Frequenza di lancio / prodotti nuovi** | 15 | **4** | **5** | Food: 11.343 nuovi prodotti arrivati a scaffale nel 2024 nel paniere monitorato (7,8% del paniere; 73,6% alimentari; 3,2% del fatturato). Beauty: lanci documentati (295 con claim protezione UV nel 2024 = 7,7% del totale; 2.622 naturali nel 2023 = 63,9%), ma **totale lanci non pubblicato**. |
 | **Spazio competitivo per un panel italiano** | 15 | **3** | **3** | In Italia non ho trovato un self-service italiano con panel calibrato e margine d'errore pubblicato; ci sono agenzie/istituti (Ipsos, e fornitori associati Assirm) e piattaforme estere (neuroflash, SYMAR, ecc.). Evidenza di assenza, non censimento. |
@@ -28,7 +28,7 @@ Pesi decisi prima dei punteggi (somma 100), scala 1–5, punteggio finale su 100
 | **Mercato prevalente** (mercato 35, online 15, altri invariati) | 80 | **82** | Food |
 | **Online prevalente** (online 35, mercato 15, altri invariati) | **84** | 74 | Beauty |
 
-**Lettura:** con i pesi di base il **beauty è primo di 4 punti**, ma il margine non è robusto: se si dà più peso alla dimensione del mercato, il food supera il beauty; se si dà più peso al canale online, il beauty vince più nettamente. Il risultato conferma la proposta dell'ADR 0006 (beauty primo, food secondo) con **confidenza media-bassa**, non la rende definitiva. Anche il food resta un secondo verticale plausibile.
+**Lettura:** con i pesi di base il **beauty è primo di 4 punti**, ma il margine non è robusto: se si dà più peso alla dimensione del mercato, il food supera il beauty; se si dà più peso al canale online, il beauty vince più nettamente. Il risultato sostiene la decisione dell'ADR 0006 (beauty primo, food secondo, accettata il 16/12/2026) con **confidenza media-bassa**, senza renderla definitiva. Anche il food resta un secondo verticale plausibile.
 
 ### Agenzie: non incluse nel punteggio
 
@@ -44,7 +44,7 @@ Non ci sono dati verificati sulla spesa delle agenzie italiane per personas/synt
 
 | Dato | Valore pubblicato | Fonte e data |
 |---|---|---|
-| Fatturato industria alimentare e bevande 2025 | **204 mld €** (stima CREA); alimentare 175,9 mld; bevande 27,8 mld; 16,8% del manifatturiero; alimentare +5,4%, bevande −1,4%; 2024 rivisto a 197 mld | [CREA, comunicato 24/11/2026](https://www.crea.gov.it/it/-/industria-alimentare-e-bevande-204-miliardi-di-fatturato-nel-2025-crescono-valore-aggiunto-occupazione-ed-export) e [rapporto integrale](https://www.crea.gov.it/documents/68457/0/Rapporto+IAB+2026_web_DEF_19.11.2026.pdf/52a99019-4805-ee5b-0d11-eaaed2e46432?t=1795614069040) |
+| Fatturato industria alimentare e bevande 2025 | **204 mld €** (fonte CREA); alimentare 175,9 mld; bevande 27,8 mld; 16,8% del manifatturiero; alimentare +5,4%, bevande −1,4%; 2024 rivisto a 197 mld | [CREA, comunicato 24/11/2026](https://www.crea.gov.it/it/-/industria-alimentare-e-bevande-204-miliardi-di-fatturato-nel-2025-crescono-valore-aggiunto-occupazione-ed-export) e [rapporto integrale](https://www.crea.gov.it/documents/68457/0/Rapporto+IAB+2026_web_DEF_19.11.2026.pdf/52a99019-4805-ee5b-0d11-eaaed2e46432?t=1795614069040) |
 | Fatturato e produzione aggregati food & beverage 2025 | Fatturato **+3,5%**, produzione **+1,8%** (valori Eurostat imputati, flag `i`) | [Eurostat STS_INTV_A](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_intv_a?geo=IT&time=2025&nace_r2=C10_C11), [STS_INPR_A](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?geo=IT&time=2025&nace_r2=C10_C11), aggiornamento 16/12/2026 |
 | Export food & beverage 2025 | **61.568,7 mln €** (+4,6%); alimentare 49.550,4 mln (+6,6%), bevande 12.018,3 mln (−2,7%) | [CREA su dati Istat, 25/08/2026](https://www.crea.gov.it/documents/68457/0/Rapporto+commercio+estero+2025+%283%29.pdf/6ae9981b-9f16-e879-03ad-3144dce8b98b?t=1789128059877) |
 | Imprese food & beverage 2025 | **57.546 attive** (−1,3%), 65.928 registrate; 40,6% ditte individuali; 33,1% società di capitale; addetti 479.071 (2024; alimentare 437.469, bevande 41.600; 9,1 e 13 addetti medi); unità di lavoro 464 mila (+0,8%) | [CREA, rapporto 24/11/2026](https://www.crea.gov.it/documents/68457/0/Rapporto+IAB+2026_web_DEF_19.11.2026.pdf/52a99019-4805-ee5b-0d11-eaaed2e46432?t=1795614069040) |
@@ -101,4 +101,4 @@ Non ci sono dati verificati sulla spesa delle agenzie italiane per personas/synt
 
 **Dice:** con dati pubblici verificati e criteri dichiarati, il **beauty è il primo verticale di poco** (82 contro 78 su 100), grazie alla maggiore propensione al canale online e ai dati di mercato/lancio solidi; il food vince sulla dimensione del mercato e, se si pesa di più quel criterio, supera il beauty. Le agenzie hanno un tessuto ampio (oltre 28.000 agenzie pubblicitarie e 5.290 imprese di ricerche nel 2024) ma dati mancanti sul bisogno specifico.
 
-**Non dice:** se i brand pagherebbero 390 € o 1.490 €, quanto sia urgente il problema, quanto spendano oggi in test. Queste erano le domande delle 8 conversazioni, che non sono state fatte. Quindi la decisione dell'ADR 0006 resta una **proposta basata sulla ricerca desk**, da verificare con i primi contatti di GTM-01 (#45), e non va presentata nei materiali commerciali come validata da clienti.
+**Non dice:** se i brand pagherebbero 390 € o 1.490 €, quanto sia urgente il problema, quanto spendano oggi in test. Queste erano le domande delle 8 conversazioni, che non sono state fatte. Quindi la decisione accettata nell'ADR 0006 è **basata sulla ricerca desk** e va verificata con i primi contatti di GTM-01 (#45); non va presentata nei materiali commerciali come validata da clienti.

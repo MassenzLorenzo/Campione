@@ -1,6 +1,6 @@
 # Conversazioni con clienti possibili
 
-Materiale preparato per STR-01 (#41) e ora spostato a **GTM-01 (#45)**. **Stato al 16 dicembre 2026: 0 conversazioni su 8** (nessuna conversazione è stata fatta: servono persone vere). Per STR-01 le 8 conversazioni sono sostituite dalla ricerca desk ponderata in [`../ricerca-desk-ponderata.md`](../ricerca-desk-ponderata.md), come concordato con l'assegnatario e da ratificare con Lorenzo; non sono più un bloccante di STR-01. Questi file restano pronti per GTM-01.
+Materiale preparato per STR-01 (#41) e ora spostato a **GTM-01 (#45)**. **Stato al 16 dicembre 2026: 0 conversazioni su 8** (nessuna conversazione è stata fatta: servono persone vere). Per STR-01 le 8 conversazioni sono sostituite dalla ricerca desk ponderata in [`../ricerca-desk-ponderata.md`](../ricerca-desk-ponderata.md), approvata da Lorenzo il 16/12/2026; non sono più un bloccante di STR-01. Questi file restano pronti per GTM-01.
 
 ## Obiettivo
 

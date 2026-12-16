@@ -1,7 +1,7 @@
 # Pitch di 2 minuti — STR-01
 
 **Task:** STR-01 (#41) · **Data:** 16 dicembre 2026 · **Durata:** ~2 minuti + domande.
-Sostituisce la presentazione di 30 minuti prevista dalla issue, da ratificare con Lorenzo. I dettagli e le fonti sono in [`review-direzione.md`](review-direzione.md) e [`ricerca-desk-ponderata.md`](ricerca-desk-ponderata.md).
+Sostituisce la presentazione di 30 minuti prevista dalla issue (sostituzione approvata da Lorenzo il 16/12/2026). I dettagli e le fonti sono in [`review-direzione.md`](review-direzione.md) e [`ricerca-desk-ponderata.md`](ricerca-desk-ponderata.md).
 
 ## Testo
 
