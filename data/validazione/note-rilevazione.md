@@ -51,3 +51,12 @@ Rilevazione effettuata il 2026-12-16 nel browser, una scheda alla volta, con coo
 ## Confronto sottocategorie Amazon
 
 Non tutti i prodotti sono nella stessa sottocategoria. Sei prodotti (01, 02, 03, 04, 05, 07) sono in `Creme da giorno per il viso`; il prodotto 06 (L'Erbolario) è in `Burri corpo`. Le posizioni riportate nel CSV sono quelle della sottocategoria più specifica; nelle note ho indicato anche la posizione generale in `Bellezza`.
+
+## Correzioni dopo la rilevazione
+
+Fatte sui dati del 2026-12-16, senza nuove rilevazioni.
+
+- **`posizione_classifica` è solo il numero** (es. `88`), perché VAL-02 deve poter ordinare i prodotti. La sottocategoria Amazon di ogni prodotto resta scritta qui sopra.
+- **prodotto-04 e prodotto-05 su Amazon.it: `n_recensioni` = 0.** La rilevazione aveva trovato 0 recensioni, non un dato mancante. Il voto medio resta vuoto perché non esiste.
+- **prodotto-02 (Omia) escluso dalla validazione.** Non è in vendita (inserzione Amazon non disponibile, prodotto assente dal sito del brand) e non ha un prezzo. La scheda è in `esclusi/prodotto-02.json` e le sue righe restano nel CSV come dato rilevato.
+- **prodotto-06 (L'Erbolario) escluso dalla classifica di mercato.** Su Amazon.it è nella sottocategoria `Burri corpo`, quindi la sua posizione non si confronta con quella degli altri. Resta nel questionario e nel confronto con le persone della rete.
