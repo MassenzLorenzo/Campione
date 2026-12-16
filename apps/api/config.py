@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PSYCOPG_SCHEME = "postgresql+psycopg://"
@@ -48,3 +49,18 @@ class CorsSettings(BaseSettings):
     @property
     def origins(self) -> list[str]:
         return [o.strip().rstrip("/") for o in self.cors_origins.split(",") if o.strip()]
+
+
+class JobsSettings(BaseSettings):
+    """Worker delle simulazioni in background (MOT-03).
+
+    `JOBS_ATTIVI`: avvia il worker insieme all'API (falso nei processi che non devono
+    eseguire simulazioni). `JOBS_CONCORRENZA`: quante run girano insieme.
+    `JOBS_INTERVALLO_S`: ogni quanti secondi il worker cerca nuove run in coda.
+    """
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    jobs_attivi: bool = True
+    jobs_concorrenza: int = Field(default=2, ge=1, le=16)
+    jobs_intervallo_s: float = Field(default=1.0, gt=0, le=60)
