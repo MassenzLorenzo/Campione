@@ -4,7 +4,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from schemas.comuni import Percentuale, RunSimulazione
+from motore.affidabilita import Indice, Stima, StimaSiForseNo
+from schemas.comuni import Affidabilita, Intervallo, Percentuale, RunSimulazione
 
 Risposta = Literal["si", "forse", "no"]
 
@@ -13,6 +14,23 @@ class SiForseNo(BaseModel):
     si: Percentuale
     forse: Percentuale
     no: Percentuale
+
+
+def percentuale_da_stima(stima: Stima, indice: Indice) -> Percentuale:
+    return Percentuale(
+        valore=stima.valore,
+        intervallo=Intervallo(min=stima.min, max=stima.max),
+        affidabilita=Affidabilita(livello=indice.livello, punteggio=indice.punteggio),
+    )
+
+
+def si_forse_no_da_motore(stima: StimaSiForseNo) -> SiForseNo:
+    """Collega il motore (MOT-04) al contratto: le tre percentuali hanno lo stesso indice."""
+    return SiForseNo(
+        si=percentuale_da_stima(stima.si, stima.affidabilita),
+        forse=percentuale_da_stima(stima.forse, stima.affidabilita),
+        no=percentuale_da_stima(stima.no, stima.affidabilita),
+    )
 
 
 class RisultatoSegmento(SiForseNo):

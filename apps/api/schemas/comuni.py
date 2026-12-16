@@ -4,7 +4,8 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, Field, model_validator
 
-LivelloAffidabilita = Literal["alta", "media", "bassa"]
+from motore.affidabilita import LivelloAffidabilita
+
 StatoRun = Literal["in_coda", "in_corso", "completata", "fallita"]  # come nel database (INF-03)
 TipoRun = Literal["compreresti", "prezzo"]
 
@@ -23,7 +24,7 @@ class Intervallo(BaseModel):
 
 
 class Affidabilita(BaseModel):
-    """Quanto fidarsi di una stima. La regola che la calcola arriva con MOT-04."""
+    """Quanto fidarsi di una stima. La regola è nell'ADR 0006 (motore/affidabilita.py)."""
 
     livello: LivelloAffidabilita
     punteggio: float | None = Field(default=None, ge=0, le=10)
