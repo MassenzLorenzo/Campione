@@ -1,9 +1,9 @@
-"""Step 2 · Quanti clienti simulati entrano nel target e come sono distribuiti (S2-01).
+"""Step 2 · Come si distribuiscono i clienti simulati dentro il target (S2-01).
 
-Il panel di riferimento è l'Italia 18-79 anni rappresentata da PANEL_ITALIA profili.
-Un target è un filtro su quel panel: i profili del test sono la parte del panel che ci
-rientra, in proporzione alla popolazione Istat del target, e sono distribuiti per età e
-ripartizione con gli stessi pesi Istat (motore/profili.py).
+Ogni test simula sempre PROFILI_PER_TEST profili presi *dentro* il target, con le
+proporzioni Istat del target per età e ripartizione: precisione e costo sono gli stessi
+per ogni test, qualunque sia il target (decisione di Lorenzo nella review di S2-01).
+I conteggi coincidono con quelli di `genera_profili(PROFILI_PER_TEST, seed, target)`.
 """
 
 from collections import Counter
@@ -21,11 +21,8 @@ from motore.profili import (
     pesi_strati,
 )
 
-PANEL_ITALIA = 200
-"""Profili che rappresentano tutta l'Italia 18-79 anni (DAT-01: 100 o 200)."""
-
-PROFILI_MINIMI = 50
-"""Sotto questo numero di profili i risultati sono poco affidabili (issue S2-01)."""
+PROFILI_PER_TEST = 200
+"""Clienti simulati per ogni test (DAT-01 prevedeva 100 o 200)."""
 
 
 @dataclass(frozen=True)
@@ -33,24 +30,23 @@ class RiepilogoTarget:
     n_profili: int
     per_eta: dict[FasciaEta, int]
     per_ripartizione: dict[Ripartizione, int]
-
-    @property
-    def troppo_stretto(self) -> bool:
-        return self.n_profili < PROFILI_MINIMI
+    persone: int
+    """Persone di 18-79 anni in Italia che rientrano nel target (Istat)."""
+    quota_italiani: float
+    """Percentuale degli italiani di 18-79 anni che rientra nel target (Istat), da 0 a 100."""
 
 
 def riepiloga(
     target: Target,
-    panel: int = PANEL_ITALIA,
+    n_profili: int = PROFILI_PER_TEST,
     distribuzioni: Distribuzioni | None = None,
 ) -> RiepilogoTarget:
-    """Profili del panel che rientrano nel target, totale e per fascia d'età e ripartizione."""
+    """Profili del test per fascia d'età e ripartizione, e quanta Italia rappresenta il target."""
     dati = distribuzioni or carica_distribuzioni()
     pesi = pesi_strati(dati, target)
     if not pesi:
         raise ValueError("Il target scelto non contiene nessuna persona.")
-    quota = sum(pesi.values()) / sum(pesi_strati(dati).values())
-    n_profili = max(1, round(panel * quota))
+    persone = sum(pesi.values())
     celle = alloca(pesi, n_profili)
 
     per_eta: Counter[FasciaEta] = Counter()
@@ -65,4 +61,6 @@ def riepiloga(
         n_profili=n_profili,
         per_eta={f: per_eta[f] for f in fasce},
         per_ripartizione={r: per_ripartizione[r] for r in ripartizioni},
+        persone=round(persone),
+        quota_italiani=100 * persone / sum(pesi_strati(dati).values()),
     )

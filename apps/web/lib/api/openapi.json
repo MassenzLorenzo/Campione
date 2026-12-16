@@ -268,7 +268,7 @@
           "2 · target"
         ],
         "summary": "Imposta Target",
-        "description": "Salva il target e restituisce quanti profili ci sono e come sono distribuiti.",
+        "description": "Salva il target e restituisce come si distribuiscono i 200 clienti simulati.",
         "operationId": "imposta_target_test__test_id__target_put",
         "parameters": [
           {
@@ -1669,7 +1669,7 @@
             "type": "integer",
             "minimum": 1.0,
             "title": "Profili Totali",
-            "description": "Clienti simulati che rientrano nel target"
+            "description": "Clienti simulati del test, sempre gli stessi"
           },
           "per_eta": {
             "items": {
@@ -1685,24 +1685,27 @@
             "type": "array",
             "title": "Per Area"
           },
-          "avviso": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Avviso",
-            "description": "Presente se il target ha meno di 50 profili"
+          "persone": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Persone",
+            "description": "Italiani di 18-79 anni nel target (Istat)"
+          },
+          "quota_italiani": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Quota Italiani",
+            "description": "Percentuale degli italiani di 18-79 anni nel target. Dato Istat, non una stima dei clienti simulati: non ha intervallo né affidabilità"
           }
         },
         "type": "object",
         "required": [
           "profili_totali",
           "per_eta",
-          "per_area"
+          "per_area",
+          "persone",
+          "quota_italiani"
         ],
         "title": "Target"
       },

@@ -27,9 +27,13 @@ class Conteggio(BaseModel):
 
 
 class Target(TargetInput):
-    profili_totali: int = Field(ge=1, description="Clienti simulati che rientrano nel target")
+    profili_totali: int = Field(ge=1, description="Clienti simulati del test, sempre gli stessi")
     per_eta: list[Conteggio]
     per_area: list[Conteggio]
-    avviso: str | None = Field(
-        default=None, description="Presente se il target ha meno di 50 profili"
+    persone: int = Field(ge=0, description="Italiani di 18-79 anni nel target (Istat)")
+    quota_italiani: float = Field(
+        ge=0,
+        le=100,
+        description="Percentuale degli italiani di 18-79 anni nel target. Dato Istat, "
+        "non una stima dei clienti simulati: non ha intervallo né affidabilità",
     )

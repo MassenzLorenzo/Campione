@@ -116,7 +116,7 @@ export interface paths {
         get: operations["leggi_target_test__test_id__target_get"];
         /**
          * Imposta Target
-         * @description Salva il target e restituisce quanti profili ci sono e come sono distribuiti.
+         * @description Salva il target e restituisce come si distribuiscono i 200 clienti simulati.
          */
         put: operations["imposta_target_test__test_id__target_put"];
         post?: never;
@@ -579,7 +579,7 @@ export interface components {
             quinti_reddito: number[];
             /**
              * Profili Totali
-             * @description Clienti simulati che rientrano nel target
+             * @description Clienti simulati del test, sempre gli stessi
              */
             profili_totali: number;
             /** Per Eta */
@@ -587,10 +587,15 @@ export interface components {
             /** Per Area */
             per_area: components["schemas"]["Conteggio"][];
             /**
-             * Avviso
-             * @description Presente se il target ha meno di 50 profili
+             * Persone
+             * @description Italiani di 18-79 anni nel target (Istat)
              */
-            avviso?: string | null;
+            persone: number;
+            /**
+             * Quota Italiani
+             * @description Percentuale degli italiani di 18-79 anni nel target. Dato Istat, non una stima dei clienti simulati: non ha intervallo né affidabilità
+             */
+            quota_italiani: number;
         };
         /** TargetInput */
         TargetInput: {

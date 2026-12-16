@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from db import models
 from motore.profili import FasciaEta, Ripartizione
 from motore.profili import Target as FiltroProfili
-from motore.target import PROFILI_MINIMI, RiepilogoTarget, riepiloga
+from motore.target import RiepilogoTarget, riepiloga
 from routers.prodotto import NOT_FOUND_RESPONSE, SessionDep, get_test_or_404
 from schemas.target import Conteggio, Target, TargetInput
 
@@ -34,17 +34,6 @@ def _filtro(target: TargetInput) -> FiltroProfili:
     )
 
 
-def _avviso(riepilogo: RiepilogoTarget) -> str | None:
-    if not riepilogo.troppo_stretto:
-        return None
-    n = riepilogo.n_profili
-    quanti = "1 cliente simulato" if n == 1 else f"{n} clienti simulati"
-    return (
-        f"Con questo target c'è spazio solo per {quanti}: i risultati saranno poco "
-        f"affidabili. Togli qualche filtro per arrivare ad almeno {PROFILI_MINIMI}."
-    )
-
-
 def _to_target(target: TargetInput, riepilogo: RiepilogoTarget) -> Target:
     return Target(
         **target.model_dump(),
@@ -56,7 +45,8 @@ def _to_target(target: TargetInput, riepilogo: RiepilogoTarget) -> Target:
             Conteggio(etichetta=ETICHETTE_AREA[r], profili=n)
             for r, n in riepilogo.per_ripartizione.items()
         ],
-        avviso=_avviso(riepilogo),
+        persone=riepilogo.persone,
+        quota_italiani=round(riepilogo.quota_italiani, 1),
     )
 
 
@@ -68,7 +58,7 @@ def _get_row(session: Session, test: models.Test) -> models.Target | None:
 
 @router.put("/test/{test_id}/target")
 def imposta_target(test_id: str, target: TargetInput, session: SessionDep) -> Target:
-    """Salva il target e restituisce quanti profili ci sono e come sono distribuiti."""
+    """Salva il target e restituisce come si distribuiscono i 200 clienti simulati."""
     test = get_test_or_404(session, test_id)
     riepilogo = riepiloga(_filtro(target))
     row = _get_row(session, test) or models.Target(test_id=test.id)

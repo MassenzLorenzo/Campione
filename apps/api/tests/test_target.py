@@ -13,7 +13,7 @@ from db.models import Target as TargetRow
 from db.models import Test
 from db.session import get_session
 from main import app
-from motore.target import PANEL_ITALIA
+from motore.target import PROFILI_PER_TEST
 
 PRODOTTO = {
     "nome": "Crema mani al fico",
@@ -65,8 +65,8 @@ def _put(client: TestClient, test_id: str, target: dict[str, Any]) -> dict[str, 
 def test_senza_target_salvato_tutta_italia(client: TestClient, test_id: str) -> None:
     target = client.get(f"/test/{test_id}/target").json()
 
-    assert target["profili_totali"] == PANEL_ITALIA
-    assert target["avviso"] is None
+    assert target["profili_totali"] == PROFILI_PER_TEST
+    assert target["quota_italiani"] == 100
     assert [c["etichetta"] for c in target["per_area"]] == [
         "Nord-ovest",
         "Nord-est",
@@ -84,7 +84,9 @@ def test_salva_e_rilegge_il_target(client: TestClient, test_id: str) -> None:
     assert salvato == client.get(f"/test/{test_id}/target").json()
     assert {k: salvato[k] for k in scelto} == scelto
     assert salvato["ripartizioni"] == []
-    assert 0 < salvato["profili_totali"] < PANEL_ITALIA
+    assert salvato["profili_totali"] == PROFILI_PER_TEST
+    assert 0 < salvato["quota_italiani"] < 100
+    assert salvato["persone"] > 0
     assert [c["etichetta"] for c in salvato["per_eta"]] == ["25–34 anni", "35–44 anni"]
     assert sum(c["profili"] for c in salvato["per_eta"]) == salvato["profili_totali"]
     assert sum(c["profili"] for c in salvato["per_area"]) == salvato["profili_totali"]
@@ -103,18 +105,13 @@ def test_salva_filtri_e_numero_di_profili_nel_database(
     assert rows[0].n_profili == salvato["profili_totali"]
 
 
-def test_target_stretto_ha_un_avviso(client: TestClient, test_id: str) -> None:
+def test_target_stretto_ha_comunque_200_profili(client: TestClient, test_id: str) -> None:
     target = _put(client, test_id, STRETTO)
 
-    assert target["profili_totali"] == 1
-    assert target["avviso"].startswith("Con questo target c'è spazio solo per 1 cliente simulato:")
-
-
-def test_avviso_al_plurale(client: TestClient, test_id: str) -> None:
-    target = _put(client, test_id, {"fasce_eta": ["75-79"]})
-
-    assert 1 < target["profili_totali"] < 50
-    assert f"solo per {target['profili_totali']} clienti simulati:" in target["avviso"]
+    assert target["profili_totali"] == PROFILI_PER_TEST
+    assert target["per_eta"] == [{"etichetta": "75–79 anni", "profili": PROFILI_PER_TEST}]
+    assert target["per_area"] == [{"etichetta": "Isole", "profili": PROFILI_PER_TEST}]
+    assert 0 < target["quota_italiani"] < 1
 
 
 @pytest.mark.parametrize(

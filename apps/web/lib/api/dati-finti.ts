@@ -62,26 +62,27 @@ export const testFinto = {
 
 // Step 2 · Scegli il target
 
-// Numeri calcolati con motore/target.py (panel di 200 profili, dati Istat di DAT-01),
-// per il target 35–54 anni: non sono inventati.
+// Numeri calcolati con motore/target.py (200 profili dentro il target, dati Istat di
+// DAT-01), per il target 35–54 anni: non sono inventati.
 export const targetFinto = {
   fasce_eta: ["35-44", "45-54"],
   sessi: [],
   ripartizioni: [],
   quinti_reddito: [],
-  profili_totali: 70,
+  profili_totali: 200,
   per_eta: [
-    { etichetta: "35–44 anni", profili: 31 },
-    { etichetta: "45–54 anni", profili: 39 },
+    { etichetta: "35–44 anni", profili: 87 },
+    { etichetta: "45–54 anni", profili: 113 },
   ],
   per_area: [
-    { etichetta: "Nord-ovest", profili: 19 },
-    { etichetta: "Nord-est", profili: 14 },
-    { etichetta: "Centro", profili: 14 },
-    { etichetta: "Sud", profili: 16 },
-    { etichetta: "Isole", profili: 7 },
+    { etichetta: "Nord-ovest", profili: 54 },
+    { etichetta: "Nord-est", profili: 39 },
+    { etichetta: "Centro", profili: 40 },
+    { etichetta: "Sud", profili: 45 },
+    { etichetta: "Isole", profili: 22 },
   ],
-  avviso: null,
+  persone: 15916412,
+  quota_italiani: 34.9,
 } satisfies Target;
 
 // Step 3 · Pricing
