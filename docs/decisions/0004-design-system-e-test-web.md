@@ -1,4 +1,4 @@
-# 0003 · Design system dell'interfaccia e test del web
+# 0004 · Design system dell'interfaccia e test del web
 
 - **Data:** 2026-12-16
 - **Stato:** proposta
@@ -20,5 +20,5 @@ Stile delle schede B (la persona con più schede nel flusso finale), definito co
 ## Conseguenze
 - Le issue UI usano i token e i componenti esistenti. Un colore o un componente nuovo si aggiunge al design system, non nella singola pagina.
 - La logica (formati, dati dei grafici, stato degli step) va in `lib/` dove si testa. I componenti si controllano a vista finché non serve Testing Library.
-- INF-02 deve eseguire anche `npm test` nella CI del web.
+- La CI del web (`.github/workflows/ci.yml`) esegue anche `npm test`.
 - Da rivedere dopo i primi test con utenti, se lo stile non risulta chiaro.
