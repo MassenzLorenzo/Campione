@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 
+import { LinkBottone } from "@/components/campione/link-bottone";
 import { Badge } from "@/components/ui/badge";
 import { getApiHealth } from "@/lib/health";
 
@@ -20,6 +21,9 @@ export default function Home() {
         Simula i clienti prima di produrre: scopri se un prodotto nuovo venderà, a quale prezzo e
         con quale margine.
       </p>
+      <div>
+        <LinkBottone href="/test/nuovo">Inizia un nuovo test</LinkBottone>
+      </div>
       <div className="flex items-center gap-3 text-sm">
         <span>Stato del servizio:</span>
         <Suspense fallback={<Badge variant="secondary">Controllo in corso…</Badge>}>
