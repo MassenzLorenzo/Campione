@@ -3,7 +3,7 @@
  * Non lanciano mai: ogni problema diventa un esito con un messaggio in italiano.
  */
 
-import { chiamaApi, indirizzoApiTest, putJson } from "@/lib/api/richiesta";
+import { chiamaApi, indirizzoApiTest, corpoJson } from "@/lib/api/richiesta";
 import type { StepInput, Test } from "@/lib/api/tipi";
 import type { NumeroStep } from "@/lib/percorso";
 
@@ -41,5 +41,5 @@ export function leggiTest(testId: string): Promise<EsitoTest> {
  */
 export function aggiornaStep(testId: string, step: NumeroStep): Promise<EsitoTest> {
   const corpo: StepInput = { step };
-  return chiama(indirizzoApiTest(testId, "/step"), putJson(corpo));
+  return chiama(indirizzoApiTest(testId, "/step"), corpoJson(corpo));
 }
