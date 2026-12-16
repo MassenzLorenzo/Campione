@@ -117,5 +117,6 @@ Dopo la prova si corregge il modulo, si cancellano le 2 risposte di prova dal fo
 
 I link **non sono nel repo**, perché il repo è pubblico: chiunque potrebbe compilare il modulo e sporcare i dati. Li ha chi ha creato i moduli e vanno condivisi solo nel canale del team.
 
-**Prova fatta il:** _(da compilare)_
-**Correzioni dopo la prova:** _(da compilare)_
+**Prova con 2 persone:** non fatta. Il 2026-12-16 Lorenzo ha accettato di toglierla dai criteri della issue #10; c'è solo la prova tecnica descritta sopra.
+
+**Consigliato al suo posto:** mandare prima il link a 2 sole persone, una per versione, e leggere le loro risposte prima di mandarlo alle altre. Se i commenti sono vuoti o qualcosa non si capisce, si corregge il modulo prima di continuare.
