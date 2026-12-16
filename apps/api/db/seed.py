@@ -29,13 +29,14 @@ def seed_demo(session: Session) -> Test:
             Prodotto(
                 test_id=test.id,
                 nome="Crema spalmabile al pistacchio",
-                categoria="Food · creme spalmabili",
+                categoria="food",
                 descrizione=(
                     "Crema dolce spalmabile con pistacchio, senza olio di palma. "
                     "Pensata per la colazione e la merenda."
                 ),
                 confezione="Vasetto di vetro da 200 g",
                 prezzo_indicativo=Decimal("6.90"),
+                canale_vendita="e-commerce del brand",
             ),
             Target(
                 test_id=test.id,
