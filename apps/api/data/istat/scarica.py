@@ -248,7 +248,9 @@ def main() -> None:
     anni["reddito"], reddito = estrai_reddito(leggi_righe(scarica(REDDITO)))
     salva_csv(CARTELLA / "reddito.csv", ["ripartizione", "quinto", "quota"], reddito)
 
-    (CARTELLA / "FONTE.md").write_text(crea_fonte(anni, date.today()), encoding="utf-8")
+    (CARTELLA / "FONTE.md").write_text(
+        crea_fonte(anni, date.today()), encoding="utf-8", newline="\n"
+    )
     print(f"Salvati i dati Istat in {CARTELLA}: {anni}")
 
 
