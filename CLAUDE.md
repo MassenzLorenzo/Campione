@@ -47,7 +47,7 @@ cd apps/api && uv run ruff check . && uv run ruff format --check . && uv run myp
 cd apps/web && npm ci && npm run dev
 cd apps/web && npm run lint && npx tsc --noEmit && npm test && npm run build
 ```
-Validi da INF-01. Arrivano con le issue successive: le migrazioni (`cd apps/api && uv run alembic upgrade head`, INF-03) e la CI (INF-02). Se un comando non esiste ancora, non inventarlo, dillo.
+Validi da INF-01. Le migrazioni (`cd apps/api && uv run alembic upgrade head`) da INF-03, la CI (`.github/workflows/ci.yml`) da INF-02. I test del database usano il Postgres di `docker compose` (database `campione_test`): se è spento vengono saltati in locale, nella CI falliscono. Se un comando non esiste ancora, non inventarlo, dillo.
 
 ## Cose da non fare mai
 - Committare segreti, chiavi API o file `.env`. Solo `.env.example`.

@@ -38,6 +38,8 @@ docker compose ps                        # lo stato deve diventare "healthy"
 cd apps/api
 cp .env.example .env                     # in PowerShell: Copy-Item .env.example .env
 uv sync
+uv run alembic upgrade head              # crea o aggiorna le tabelle
+uv run python -m db.seed                 # facoltativo: un test demo con prodotto e target
 uv run uvicorn main:app --reload
 ```
 Controlla che risponda: apri http://localhost:8000/health (deve mostrare `{"status":"ok"}`). La documentazione delle API è su http://localhost:8000/docs.
