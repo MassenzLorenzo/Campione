@@ -17,6 +17,9 @@ class CallRecord:
     cost_usd: Decimal
     cached: bool
     attempts: int
+    # Model whose price was used. It differs from `model` only when a server-side fallback
+    # answered with a model missing from the price list: then the requested model's price is used.
+    priced_as: str = ""
 
 
 @dataclass(frozen=True)

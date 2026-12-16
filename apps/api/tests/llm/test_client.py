@@ -180,3 +180,23 @@ def test_embeddings_are_deterministic_and_recorded() -> None:
 def test_invalid_limits_are_rejected() -> None:
     with pytest.raises(ValueError):
         LLMClient(FakeProvider(), FakeProvider(), max_concurrency=0)
+
+
+class _FallbackProvider:
+    """Requested model with a price; the server-side fallback answers with one without."""
+
+    name = "test"
+    model = "claude-opus-5-5"
+
+    async def chat(self, request: ChatRequest) -> ChatResult:
+        usage = Usage(input_tokens=1_000_000, output_tokens=0)
+        return ChatResult("ok", "modello-di-riserva", usage, "end_turn")
+
+
+def test_unpriced_fallback_model_is_priced_as_the_requested_one() -> None:
+    client = LLMClient(_FallbackProvider(), FakeProvider())
+    result = asyncio.run(client.chat(_request()))
+    record = client.ledger.records[0]
+    assert result.model == "modello-di-riserva"
+    assert (record.model, record.priced_as) == ("modello-di-riserva", "claude-opus-5-5")
+    assert client.ledger.totals().costo_usd == Decimal("4")

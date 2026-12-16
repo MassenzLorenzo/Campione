@@ -16,7 +16,7 @@ from typing import TypeVar
 from llm.cache import ResultCache, cache_key
 from llm.errors import LLMTimeoutError, TransientLLMError
 from llm.ledger import CallRecord, RunLedger
-from llm.pricing import cost_usd
+from llm.pricing import cost_usd, has_price
 from llm.providers import ChatProvider, EmbedProvider
 from llm.types import ChatRequest, ChatResult, EmbedResult, Usage
 
@@ -72,6 +72,7 @@ class LLMClient:
             result.usage.output_tokens,
             cached=False,
             attempts=attempts,
+            requested_model=provider.model,
         )
         if self.cache is not None and result.stop_reason in CACHEABLE_STOP_REASONS:
             self.cache.set(key, result)
@@ -98,10 +99,13 @@ class LLMClient:
         *,
         cached: bool,
         attempts: int,
+        requested_model: str | None = None,
     ) -> None:
-        cost = cost_usd(model, Usage(input_tokens, output_tokens)) if not cached else _ZERO
+        # Never fail after a paid call: an unknown fallback model is priced as the requested one.
+        priced_as = model if has_price(model) or requested_model is None else requested_model
+        cost = _ZERO if cached else cost_usd(priced_as, Usage(input_tokens, output_tokens))
         self.ledger.add(
-            CallRecord(kind, model, input_tokens, output_tokens, cost, cached, attempts)
+            CallRecord(kind, model, input_tokens, output_tokens, cost, cached, attempts, priced_as)
         )
 
     async def _call_with_retry(self, call: Callable[[], Awaitable[T]]) -> tuple[T, int]:
