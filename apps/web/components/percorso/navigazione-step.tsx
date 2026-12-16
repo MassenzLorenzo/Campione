@@ -5,15 +5,22 @@ import { indirizzoStep, stepVicini } from "@/lib/navigazione";
 import { trovaStep, type NumeroStep } from "@/lib/percorso";
 import { cn } from "@/lib/utils";
 
+/**
+ * Cosa fa Avanti:
+ * - `azione`: la server action che salva lo step successivo e lo apre;
+ * - `modulo`: invia il form dello step con questo id, che salva i dati e poi va avanti.
+ */
+export type Avanti = { azione: () => Promise<void> } | { modulo: string };
+
 export interface NavigazioneStepProps {
-  testId: string;
+  /** null: il test non esiste ancora (step 1 di un test nuovo). */
+  testId: string | null;
   numero: NumeroStep;
-  /** La server action che salva lo step successivo e lo apre. */
-  avanti: () => Promise<void>;
+  avanti: Avanti;
   erroreSalvataggio: boolean;
 }
 
-/** Indietro e Avanti tra gli step di un test. Avanti salva lo step sul server. */
+/** Indietro e Avanti tra gli step di un test. Avanti salva sul server. */
 export function NavigazioneStep({
   testId,
   numero,
@@ -21,6 +28,7 @@ export function NavigazioneStep({
   erroreSalvataggio,
 }: NavigazioneStepProps) {
   const { precedente, successivo } = stepVicini(numero);
+  const classiAvanti = cn(buttonVariants(), "h-10 px-4");
 
   return (
     <nav aria-label="Step del test" className="mt-sezione flex flex-col gap-3 border-t pt-6">
@@ -30,7 +38,7 @@ export function NavigazioneStep({
         </p>
       )}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        {precedente ? (
+        {precedente && testId !== null ? (
           <LinkBottone href={indirizzoStep(testId, precedente)} variante="outline">
             <ArrowLeft aria-hidden />
             Indietro
@@ -38,15 +46,22 @@ export function NavigazioneStep({
         ) : (
           <span />
         )}
-        {successivo ? (
-          <form action={avanti}>
-            <button type="submit" className={cn(buttonVariants(), "h-10 px-4")}>
+        {successivo === null && (
+          <p className="text-sm text-inchiostro-tenue">Sei all&apos;ultimo step del percorso.</p>
+        )}
+        {successivo !== null && "modulo" in avanti && (
+          <button type="submit" form={avanti.modulo} className={classiAvanti}>
+            Avanti: {trovaStep(successivo).titolo}
+            <ArrowRight aria-hidden />
+          </button>
+        )}
+        {successivo !== null && "azione" in avanti && (
+          <form action={avanti.azione}>
+            <button type="submit" className={classiAvanti}>
               Avanti: {trovaStep(successivo).titolo}
               <ArrowRight aria-hidden />
             </button>
           </form>
-        ) : (
-          <p className="text-sm text-inchiostro-tenue">Sei all&apos;ultimo step del percorso.</p>
         )}
       </div>
     </nav>
