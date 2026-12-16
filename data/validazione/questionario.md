@@ -62,21 +62,24 @@ Ripetere questa sezione per ognuno dei 6 prodotti in `prodotti/`, copiando i dat
 > Confezione: [confezione]
 > Prezzo: [prezzo_indicativo] €
 > Dove si compra: [canale_vendita]
->
-> *(immagine, se presente in `immagine_url`)*
 
-**a. Cosa ne pensi di questo prodotto? Lo compreresti? Perché sì o perché no?** *(obbligatoria, paragrafo)*
+Nessuna immagine: il motore riceve solo il testo della scheda, quindi anche le persone vedono solo il testo. Il prezzo si scrive con la virgola e due decimali (es. `9,10 €`).
+
+Nei titoli delle tre domande compare il nome del prodotto. Così nel foglio delle risposte ogni colonna dice a quale prodotto si riferisce, anche se le versioni A e B hanno un ordine diverso.
+
+**a. Cosa ne pensi di «[nome]»? Lo compreresti? Perché sì o perché no?** *(obbligatoria, paragrafo, almeno 20 caratteri)*
 
 Testo di aiuto sotto la domanda: *Scrivi liberamente, anche solo due o tre frasi.*
+Messaggio se il testo è troppo corto: *Scrivi almeno una frase: ci interessa il perché.*
 
-**b. Quanto è probabile che tu lo compri?** *(obbligatoria, scelta singola)*
+**b. Quanto è probabile che tu compri «[nome]»?** *(obbligatoria, scelta singola)*
 - 1 · Sicuramente no
 - 2 · Probabilmente no
 - 3 · Non so
 - 4 · Probabilmente sì
 - 5 · Sicuramente sì
 
-**c. Conoscevi già questo prodotto?** *(obbligatoria, scelta singola)*
+**c. Conoscevi già «[nome]»?** *(obbligatoria, scelta singola)*
 - Sì, l'ho comprato
 - Sì, lo conosco ma non l'ho mai comprato
 - No
@@ -93,8 +96,8 @@ La domanda **a** viene sempre prima della **b**: prima il commento libero, poi i
 
 ## Note per chi prepara il modulo
 
-- Il testo della scheda deve essere **identico** a quello dato al motore: niente aggettivi in più, niente immagini diverse.
-- Le etichette 1–5 della domanda **b** vanno tenute allineate alle frasi di riferimento del metodo SSR, quando l'ADR di RIC-01 le avrà fissate.
+- Il testo della scheda deve essere **identico** a quello dato al motore: niente aggettivi in più e niente immagini.
+- Le etichette 1–5 della domanda **b** sono la scala per le persone. Le frasi di riferimento dell'ADR 0003 servono solo al motore per convertire i commenti in voto. Il voto dato dalla persona serve anche a verificare quella conversione (ADR 0003, "Conseguenze").
 - Prima dell'invio, sostituire tutti i segnaposto tra parentesi quadre.
 
 ## Checklist per la prova con 2 persone
