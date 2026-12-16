@@ -29,7 +29,7 @@ def _not_found() -> HTTPException:
     return HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Test non trovato.")
 
 
-def _get_test(session: Session, test_id: str) -> models.Test:
+def get_test_or_404(session: Session, test_id: str) -> models.Test:
     try:
         key = uuid.UUID(test_id)
     except ValueError:
@@ -101,7 +101,7 @@ def crea_test(prodotto: ProdottoInput, session: SessionDep) -> Test:
 
 @router.get("/test/{test_id}", responses=NOT_FOUND_RESPONSE)
 def leggi_test(test_id: str, session: SessionDep) -> Test:
-    test = _get_test(session, test_id)
+    test = get_test_or_404(session, test_id)
     return _to_test(test, _get_prodotto(session, test))
 
 
@@ -110,14 +110,14 @@ def leggi_test(test_id: str, session: SessionDep) -> Test:
 )
 def cancella_test(test_id: str, session: SessionDep) -> Response:
     """Cancella il test e tutto quello che contiene (prodotto, target, run, scenari)."""
-    session.delete(_get_test(session, test_id))
+    session.delete(get_test_or_404(session, test_id))
     session.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.put("/test/{test_id}/prodotto", responses=NOT_FOUND_RESPONSE)
 def modifica_prodotto(test_id: str, prodotto: ProdottoInput, session: SessionDep) -> Prodotto:
-    test = _get_test(session, test_id)
+    test = get_test_or_404(session, test_id)
     row = _get_prodotto(session, test)
     _write_prodotto(row, prodotto)
     test.nome = prodotto.nome
