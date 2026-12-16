@@ -76,7 +76,7 @@ Cosa si vede:
 
 ## Conseguenze
 - MOT-02 ha formula, frasi, modello e regola sì/forse/no già decisi, e un notebook da cui partire.
-- L'API in produzione dovrà caricare PyTorch e il modello: circa 500 MB di RAM in più. Da tenere presente in INF-04 per il piano Railway. Se non ci sta, si passa a un embedding via API tramite `llm/`, senza toccare il motore.
+- L'API in produzione dovrà installare PyTorch e caricare il modello, che pesa circa 460 MB su disco. Va verificato in INF-04 che il piano Railway regga immagine e memoria. Se non ci sta, si passa a un embedding via API tramite `llm/`, senza toccare il motore.
 - La temperatura `T` è il primo parametro da calibrare con le risposte vere, perché corregge lo schiacciamento verso il centro.
 - Il questionario di VAL-01 chiede a ogni persona un commento libero e poi un voto da 1 a 5. È il dato giusto per misurare SSR su testi veri in italiano: confrontare il voto stimato dal commento con il voto dato dalla persona.
 - **Da rivedere quando** sono disponibili le risposte vere di VAL-02:
