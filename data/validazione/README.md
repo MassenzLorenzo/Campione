@@ -111,29 +111,31 @@ Le risposte si esportano dal Google Form in CSV. Il formato del file per VAL-02 
 
 ## 5. Come si costruiscono le classifiche
 
+**Criterio fissato il 2026-12-16, prima di raccogliere le risposte e di lanciare il motore** (deciso per Lorenzo). Non si cambia dopo aver visto i risultati: se servisse cambiarlo, si scrive qui il perché e si riportano anche i risultati con il criterio originale.
+
 Per ogni fonte si mettono i prodotti in ordine dal più forte al più debole:
 
-- **Persone della rete**: media dell'intenzione d'acquisto (1–5) per prodotto.
-- **Motore**: quota di "sì" per prodotto, o media del voto 1–5, secondo quanto deciso in MOT-02. Si usano seed fissi.
-- **Segnali di mercato**: *proposta da confermare con Lorenzo prima di lanciare il motore e raccogliere le risposte*:
+- **Persone della rete**: media dell'intenzione d'acquisto (1–5) per prodotto, su tutte le risposte valide.
+- **Motore**: media del voto 1–5 per prodotto, cioè il valore atteso della distribuzione SSR (ADR 0003) mediato sui 200 clienti simulati e sulle 3 ripetizioni (ADR 0006). È la stessa scala delle persone. Target: tutta Italia di 18–79 anni (il predefinito dello step 2). Seed della run: `20261216`.
+- **Segnali di mercato**:
   1. si usa solo **Amazon.it**. Sullo shop del brand i voti sono pochi (es. 1 o 11 recensioni) e mancano per metà dei prodotti;
   2. si ordinano per **posizione in classifica** solo i prodotti nella stessa sottocategoria nello stesso giorno: 01, 03, 04, 05 e 07 in "Creme da giorno per il viso";
   3. il **numero di recensioni** si riporta come seconda classifica, solo come controllo. prodotto-04 e prodotto-05 ne hanno 0 tutti e due, quindi lì c'è un pareggio;
   4. il **voto medio** si riporta ma non si usa per ordinare: misura quanto piace un prodotto a chi l'ha già comprato, non quanto si vende.
 
-Il criterio va scritto qui **prima** di raccogliere le risposte e di lanciare il motore, così non si sceglie quello che dà il risultato migliore.
+**Fonte primaria: le persone della rete.** Rispondono alla stessa domanda del motore, davanti alla stessa scheda. I segnali di mercato sono un confronto indiretto (vedi "Limiti") e si riportano come secondo controllo. La soglia per andare avanti va superata almeno sulla fonte primaria.
 
 ## 6. Come si confrontano
 
 Si confrontano le classifiche **a coppie**: per ogni coppia di prodotti (A, B) si guarda se il motore e la fonte mettono A e B nello stesso ordine. Il risultato è "coincide in X coppie su Y" (con 5 prodotti Y = 10, con 6 prodotti Y = 15). VAL-02 calcola anche la correlazione di Spearman.
 
-Le coppie in cui una delle due classifiche dà un pareggio non si contano come coincidenti né come non coincidenti: si tolgono dal totale Y e si riportano a parte (es. "6 su 9, più 1 pareggio"). *Proposta da confermare con Lorenzo.*
+Le coppie in cui una delle due classifiche dà un pareggio non si contano come coincidenti né come non coincidenti: si tolgono dal totale Y e si riportano a parte (es. "6 su 9, più 1 pareggio"). C'è pareggio quando due medie sono uguali arrotondate a due decimali.
 
 Soglie, dal documento di progetto (`docs/contesto-progetto.md`):
 - **almeno 7 coppie su 10** coincidenti: riferimento per andare avanti;
 - **meno di 5 su 10**: ci si ferma.
 
-Con un numero di prodotti diverso da 5 si usa la stessa proporzione (70% e 50%).
+Con un numero di prodotti diverso da 5 si usa la stessa proporzione (70% e 50%), arrotondando la soglia del 70% per eccesso: con le persone (15 coppie) servono **almeno 11 coppie su 15**, con il mercato (10 coppie) **almeno 7 su 10**. La correlazione di Spearman si riporta ma non decide.
 
 ## Limiti da dichiarare nel report
 
