@@ -52,7 +52,7 @@ npm run dev
 Apri http://localhost:3000: la home dice se l'API è raggiungibile.
 
 ### Controlli prima di una PR
-La CI (`.github/workflows/ci.yml`) gira su ogni pull request e su ogni push su `main`, con due job: **api** e **web**. Se un controllo fallisce, la PR non si può unire. Per lanciare gli stessi controlli in locale, dalla radice del repo:
+La CI (`.github/workflows/ci.yml`) gira su ogni pull request e su ogni push su `main`, con due job: **api** e **web**. Se un controllo fallisce, la PR non si può unire (vale dopo che Lorenzo attiva la protezione di `main`, punto 7 più sotto). Per lanciare gli stessi controlli in locale, dalla radice del repo:
 ```bash
 cd apps/api && uv sync --locked && uv run ruff check . && uv run ruff format --check . && uv run mypy . && uv run pytest
 cd apps/web && npm ci && npm run lint && npx tsc --noEmit && npm run build
