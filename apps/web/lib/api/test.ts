@@ -4,7 +4,7 @@
  */
 
 import { apiUrl } from "@/lib/api/indirizzo";
-import type { Test } from "@/lib/api/tipi";
+import type { StepInput, Test } from "@/lib/api/tipi";
 import type { NumeroStep } from "@/lib/percorso";
 
 const TIMEOUT_MS = 5000;
@@ -62,13 +62,14 @@ export function leggiTest(testId: string): Promise<EsitoTest> {
 }
 
 /**
- * PUT /test/{id}/step: salva lo step raggiunto. L'endpoint arriva nella seconda parte
- * di APP-02, dopo S1-01 (#13); allora il corpo userà i tipi generati dal contratto.
+ * PUT /test/{id}/step: salva lo step raggiunto con Avanti. L'API tiene il più avanzato
+ * tra quello salvato e questo, e risponde 409 se si prova a saltare uno step.
  */
 export function aggiornaStep(testId: string, step: NumeroStep): Promise<EsitoTest> {
+  const corpo: StepInput = { step };
   return chiama(indirizzo(testId, "/step"), {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ step }),
+    body: JSON.stringify(corpo),
   });
 }

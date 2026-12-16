@@ -102,6 +102,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/test/{test_id}/step": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Aggiorna Step
+         * @description Salva lo step raggiunto con Avanti. Si avanza di uno step alla volta.
+         */
+        put: operations["aggiorna_step_test__test_id__step_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/test/{test_id}/target": {
         parameters: {
             query?: never;
@@ -555,6 +575,14 @@ export interface components {
             guadagno: components["schemas"]["ValoreConIntervallo"];
             affidabilita: components["schemas"]["Affidabilita"];
         };
+        /** StepInput */
+        StepInput: {
+            /**
+             * Step
+             * @description Step raggiunto con Avanti
+             */
+            step: number;
+        };
         /** Target */
         Target: {
             /**
@@ -872,6 +900,55 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    aggiorna_step_test__test_id__step_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                test_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StepInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Test"];
+                };
+            };
+            /** @description Test non trovato */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Si può avanzare di un solo step alla volta */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
             };
         };
     };
