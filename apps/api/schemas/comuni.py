@@ -5,7 +5,7 @@ from typing import Literal, Self
 from pydantic import BaseModel, Field, model_validator
 
 LivelloAffidabilita = Literal["alta", "media", "bassa"]
-StatoRun = Literal["in_coda", "in_corso", "finito", "errore"]
+StatoRun = Literal["in_coda", "in_corso", "completata", "fallita"]  # come nel database (INF-03)
 TipoRun = Literal["compreresti", "prezzo"]
 
 
@@ -69,4 +69,4 @@ class RunSimulazione(BaseModel):
     seed: int
     modello: str
     versione_prompt: str
-    costo_euro: float | None = Field(default=None, ge=0)
+    costo_eur: float | None = Field(default=None, ge=0)

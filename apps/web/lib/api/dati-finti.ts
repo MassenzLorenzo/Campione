@@ -31,13 +31,13 @@ function runFinita(id: string, tipo: RunSimulazione["tipo"]): RunSimulazione {
   return {
     id,
     tipo,
-    stato: "finito",
+    stato: "completata",
     avanzamento: 100,
     errore: null,
     seed: 42,
     modello: "finto",
     versione_prompt: "finto-v0",
-    costo_euro: 0,
+    costo_eur: 0,
   };
 }
 

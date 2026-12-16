@@ -491,7 +491,7 @@ export interface components {
              * Stato
              * @enum {string}
              */
-            stato: "in_coda" | "in_corso" | "finito" | "errore";
+            stato: "in_coda" | "in_corso" | "completata" | "fallita";
             /**
              * Avanzamento
              * @description Percentuale di completamento
@@ -505,8 +505,8 @@ export interface components {
             modello: string;
             /** Versione Prompt */
             versione_prompt: string;
-            /** Costo Euro */
-            costo_euro?: number | null;
+            /** Costo Eur */
+            costo_eur?: number | null;
         };
         /** Scenario */
         Scenario: {
