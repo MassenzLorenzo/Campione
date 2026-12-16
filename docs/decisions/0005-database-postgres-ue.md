@@ -1,8 +1,8 @@
 # 0005 · Database Postgres gestito in UE: Neon o Supabase
 
 - **Data:** 2026-12-16
-- **Stato:** proposta
-- **Chi decide:** Lorenzo, nella review di INF-03 (#3)
+- **Stato:** accettata (16 dicembre 2026)
+- **Chi ha deciso:** Lorenzo
 
 ## Contesto
 L'API (FastAPI, Railway in UE) ha bisogno di un Postgres gestito per l'anteprima (INF-04) e per la demo. Vincoli: dati in UE, budget quasi zero, nessuno che faccia da amministratore del database. L'ADR 0001 indica Neon o Supabase con piano gratuito. Il codice non dipende dalla scelta: legge solo `DATABASE_URL`, e `config.py` accetta l'indirizzo `postgresql://` che danno entrambi.
@@ -29,10 +29,10 @@ Dati verificati sui siti ufficiali il 16 dicembre 2026. I piani gratuiti cambian
 Il Postgres di Railway, nello stesso posto dell'API: non ho verificato prezzi e regioni. Da guardare solo se le due opzioni sopra creano problemi.
 
 ## Decisione
-Proposta: **Neon, regione AWS Frankfurt**. Serve solo Postgres, il piano gratuito basta per il prototipo e non va in pausa per una settimana di inattività. La decisione finale è di Lorenzo.
+**Neon, regione AWS Frankfurt (`aws-eu-central-1`).** Serve solo Postgres, il piano gratuito basta per il prototipo e non va in pausa per una settimana di inattività.
 
 ## Conseguenze
-- Lorenzo crea il progetto Neon in `aws-eu-central-1` e mette `DATABASE_URL` nelle variabili di Railway (INF-04), mai nel repo.
+- Lorenzo crea il progetto Neon in `aws-eu-central-1` e mette `DATABASE_URL` nelle variabili di Railway (INF-04), mai nel repo. L'indirizzo che dà Neon finisce con parametri come `?sslmode=require`: vanno lasciati, `config.py` cambia solo il prefisso e li conserva.
 - Le migrazioni in remoto si lanciano con `uv run alembic upgrade head`, con `DATABASE_URL` che punta a Neon.
 - La prima richiesta dopo qualche minuto di pausa è più lenta: va bene per il prototipo, non per una beta pubblica.
 - Da rivedere se lo storage supera 1 GB (per esempio con molte risposte simulate salvate) o se APP-01 sceglie Supabase Auth.
