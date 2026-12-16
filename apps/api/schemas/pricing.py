@@ -2,8 +2,8 @@
 
 from pydantic import BaseModel
 
+from motore.profili import FasciaEta
 from schemas.comuni import Affidabilita, Percentuale, RunSimulazione
-from schemas.target import FasciaEta
 
 
 class PuntoCurva(BaseModel):

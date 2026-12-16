@@ -23,6 +23,7 @@ from db.base import Base, IdMixin, TimestampMixin
 TIPI_RUN = ("compreresti", "prezzo")
 STATI_RUN = ("in_coda", "in_corso", "completata", "fallita")
 CLASSI = ("si", "forse", "no")
+CATEGORIE = ("food", "beauty", "altro")
 
 Money = Numeric(10, 2)
 
@@ -52,14 +53,19 @@ class Prodotto(IdMixin, TimestampMixin, Base):
     """Scheda dello step 1. Una per test."""
 
     __tablename__ = "prodotto"
-    __table_args__ = (CheckConstraint("prezzo_indicativo > 0", name="prezzo_indicativo_positivo"),)
+    __table_args__ = (
+        CheckConstraint("prezzo_indicativo > 0", name="prezzo_indicativo_positivo"),
+        CheckConstraint(_one_of("categoria", CATEGORIE), name="categoria"),
+    )
 
     test_id: Mapped[uuid.UUID] = _test_fk(unique=True)
     nome: Mapped[str] = mapped_column(String(200))
     categoria: Mapped[str] = mapped_column(String(100))
     descrizione: Mapped[str] = mapped_column(Text)
-    confezione: Mapped[str | None] = mapped_column(Text)
-    prezzo_indicativo: Mapped[Decimal | None] = mapped_column(Money)
+    confezione: Mapped[str] = mapped_column(Text)
+    prezzo_indicativo: Mapped[Decimal] = mapped_column(Money)
+    canale_vendita: Mapped[str] = mapped_column(String(120))
+    immagine_url: Mapped[str | None] = mapped_column(Text)
 
 
 class Target(IdMixin, TimestampMixin, Base):

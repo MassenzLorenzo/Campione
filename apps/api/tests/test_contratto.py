@@ -27,11 +27,7 @@ COSTI_VALIDI = {
 }
 
 ENDPOINT_DEL_CONTRATTO: list[tuple[str, str, dict[str, Any] | None, str]] = [
-    ("POST", "/test", PRODOTTO_VALIDO, "S1-01"),
-    ("GET", "/test/t1", None, "S1-01"),
-    ("PUT", "/test/t1/prodotto", PRODOTTO_VALIDO, "S1-01"),
     ("PUT", "/test/t1/prezzo", {"prezzo": 14}, "S3-01"),
-    ("PUT", "/test/t1/target", {"fasce_eta": ["30-39"]}, "S2-01"),
     ("POST", "/test/t1/pricing", None, "S3-01"),
     ("GET", "/test/t1/pricing", None, "S3-01"),
     ("POST", "/test/t1/compreresti", None, "S4-01"),
@@ -42,6 +38,14 @@ ENDPOINT_DEL_CONTRATTO: list[tuple[str, str, dict[str, Any] | None, str]] = [
     ("GET", "/test/t1/scenari", None, "S7-02"),
     ("GET", "/run/r1", None, "MOT-03"),
 ]
+
+# Già implementati: hanno i loro test (tests/test_prodotto.py, tests/test_target.py).
+PATH_IMPLEMENTATI = {
+    "/test",
+    "/test/{test_id}",
+    "/test/{test_id}/prodotto",
+    "/test/{test_id}/target",
+}
 
 
 @pytest.mark.parametrize(("method", "path", "body", "issue"), ENDPOINT_DEL_CONTRATTO)
@@ -61,7 +65,7 @@ def test_ogni_path_del_contratto_e_coperto_dai_test() -> None:
         for _, p, _, _ in ENDPOINT_DEL_CONTRATTO
     }
 
-    assert paths == covered
+    assert paths == covered | PATH_IMPLEMENTATI
 
 
 def test_input_non_valido_risponde_422_prima_del_501() -> None:

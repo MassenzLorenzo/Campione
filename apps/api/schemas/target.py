@@ -1,24 +1,24 @@
 """Step 2 · Scegli il target (scheda B2).
 
-Fasce d'età e di reddito sono provvisorie: le fissa DAT-01 (#8) con i dati Istat.
-Le aree sono le 5 ripartizioni geografiche Istat. Una lista vuota vuol dire "tutti".
+I valori ammessi sono quelli del panel Istat di DAT-01 (motore/profili.py): fasce d'età
+da 18 a 79 anni, sesso F/M, le 5 ripartizioni geografiche Istat e i quinti di reddito
+familiare da 1 (più basso) a 5 (più alto). Una lista vuota vuol dire "tutti".
 """
 
-from typing import Literal
+from typing import Annotated
 
 from pydantic import BaseModel, Field
 
-FasciaEta = Literal["18-29", "30-39", "40-59", "60+"]
-Sesso = Literal["donne", "uomini"]
-Area = Literal["nord_ovest", "nord_est", "centro", "sud", "isole"]
-FasciaReddito = Literal["basso", "medio", "alto"]
+from motore.profili import FasciaEta, Ripartizione, Sesso
+
+QuintoReddito = Annotated[int, Field(ge=1, le=5)]
 
 
 class TargetInput(BaseModel):
     fasce_eta: list[FasciaEta] = []
-    sesso: list[Sesso] = []
-    aree: list[Area] = []
-    fasce_reddito: list[FasciaReddito] = []
+    sessi: list[Sesso] = []
+    ripartizioni: list[Ripartizione] = []
+    quinti_reddito: list[QuintoReddito] = []
 
 
 class Conteggio(BaseModel):
@@ -27,9 +27,13 @@ class Conteggio(BaseModel):
 
 
 class Target(TargetInput):
-    profili_totali: int = Field(ge=0)
+    profili_totali: int = Field(ge=1, description="Clienti simulati del test, sempre gli stessi")
     per_eta: list[Conteggio]
     per_area: list[Conteggio]
-    avviso: str | None = Field(
-        default=None, description="Presente se il target ha meno di 50 profili"
+    persone: int = Field(ge=0, description="Italiani di 18-79 anni nel target (Istat)")
+    quota_italiani: float = Field(
+        ge=0,
+        le=100,
+        description="Percentuale degli italiani di 18-79 anni nel target. Dato Istat, "
+        "non una stima dei clienti simulati: non ha intervallo né affidabilità",
     )

@@ -56,9 +56,6 @@
               }
             }
           },
-          "501": {
-            "description": "Non ancora disponibile"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -101,8 +98,45 @@
               }
             }
           },
-          "501": {
-            "description": "Non ancora disponibile"
+          "404": {
+            "description": "Test non trovato"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "1 · prodotto"
+        ],
+        "summary": "Cancella Test",
+        "description": "Cancella il test e tutto quello che contiene (prodotto, target, run, scenari).",
+        "operationId": "cancella_test_test__test_id__delete",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Test non trovato"
           },
           "422": {
             "description": "Validation Error",
@@ -156,8 +190,8 @@
               }
             }
           },
-          "501": {
-            "description": "Non ancora disponibile"
+          "404": {
+            "description": "Test non trovato"
           },
           "422": {
             "description": "Validation Error",
@@ -234,7 +268,7 @@
           "2 · target"
         ],
         "summary": "Imposta Target",
-        "description": "Salva il target e restituisce quanti profili ci sono e come sono distribuiti.",
+        "description": "Salva il target e restituisce come si distribuiscono i 200 clienti simulati.",
         "operationId": "imposta_target_test__test_id__target_put",
         "parameters": [
           {
@@ -268,8 +302,52 @@
               }
             }
           },
-          "501": {
-            "description": "Non ancora disponibile"
+          "404": {
+            "description": "Test non trovato"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "2 · target"
+        ],
+        "summary": "Leggi Target",
+        "description": "Il target salvato. Se non è ancora stato scelto, il panel di tutta Italia.",
+        "operationId": "leggi_target_test__test_id__target_get",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Target"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Test non trovato"
           },
           "422": {
             "description": "Validation Error",
@@ -940,10 +1018,13 @@
           "fascia_eta": {
             "type": "string",
             "enum": [
-              "18-29",
-              "30-39",
-              "40-59",
-              "60+"
+              "18-24",
+              "25-34",
+              "35-44",
+              "45-54",
+              "55-64",
+              "65-74",
+              "75-79"
             ],
             "title": "Fascia Eta"
           },
@@ -1534,60 +1615,61 @@
             "items": {
               "type": "string",
               "enum": [
-                "18-29",
-                "30-39",
-                "40-59",
-                "60+"
+                "18-24",
+                "25-34",
+                "35-44",
+                "45-54",
+                "55-64",
+                "65-74",
+                "75-79"
               ]
             },
             "type": "array",
             "title": "Fasce Eta",
             "default": []
           },
-          "sesso": {
+          "sessi": {
             "items": {
               "type": "string",
               "enum": [
-                "donne",
-                "uomini"
+                "F",
+                "M"
               ]
             },
             "type": "array",
-            "title": "Sesso",
+            "title": "Sessi",
             "default": []
           },
-          "aree": {
+          "ripartizioni": {
             "items": {
               "type": "string",
               "enum": [
-                "nord_ovest",
-                "nord_est",
+                "nord-ovest",
+                "nord-est",
                 "centro",
                 "sud",
                 "isole"
               ]
             },
             "type": "array",
-            "title": "Aree",
+            "title": "Ripartizioni",
             "default": []
           },
-          "fasce_reddito": {
+          "quinti_reddito": {
             "items": {
-              "type": "string",
-              "enum": [
-                "basso",
-                "medio",
-                "alto"
-              ]
+              "type": "integer",
+              "maximum": 5.0,
+              "minimum": 1.0
             },
             "type": "array",
-            "title": "Fasce Reddito",
+            "title": "Quinti Reddito",
             "default": []
           },
           "profili_totali": {
             "type": "integer",
-            "minimum": 0.0,
-            "title": "Profili Totali"
+            "minimum": 1.0,
+            "title": "Profili Totali",
+            "description": "Clienti simulati del test, sempre gli stessi"
           },
           "per_eta": {
             "items": {
@@ -1603,24 +1685,27 @@
             "type": "array",
             "title": "Per Area"
           },
-          "avviso": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Avviso",
-            "description": "Presente se il target ha meno di 50 profili"
+          "persone": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Persone",
+            "description": "Italiani di 18-79 anni nel target (Istat)"
+          },
+          "quota_italiani": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Quota Italiani",
+            "description": "Percentuale degli italiani di 18-79 anni nel target. Dato Istat, non una stima dei clienti simulati: non ha intervallo né affidabilità"
           }
         },
         "type": "object",
         "required": [
           "profili_totali",
           "per_eta",
-          "per_area"
+          "per_area",
+          "persone",
+          "quota_italiani"
         ],
         "title": "Target"
       },
@@ -1630,54 +1715,54 @@
             "items": {
               "type": "string",
               "enum": [
-                "18-29",
-                "30-39",
-                "40-59",
-                "60+"
+                "18-24",
+                "25-34",
+                "35-44",
+                "45-54",
+                "55-64",
+                "65-74",
+                "75-79"
               ]
             },
             "type": "array",
             "title": "Fasce Eta",
             "default": []
           },
-          "sesso": {
+          "sessi": {
             "items": {
               "type": "string",
               "enum": [
-                "donne",
-                "uomini"
+                "F",
+                "M"
               ]
             },
             "type": "array",
-            "title": "Sesso",
+            "title": "Sessi",
             "default": []
           },
-          "aree": {
+          "ripartizioni": {
             "items": {
               "type": "string",
               "enum": [
-                "nord_ovest",
-                "nord_est",
+                "nord-ovest",
+                "nord-est",
                 "centro",
                 "sud",
                 "isole"
               ]
             },
             "type": "array",
-            "title": "Aree",
+            "title": "Ripartizioni",
             "default": []
           },
-          "fasce_reddito": {
+          "quinti_reddito": {
             "items": {
-              "type": "string",
-              "enum": [
-                "basso",
-                "medio",
-                "alto"
-              ]
+              "type": "integer",
+              "maximum": 5.0,
+              "minimum": 1.0
             },
             "type": "array",
-            "title": "Fasce Reddito",
+            "title": "Quinti Reddito",
             "default": []
           }
         },
