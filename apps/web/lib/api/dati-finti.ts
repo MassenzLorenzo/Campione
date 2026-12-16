@@ -62,22 +62,24 @@ export const testFinto = {
 
 // Step 2 · Scegli il target
 
+// Numeri calcolati con motore/target.py (panel di 200 profili, dati Istat di DAT-01),
+// per il target 35–54 anni: non sono inventati.
 export const targetFinto = {
-  fasce_eta: ["30-39", "40-59"],
-  sesso: [],
-  aree: [],
-  fasce_reddito: [],
-  profili_totali: 200,
+  fasce_eta: ["35-44", "45-54"],
+  sessi: [],
+  ripartizioni: [],
+  quinti_reddito: [],
+  profili_totali: 70,
   per_eta: [
-    { etichetta: "30–39 anni", profili: 76 },
-    { etichetta: "40–59 anni", profili: 124 },
+    { etichetta: "35–44 anni", profili: 31 },
+    { etichetta: "45–54 anni", profili: 39 },
   ],
   per_area: [
-    { etichetta: "Nord-ovest", profili: 54 },
-    { etichetta: "Nord-est", profili: 38 },
-    { etichetta: "Centro", profili: 40 },
-    { etichetta: "Sud", profili: 48 },
-    { etichetta: "Isole", profili: 20 },
+    { etichetta: "Nord-ovest", profili: 19 },
+    { etichetta: "Nord-est", profili: 14 },
+    { etichetta: "Centro", profili: 14 },
+    { etichetta: "Sud", profili: 16 },
+    { etichetta: "Isole", profili: 7 },
   ],
   avviso: null,
 } satisfies Target;
@@ -98,8 +100,8 @@ export const pricingFinto = {
   ],
   fascia_consigliata: { da: 12, a: 15 },
   per_eta: [
-    { fascia_eta: "30-39", prezzo_consigliato: 13 },
-    { fascia_eta: "40-59", prezzo_consigliato: 15 },
+    { fascia_eta: "35-44", prezzo_consigliato: 13 },
+    { fascia_eta: "45-54", prezzo_consigliato: 15 },
   ],
   affidabilita: affidabilitaMedia,
 } satisfies RisultatoPricing;
@@ -115,13 +117,13 @@ export const comprerestiFinto = {
   distribuzione: [0.12, 0.15, 0.31, 0.25, 0.17],
   per_segmento: [
     {
-      segmento: "30–39 anni",
+      segmento: "35–44 anni",
       si: percentuale(46, 37, 55),
       forse: percentuale(30, 22, 38),
       no: percentuale(24, 16, 32),
     },
     {
-      segmento: "40–59 anni",
+      segmento: "45–54 anni",
       si: percentuale(40, 33, 47),
       forse: percentuale(32, 25, 39),
       no: percentuale(28, 21, 35),
@@ -205,7 +207,7 @@ export const scenariFinti = [
   {
     id: "a",
     nome: "Scenario A",
-    descrizione: "Tubetto da 75 ml, 30–59 anni",
+    descrizione: "Tubetto da 75 ml, 35–54 anni",
     prezzo: 14,
     si: percentuale(42, 36, 48),
     pareggio_pezzi: { valore: 409, intervallo: { min: 389, max: 431 } },
@@ -214,7 +216,7 @@ export const scenariFinti = [
   {
     id: "b",
     nome: "Scenario B",
-    descrizione: "Tubetto da 75 ml, 30–59 anni",
+    descrizione: "Tubetto da 75 ml, 35–54 anni",
     prezzo: 12,
     si: percentuale(51, 45, 57),
     pareggio_pezzi: { valore: 507, intervallo: { min: 477, max: 541 } },
@@ -223,7 +225,7 @@ export const scenariFinti = [
   {
     id: "c",
     nome: "Scenario C",
-    descrizione: "Tubetto da 75 ml, solo 40–59 anni",
+    descrizione: "Tubetto da 75 ml, solo 45–54 anni",
     prezzo: 16,
     si: { valore: 35, intervallo: { min: 28, max: 42 }, affidabilita: { livello: "bassa", punteggio: 4 } },
     pareggio_pezzi: { valore: 342, intervallo: { min: 328, max: 358 } },
