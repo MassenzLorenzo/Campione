@@ -6,6 +6,7 @@ Simulatore di clienti con l'AI: aiuta brand food e beauty italiani a capire se u
 - Flusso in 8 step: `docs/flusso-utente.md`
 - Architettura: `docs/architettura.md`
 - Decisioni prese: `docs/decisions/`
+- Deploy di anteprima (Vercel + Railway + Neon): `docs/deploy.md`
 - Come lavoriamo: `CONTRIBUTING.md`
 - Istruzioni per Claude Code: `CLAUDE.md`
 
