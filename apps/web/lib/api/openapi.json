@@ -801,18 +801,16 @@
             "title": "Costo Unitario",
             "description": "Euro per pezzo"
           },
-          "costo_unitario_max": {
+          "costo_unitario_intervallo": {
             "anyOf": [
               {
-                "type": "number",
-                "exclusiveMinimum": 0.0
+                "$ref": "#/components/schemas/Intervallo"
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Costo Unitario Max",
-            "description": "Se il costo è incerto, il valore più alto"
+            "description": "Se il costo è incerto: da quanto a quanto, in euro"
           },
           "iva_percento": {
             "type": "number",

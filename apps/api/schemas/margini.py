@@ -9,15 +9,15 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from schemas.comuni import Affidabilita, ValoreConIntervallo
+from schemas.comuni import Affidabilita, Intervallo, ValoreConIntervallo
 
 NomeScenarioVolume = Literal["prudente", "base", "ottimista"]
 
 
 class CostiInput(BaseModel):
     costo_unitario: float = Field(gt=0, description="Euro per pezzo")
-    costo_unitario_max: float | None = Field(
-        default=None, gt=0, description="Se il costo è incerto, il valore più alto"
+    costo_unitario_intervallo: Intervallo | None = Field(
+        default=None, description="Se il costo è incerto: da quanto a quanto, in euro"
     )
     iva_percento: float = Field(ge=0, le=100)
     commissioni_percento: float = Field(ge=0, le=100)
