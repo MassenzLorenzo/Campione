@@ -23,14 +23,12 @@ RIPETIZIONI = 3
 CAMPIONI_BOOTSTRAP = 1000
 QUANTILI = 40  # 39 tagli ogni 2,5%: il primo e l'ultimo danno l'intervallo al 95%
 
-AMPIEZZA_ALTA = 10.0  # punti percentuali
-AMPIEZZA_MEDIA = 20.0
 PROFILI_ALTA = 100
 PROFILI_MEDIA = 30
 TETTO_PROFILI_MEDIA = 6.0  # punteggio massimo con meno di PROFILI_ALTA profili
 TETTO_PROFILI_BASSA = 3.0  # punteggio massimo con meno di PROFILI_MEDIA profili
-SOGLIA_ALTA = 7.0
-SOGLIA_MEDIA = 4.0
+SOGLIA_ALTA = 7.0  # punteggio 7 = intervallo più largo di 10 punti
+SOGLIA_MEDIA = 4.0  # punteggio 4 = intervallo più largo di 20 punti
 
 _TOLLERANZA_PMF = 1e-6
 
