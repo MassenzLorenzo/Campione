@@ -238,7 +238,7 @@ export const scenari: readonly Scenario[] = [
     descrizione: "Tubetto da 75 ml, solo 40–59 anni",
     prezzo: 16,
     si: { valore: 35, intervallo: { min: 28, max: 42 } },
-    affidabilita: { livello: "bassa", punteggio: 4 },
+    affidabilita: { livello: "bassa", punteggio: 3 },
     pareggio: 342,
     attuale: false,
   },
