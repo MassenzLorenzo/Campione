@@ -88,9 +88,10 @@ function Riepilogo({ target, inAggiornamento }: { target: Target; inAggiornament
           "Aggiorno il riepilogo…"
         ) : (
           <>
-            Il tuo target è il <strong>{quotaInParole(target.quota_italiani)}</strong> degli
-            italiani di 18–79 anni: circa <strong>{personeInParole(target.persone)}</strong> di
-            persone secondo l&apos;Istat. I clienti simulati sono sempre{" "}
+            Italiani di 18–79 anni nel tuo target:{" "}
+            <strong>{quotaInParole(target.quota_italiani)}</strong>, circa{" "}
+            <strong>{personeInParole(target.persone)}</strong> secondo l&apos;Istat. I clienti
+            simulati sono sempre{" "}
             {target.profili_totali}, distribuiti come queste persone.
           </>
         )}

@@ -93,10 +93,18 @@ describe("riepilogo", () => {
     expect(larghezzaBarra(0, [])).toBe(0);
   });
 
-  it("scrive persone e quota in parole", () => {
-    expect(personeInParole(15_916_412)).toBe("15,9 milioni");
-    expect(personeInParole(850_000)).toBe("850.000");
+  it("scrive le persone in parole, con il 'di' solo per i milioni", () => {
+    expect(personeInParole(15_916_412)).toBe("15,9 milioni di persone");
+    expect(personeInParole(1_020_000)).toBe("1 milione di persone");
+    expect(personeInParole(1_200_000)).toBe("1,2 milioni di persone");
+    expect(personeInParole(120_000)).toBe("120.000 persone");
+  });
+
+  it("non scrive mai una quota dello 0%", () => {
     expect(quotaInParole(34.9)).toBe("34,9%");
     expect(quotaInParole(0.4)).toBe("0,4%");
+    expect(quotaInParole(0.05)).toBe("0,1%");
+    expect(quotaInParole(0.04)).toBe("meno dello 0,1%");
+    expect(quotaInParole(0)).toBe("meno dello 0,1%");
   });
 });
