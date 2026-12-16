@@ -10,9 +10,13 @@ from sqlalchemy.orm import Session
 
 from db.models import Prodotto, Target, Test
 from db.session import get_session_factory
+from motore.profili import Target as Filtro
+from motore.target import riepiloga
+from schemas.target import TargetInput
 
 # Invented product, no real brand: it only shows what a filled-in step 1 looks like.
 NOME_TEST_DEMO = "Demo · Crema spalmabile al pistacchio"
+TARGET_DEMO = TargetInput(fasce_eta=["25-34", "35-44"])
 
 
 def seed_demo(session: Session) -> Test:
@@ -40,8 +44,8 @@ def seed_demo(session: Session) -> Test:
             ),
             Target(
                 test_id=test.id,
-                filtri={"fasce_eta": ["25-34", "35-44"], "area": "Italia"},
-                n_profili=100,
+                filtri=TARGET_DEMO.model_dump(),
+                n_profili=riepiloga(Filtro(fasce_eta=frozenset(TARGET_DEMO.fasce_eta))).n_profili,
             ),
         ]
     )

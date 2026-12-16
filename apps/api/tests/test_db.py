@@ -9,7 +9,9 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from db.models import Prodotto, Risultato, RunSimulazione, Target, Test
-from db.seed import seed_demo
+from db.seed import TARGET_DEMO, seed_demo
+from motore.profili import Target as Filtro
+from motore.target import riepiloga
 
 TABELLE = {
     "test",
@@ -61,7 +63,10 @@ def test_seed_creates_demo_once(session: Session) -> None:
     assert first.id == second.id
     assert session.scalar(select(func.count()).select_from(Test)) == 1
     assert session.scalar(select(Prodotto.nome).where(Prodotto.test_id == first.id))
-    assert session.scalar(select(Target.n_profili).where(Target.test_id == first.id)) == 100
+    target = session.scalars(select(Target).where(Target.test_id == first.id)).one()
+    filtro = Filtro(fasce_eta=frozenset(TARGET_DEMO.fasce_eta))
+    assert target.filtri == TARGET_DEMO.model_dump()
+    assert target.n_profili == riepiloga(filtro).n_profili
 
 
 def test_step_corrente_must_be_between_1_and_8(session: Session) -> None:

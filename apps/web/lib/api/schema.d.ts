@@ -109,10 +109,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * Leggi Target
+         * @description Il target salvato. Se non è ancora stato scelto, il panel di tutta Italia.
+         */
+        get: operations["leggi_target_test__test_id__target_get"];
         /**
          * Imposta Target
-         * @description Salva il target e restituisce quanti profili ci sono e come sono distribuiti.
+         * @description Salva il target e restituisce come si distribuiscono i 200 clienti simulati.
          */
         put: operations["imposta_target_test__test_id__target_put"];
         post?: never;
@@ -347,7 +351,7 @@ export interface components {
              * Fascia Eta
              * @enum {string}
              */
-            fascia_eta: "18-29" | "30-39" | "40-59" | "60+";
+            fascia_eta: "18-24" | "25-34" | "35-44" | "45-54" | "55-64" | "65-74" | "75-79";
             /** Prezzo Consigliato */
             prezzo_consigliato: number;
         };
@@ -557,33 +561,41 @@ export interface components {
              * Fasce Eta
              * @default []
              */
-            fasce_eta: ("18-29" | "30-39" | "40-59" | "60+")[];
+            fasce_eta: ("18-24" | "25-34" | "35-44" | "45-54" | "55-64" | "65-74" | "75-79")[];
             /**
-             * Sesso
+             * Sessi
              * @default []
              */
-            sesso: ("donne" | "uomini")[];
+            sessi: ("F" | "M")[];
             /**
-             * Aree
+             * Ripartizioni
              * @default []
              */
-            aree: ("nord_ovest" | "nord_est" | "centro" | "sud" | "isole")[];
+            ripartizioni: ("nord-ovest" | "nord-est" | "centro" | "sud" | "isole")[];
             /**
-             * Fasce Reddito
+             * Quinti Reddito
              * @default []
              */
-            fasce_reddito: ("basso" | "medio" | "alto")[];
-            /** Profili Totali */
+            quinti_reddito: number[];
+            /**
+             * Profili Totali
+             * @description Clienti simulati del test, sempre gli stessi
+             */
             profili_totali: number;
             /** Per Eta */
             per_eta: components["schemas"]["Conteggio"][];
             /** Per Area */
             per_area: components["schemas"]["Conteggio"][];
             /**
-             * Avviso
-             * @description Presente se il target ha meno di 50 profili
+             * Persone
+             * @description Italiani di 18-79 anni nel target (Istat)
              */
-            avviso?: string | null;
+            persone: number;
+            /**
+             * Quota Italiani
+             * @description Percentuale degli italiani di 18-79 anni nel target. Dato Istat, non una stima dei clienti simulati: non ha intervallo né affidabilità
+             */
+            quota_italiani: number;
         };
         /** TargetInput */
         TargetInput: {
@@ -591,22 +603,22 @@ export interface components {
              * Fasce Eta
              * @default []
              */
-            fasce_eta: ("18-29" | "30-39" | "40-59" | "60+")[];
+            fasce_eta: ("18-24" | "25-34" | "35-44" | "45-54" | "55-64" | "65-74" | "75-79")[];
             /**
-             * Sesso
+             * Sessi
              * @default []
              */
-            sesso: ("donne" | "uomini")[];
+            sessi: ("F" | "M")[];
             /**
-             * Aree
+             * Ripartizioni
              * @default []
              */
-            aree: ("nord_ovest" | "nord_est" | "centro" | "sud" | "isole")[];
+            ripartizioni: ("nord-ovest" | "nord-est" | "centro" | "sud" | "isole")[];
             /**
-             * Fasce Reddito
+             * Quinti Reddito
              * @default []
              */
-            fasce_reddito: ("basso" | "medio" | "alto")[];
+            quinti_reddito: number[];
         };
         /**
          * Test
@@ -863,6 +875,44 @@ export interface operations {
             };
         };
     };
+    leggi_target_test__test_id__target_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                test_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Target"];
+                };
+            };
+            /** @description Test non trovato */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     imposta_target_test__test_id__target_put: {
         parameters: {
             query?: never;
@@ -887,6 +937,13 @@ export interface operations {
                     "application/json": components["schemas"]["Target"];
                 };
             };
+            /** @description Test non trovato */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             /** @description Validation Error */
             422: {
                 headers: {
@@ -895,13 +952,6 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
-            };
-            /** @description Non ancora disponibile */
-            501: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };

@@ -12,6 +12,7 @@ import csv
 import math
 import random
 from collections import defaultdict
+from collections.abc import Mapping
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -59,6 +60,7 @@ class Target:
     fasce_eta: frozenset[FasciaEta] | None = None
     ripartizioni: frozenset[Ripartizione] | None = None
     sessi: frozenset[Sesso] | None = None
+    quinti_reddito: frozenset[int] | None = None
 
     def include(self, ripartizione: Ripartizione, fascia: FasciaEta, sesso: Sesso) -> bool:
         return (
@@ -132,15 +134,33 @@ def carica_distribuzioni(cartella: Path = CARTELLA_DATI) -> Distribuzioni:
     return Distribuzioni(popolazione, dict(famiglie), dict(reddito))
 
 
-def pesi_strati(distribuzioni: Distribuzioni, target: Target | None = None) -> dict[Strato, int]:
-    """Popolazione Istat di ogni strato (ripartizione, fascia d'età) dentro il target."""
+def _reddito_nel_target(
+    distribuzioni: Distribuzioni, ripartizione: Ripartizione, filtro: Target
+) -> dict[int, float]:
+    """Quote dei quinti di reddito della ripartizione, solo quelli dentro il target."""
+    quote = distribuzioni.reddito[ripartizione]
+    if filtro.quinti_reddito is None:
+        return quote
+    return {q: v for q, v in quote.items() if q in filtro.quinti_reddito}
+
+
+def pesi_strati(distribuzioni: Distribuzioni, target: Target | None = None) -> dict[Strato, float]:
+    """Popolazione Istat di ogni strato (ripartizione, fascia d'età) dentro il target.
+
+    Il reddito dipende solo dalla ripartizione (FONTE.md): filtrare i quinti moltiplica
+    la popolazione della ripartizione per la quota di famiglie nei quinti scelti.
+    """
     filtro = target or Target()
-    pesi: dict[Strato, int] = defaultdict(int)
+    pesi: dict[Strato, float] = defaultdict(float)
     for (ripartizione, sesso, eta), persone in distribuzioni.popolazione.items():
         fascia = fascia_di(eta)
         if filtro.include(ripartizione, fascia, sesso):
             pesi[(ripartizione, fascia)] += persone
-    return dict(pesi)
+    for strato in pesi:
+        tutte = distribuzioni.reddito[strato[0]]
+        scelte = _reddito_nel_target(distribuzioni, strato[0], filtro)
+        pesi[strato] *= sum(scelte.values()) / sum(tutte.values())
+    return {strato: peso for strato, peso in pesi.items() if peso > 0}
 
 
 def _arrotonda_resti(quote: dict[str, float], totale: int) -> dict[str, int]:
@@ -153,7 +173,7 @@ def _arrotonda_resti(quote: dict[str, float], totale: int) -> dict[str, int]:
     return interi
 
 
-def alloca(pesi: dict[Strato, int], n: int) -> dict[Strato, int]:
+def alloca(pesi: Mapping[Strato, float], n: int) -> dict[Strato, int]:
     """Quanti profili per strato, con i margini per ripartizione e per fascia d'età
     uguali alle quote Istat arrotondate (errore sotto 1 profilo per margine)."""
     totale = sum(pesi.values())
@@ -207,7 +227,7 @@ def _crea_profilo(
     }
     sesso, eta = _estrai(rng, persone)
     posizione = _estrai(rng, distribuzioni.famiglie[(ripartizione, sesso, fascia)])
-    quinto = _estrai(rng, distribuzioni.reddito[ripartizione])
+    quinto = _estrai(rng, _reddito_nel_target(distribuzioni, ripartizione, filtro))
     return Profilo(0, eta, fascia, sesso, ripartizione, quinto, posizione)
 
 
