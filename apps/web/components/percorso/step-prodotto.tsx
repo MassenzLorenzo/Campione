@@ -86,6 +86,7 @@ export function StepProdotto({ testId, iniziali, immagineUrl, salva, avanza }: S
     mode: "onTouched",
     resolver: resolverScheda(immagineUrl),
   });
+  // Con defaultValues completi, useWatch restituisce sempre tutti i campi.
   const valori = useWatch({ control }) as ValoriScheda;
   const chiave = chiaveBozza(testId ?? "nuovo");
 
@@ -136,11 +137,13 @@ export function StepProdotto({ testId, iniziali, immagineUrl, salva, avanza }: S
     const esito = verificaScheda(dati, immagineUrl);
     if (!esito.valida) return;
     setErroreAvanti(null);
+    // Se Avanti riesce, la server action cambia pagina e il codice dopo `await` non gira:
+    // la bozza si cancella prima e si riscrive solo se il salvataggio non va a buon fine.
+    window.localStorage.removeItem(chiave);
     avvia(async () => {
       const risultato = await avanza(esito.prodotto);
-      if (risultato.salvato) {
-        window.localStorage.removeItem(chiave);
-      } else {
+      if (!risultato.salvato) {
+        window.localStorage.setItem(chiave, scriviBozza(dati));
         setErroreAvanti(risultato.messaggio);
       }
     });

@@ -44,7 +44,7 @@ async function chiama<T>(url: string, metodo: "POST" | "PUT", corpo: ProdottoInp
   } catch {
     return { esito: "errore", messaggio: MESSAGGIO_RISPOSTA_STRANA };
   }
-  // The API contract guarantees the shape; checking the id is enough to catch a wrong server.
+  // La forma è garantita dal contratto API: controllare l'id basta a scoprire un server sbagliato.
   return eOggettoConId(body)
     ? { esito: "ok", dati: body as T }
     : { esito: "errore", messaggio: MESSAGGIO_RISPOSTA_STRANA };
