@@ -41,7 +41,7 @@ Per il modello di embedding (`paraphrase-multilingual-MiniLM-L12-v2`, licenza Ap
 | **Provider dei modelli (LLM)** | Commenti dei clienti simulati | **Da decidere** | **Da decidere** | Scelta in MOT-01 (#7). Requisiti nel §4 |
 | **Embedding** | Da commento a voto 1–5 (metodo SSR) | Sul nostro server, quindi la regione dell'hosting dell'API | Non serve: nessun servizio esterno | Deciso nell'ADR 0003 |
 | **Accesso con email** | Login degli utenti | **Da decidere** | **Da decidere** | Scelta in APP-01 (#11). L'ADR 0005 cita Supabase Auth come possibilità |
-| **Prolific** | Reclutare persone vere per le interviste (VAL-04, #60) | **Da verificare** | Prolific dichiara di non firmare un DPA (§5) | Da usare solo dopo VAL-04 |
+| **Prolific** | Reclutare persone vere per le interviste (VAL-04, #60) | **Da verificare** | **Da verificare** (§5) | Da usare solo dopo VAL-04 |
 
 Anche quando funzioni e database sono in UE, log, analisi e assistenza dei fornitori statunitensi possono passare dagli Stati Uniti: **da verificare** nell'elenco dei sub-responsabili di ciascun fornitore prima della beta.
 
@@ -113,9 +113,9 @@ Cosa riporta la review della direzione (STR-01, #41), con fonti consultate il 16
 
 | Punto | Cosa risulta | Stato |
 |---|---|---|
-| **DPA** | Prolific dichiara di essere titolare autonomo dei dati degli account e di non trattare dati per conto dei ricercatori: per questo **non firma un DPA** (art. 28). Fa eccezione uno strumento in prova per sondaggi dentro la piattaforma | Verificato tramite ricerca sulla [guida di Prolific su protezione dei dati](https://researcher-help.prolific.com/en/articles/445118-data-protection-and-privacy) e sulla [pagina legale](https://www.prolific.com/privacy-and-legal). Alcune università segnalano che Prolific non accetta i loro accordi sui dati ([University of Washington](https://www.engr.washington.edu/mycoe/research/resources/recruitment-marketplaces/prolific)) |
+| **DPA** | Secondo la guida di Prolific, la maggior parte degli studi gira su piattaforme esterne di questionari: le risposte stanno lì e Prolific in genere non le vede né le conserva. Per i sondaggi brevi dentro la piattaforma, invece, Prolific tratta le risposte per conto del ricercatore. Il ricercatore può essere titolare del trattamento. La University of Washington riporta che Prolific non ha firmato il suo accordo sui dati | Letti da Lorenzo nella review: [guida di Prolific su protezione dei dati](https://researcher-help.prolific.com/en/articles/445118-data-protection-and-privacy) e [University of Washington](https://www.engr.washington.edu/mycoe/research/resources/recruitment-marketplaces/prolific). La [pagina legale](https://www.prolific.com/privacy-and-legal) rimanda solo all'Handbook su Notion. **Da verificare** se Prolific firma un DPA con un'azienda: da chiedere a Prolific o da cercare nell'Handbook ("More Data Protection Information") |
 | **Chi è titolare delle risposte** | Il ricercatore, cioè Campione o il cliente che commissiona lo studio: **da decidere** chi dei due | Da decidere |
-| **Dati ricevuti** | Risposte collegate a un codice Prolific, senza nomi o email. Sono dati **pseudonimi**, quindi ancora dati personali per il GDPR | Verificato tramite ricerca (stessa guida) |
+| **Dati ricevuti** | Risposte collegate a un codice Prolific, senza nomi o email. Sono dati **pseudonimi**, quindi ancora dati personali per il GDPR | **Da verificare** nella guida di Prolific o nell'Handbook |
 | **Consenso e informativa ai partecipanti** | Tocca al ricercatore: informativa prima della raccolta, base giuridica, eventuali trasferimenti fuori UE | Da fare (§6.2) |
 | **Regione dei dati** | Dove Prolific conserva i dati | **Da verificare** |
 
