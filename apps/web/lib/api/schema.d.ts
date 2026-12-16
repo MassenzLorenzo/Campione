@@ -55,7 +55,11 @@ export interface paths {
         get: operations["leggi_test_test__test_id__get"];
         put?: never;
         post?: never;
-        delete?: never;
+        /**
+         * Cancella Test
+         * @description Cancella il test e tutto quello che contiene (prodotto, target, run, scenari).
+         */
+        delete: operations["cancella_test_test__test_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -699,13 +703,6 @@ export interface operations {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
-            /** @description Non ancora disponibile */
-            501: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
         };
     };
     leggi_test_test__test_id__get: {
@@ -728,6 +725,13 @@ export interface operations {
                     "application/json": components["schemas"]["Test"];
                 };
             };
+            /** @description Test non trovato */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             /** @description Validation Error */
             422: {
                 headers: {
@@ -737,12 +741,41 @@ export interface operations {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
-            /** @description Non ancora disponibile */
-            501: {
+        };
+    };
+    cancella_test_test__test_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                test_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Test non trovato */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
             };
         };
     };
@@ -770,6 +803,13 @@ export interface operations {
                     "application/json": components["schemas"]["Prodotto"];
                 };
             };
+            /** @description Test non trovato */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             /** @description Validation Error */
             422: {
                 headers: {
@@ -778,13 +818,6 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
-            };
-            /** @description Non ancora disponibile */
-            501: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };
