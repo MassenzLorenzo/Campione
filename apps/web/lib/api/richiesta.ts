@@ -22,20 +22,26 @@ export function indirizzoApiTest(testId: string, parte = ""): string {
   return `${apiUrl()}/test/${encodeURIComponent(testId)}${parte}`;
 }
 
-/** Le opzioni per mandare un corpo JSON con PUT. */
-export function putJson(corpo: unknown): RequestInit {
+/** Le opzioni per mandare un corpo JSON con PUT o POST. */
+export function putJson(corpo: unknown, method: "PUT" | "POST" = "PUT"): RequestInit {
   return {
-    method: "PUT",
+    method,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(corpo),
   };
 }
 
+/** Messaggi dedicati a codici di errore precisi, per esempio 422 per dati rifiutati. */
+export type MessaggiPerStato = Partial<Record<number, string>>;
+
 async function esitoDaRisposta<T>(
   risposta: Response,
   eValido: (body: unknown) => body is T,
+  messaggi: MessaggiPerStato,
 ): Promise<Esito<T>> {
   if (risposta.status === 404) return { esito: "non-trovato" };
+  const messaggio = messaggi[risposta.status];
+  if (messaggio !== undefined) return { esito: "errore", messaggio };
   if (!risposta.ok) return { esito: "errore", messaggio: MESSAGGIO_RISPOSTA_STRANA };
   const body: unknown = await risposta.json();
   return eValido(body)
@@ -47,6 +53,7 @@ export async function chiamaApi<T>(
   url: string,
   eValido: (body: unknown) => body is T,
   init: RequestInit = {},
+  messaggi: MessaggiPerStato = {},
 ): Promise<Esito<T>> {
   try {
     const risposta = await fetch(url, {
@@ -54,7 +61,7 @@ export async function chiamaApi<T>(
       cache: "no-store",
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
-    return await esitoDaRisposta(risposta, eValido);
+    return await esitoDaRisposta(risposta, eValido, messaggi);
   } catch {
     return { esito: "errore", messaggio: MESSAGGIO_NON_RAGGIUNGIBILE };
   }

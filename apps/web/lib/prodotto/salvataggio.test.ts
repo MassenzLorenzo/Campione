@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { statoDopoModifica, testoStato } from "./salvataggio";
+import { statoDopoModifica, statoDopoSalvataggio, testoStato } from "./salvataggio";
 import { VALORI_VUOTI, prodottoValido, type ValoriScheda } from "./scheda";
 
 const VALIDI: ValoriScheda = {
@@ -35,6 +35,31 @@ describe("statoDopoModifica", () => {
   it("salva quando la scheda cambia", () => {
     const stato = statoDopoModifica({ ...VALIDI, prezzo: "15" }, prodottoValido(VALIDI), null);
     expect(stato.tipo).toBe("da-salvare");
+  });
+});
+
+describe("statoDopoSalvataggio", () => {
+  const salvato = prodottoValido(VALIDI);
+  if (salvato === null) throw new Error("VALIDI deve essere una scheda valida");
+
+  it("cancella la bozza se il form è ancora uguale alla scheda salvata", () => {
+    expect(statoDopoSalvataggio(VALIDI, salvato, null)).toEqual({
+      stato: { tipo: "salvato" },
+      cancellaBozza: true,
+    });
+  });
+
+  it("tiene la bozza se l'utente ha cambiato la scheda durante il salvataggio", () => {
+    const dopo = statoDopoSalvataggio({ ...VALIDI, prezzo: "15" }, salvato, null);
+    expect(dopo.cancellaBozza).toBe(false);
+    expect(dopo.stato.tipo).toBe("da-salvare");
+  });
+
+  it("tiene la bozza se nel frattempo la scheda è diventata incompleta", () => {
+    expect(statoDopoSalvataggio({ ...VALIDI, nome: "" }, salvato, null)).toEqual({
+      stato: { tipo: "incompleta" },
+      cancellaBozza: false,
+    });
   });
 });
 

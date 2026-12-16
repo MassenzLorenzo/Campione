@@ -12,6 +12,7 @@ import { ESEMPI } from "@/lib/prodotto/esempi";
 import {
   ATTESA_SALVATAGGIO_MS,
   statoDopoModifica,
+  statoDopoSalvataggio,
   testoStato,
   type StatoSalvataggio,
 } from "@/lib/prodotto/salvataggio";
@@ -91,6 +92,10 @@ export function StepProdotto({ testId, iniziali, immagineUrl, salva, avanza }: S
   const chiave = chiaveBozza(testId ?? "nuovo");
 
   const ultimoSalvato = useRef<ProdottoInput | null>(prodottoValido(iniziali, immagineUrl));
+  // I valori del form adesso: servono a fine salvataggio, quando `valori` può essere già vecchio.
+  const valoriAttuali = useRef<ValoriScheda>(valori);
+  // Conta i salvataggi partiti: solo l'ultimo aggiorna stato e bozza.
+  const ultimaRichiesta = useRef(0);
   const [stato, setStato] = useState<StatoSalvataggio>({ tipo: "salvato" });
   const [erroreAvanti, setErroreAvanti] = useState<string | null>(null);
   const [inviando, avvia] = useTransition();
@@ -105,6 +110,7 @@ export function StepProdotto({ testId, iniziali, immagineUrl, salva, avanza }: S
 
   // A ogni modifica: bozza nel browser, poi salvataggio sull'API se la scheda è valida.
   useEffect(() => {
+    valoriAttuali.current = valori;
     window.localStorage.setItem(chiave, scriviBozza(valori));
     if (!salva) return;
 
@@ -113,15 +119,20 @@ export function StepProdotto({ testId, iniziali, immagineUrl, salva, avanza }: S
     if (prossimo.tipo !== "da-salvare") return;
 
     const timer = window.setTimeout(async () => {
+      const richiesta = ++ultimaRichiesta.current;
       setStato({ tipo: "in-corso" });
       const esito = await salva(prossimo.prodotto);
-      if (esito.salvato) {
-        ultimoSalvato.current = prossimo.prodotto;
-        window.localStorage.removeItem(chiave);
-        setStato({ tipo: "salvato" });
-      } else {
+      // Un salvataggio partito dopo questo ha già il suo esito, più recente.
+      if (richiesta !== ultimaRichiesta.current) return;
+      if (!esito.salvato) {
         setStato({ tipo: "errore", messaggio: esito.messaggio });
+        return;
       }
+      ultimoSalvato.current = prossimo.prodotto;
+      // Se l'utente ha modificato il form durante il salvataggio, la bozza resta.
+      const dopo = statoDopoSalvataggio(valoriAttuali.current, prossimo.prodotto, immagineUrl);
+      if (dopo.cancellaBozza) window.localStorage.removeItem(chiave);
+      setStato(dopo.stato);
     }, ATTESA_SALVATAGGIO_MS);
     return () => window.clearTimeout(timer);
   }, [valori, chiave, salva, immagineUrl]);

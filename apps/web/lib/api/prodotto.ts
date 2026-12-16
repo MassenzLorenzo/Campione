@@ -4,62 +4,33 @@
  */
 
 import { apiUrl } from "@/lib/api/indirizzo";
-import { MESSAGGIO_NON_RAGGIUNGIBILE, MESSAGGIO_RISPOSTA_STRANA } from "@/lib/api/test";
+import { chiamaApi, indirizzoApiTest, putJson, type Esito } from "@/lib/api/richiesta";
 import type { Prodotto, ProdottoInput, Test } from "@/lib/api/tipi";
-
-const TIMEOUT_MS = 5000;
 
 export const MESSAGGIO_SCHEDA_NON_VALIDA =
   "Il server non ha accettato la scheda: controlla i campi e riprova.";
 
-export type Esito<T> =
-  | { esito: "ok"; dati: T }
-  | { esito: "non-trovato" }
-  | { esito: "errore"; messaggio: string };
+/** Una scheda rifiutata dal server (422) va spiegata, non trattata come risposta strana. */
+const MESSAGGI = { 422: MESSAGGIO_SCHEDA_NON_VALIDA };
 
-function eOggettoConId(body: unknown): body is { id: string } {
+/**
+ * La forma è garantita dal contratto API: controllare l'id basta a scoprire un server sbagliato.
+ */
+function conId<T extends { id: string }>(body: unknown): body is T {
   return typeof body === "object" && body !== null && "id" in body && typeof body.id === "string";
-}
-
-async function chiama<T>(url: string, metodo: "POST" | "PUT", corpo: ProdottoInput): Promise<Esito<T>> {
-  let risposta: Response;
-  try {
-    risposta = await fetch(url, {
-      method: metodo,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(corpo),
-      cache: "no-store",
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    });
-  } catch {
-    return { esito: "errore", messaggio: MESSAGGIO_NON_RAGGIUNGIBILE };
-  }
-  if (risposta.status === 404) return { esito: "non-trovato" };
-  if (risposta.status === 422) return { esito: "errore", messaggio: MESSAGGIO_SCHEDA_NON_VALIDA };
-  if (!risposta.ok) return { esito: "errore", messaggio: MESSAGGIO_RISPOSTA_STRANA };
-
-  let body: unknown;
-  try {
-    body = await risposta.json();
-  } catch {
-    return { esito: "errore", messaggio: MESSAGGIO_RISPOSTA_STRANA };
-  }
-  // La forma è garantita dal contratto API: controllare l'id basta a scoprire un server sbagliato.
-  return eOggettoConId(body)
-    ? { esito: "ok", dati: body as T }
-    : { esito: "errore", messaggio: MESSAGGIO_RISPOSTA_STRANA };
 }
 
 /** POST /test: crea un test nuovo con la sua scheda prodotto. */
 export function creaTest(prodotto: ProdottoInput): Promise<Esito<Test>> {
-  return chiama<Test>(`${apiUrl()}/test`, "POST", prodotto);
+  return chiamaApi(`${apiUrl()}/test`, conId<Test>, putJson(prodotto, "POST"), MESSAGGI);
 }
 
 /** PUT /test/{id}/prodotto: sostituisce la scheda prodotto di un test. */
 export function modificaProdotto(testId: string, prodotto: ProdottoInput): Promise<Esito<Prodotto>> {
-  return chiama<Prodotto>(
-    `${apiUrl()}/test/${encodeURIComponent(testId)}/prodotto`,
-    "PUT",
-    prodotto,
+  return chiamaApi(
+    indirizzoApiTest(testId, "/prodotto"),
+    conId<Prodotto>,
+    putJson(prodotto),
+    MESSAGGI,
   );
 }
