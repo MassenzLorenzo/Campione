@@ -113,5 +113,9 @@ Far compilare il modulo a 2 persone (non del team, se possibile) e annotare per 
 
 Dopo la prova si corregge il modulo, si cancellano le 2 risposte di prova dal foglio e si annota qui sotto la data della prova.
 
+**Moduli creati il:** 2026-12-16. Sono due Google Form, A e B, ognuno con il suo foglio delle risposte, e sono stati verificati con una risposta di prova poi cancellata.
+
+I link **non sono nel repo**, perché il repo è pubblico: chiunque potrebbe compilare il modulo e sporcare i dati. Li ha chi ha creato i moduli e vanno condivisi solo nel canale del team.
+
 **Prova fatta il:** _(da compilare)_
 **Correzioni dopo la prova:** _(da compilare)_
