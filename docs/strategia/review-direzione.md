@@ -103,7 +103,7 @@ Con un modello economico il costo modelli per studio sta **sotto 1 $** nelle ipo
 | Voce | Studio 390 € (solo simulato) | Studio 1.490 € (20 interviste) |
 |---|---:|---:|
 | Modelli (ipotesi, modello economico) | < 1 € | < 1 € |
-| Prolific (20 × 15 min, ipotesi) | 0 € | ~53–80 € + IVA eventuale |
+| Prolific (20 × 15 min, ipotesi; costo reale in `prolific.md` §1.3 dopo la prova pilota di VAL-04) | 0 € | ~53–80 € + IVA eventuale |
 | Infrastruttura (Neon, Railway, Vercel) | ~0 € sul piano gratuito del prototipo | ~0 € |
 | Tempo del team | **ipotesi non quantificata**: 1–2 giornate per studio | **ipotesi non quantificata**: 2–4 giornate per studio (raccolta e pulizia interviste) |
 | **Margine lordo prima del tempo del team** | ~389 € | ~1.410 € |
