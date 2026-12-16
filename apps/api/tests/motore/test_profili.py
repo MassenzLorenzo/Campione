@@ -1,4 +1,4 @@
-from collections import Counter
+from collections import Counter, defaultdict
 
 import pytest
 
@@ -21,7 +21,7 @@ TOLLERANZA_PUNTI = 3.0
 def _quote_istat(indice: int, target: Target | None = None) -> dict[str, float]:
     pesi = pesi_strati(carica_distribuzioni(), target)
     totale = sum(pesi.values())
-    quote: Counter[str] = Counter()
+    quote: defaultdict[str, float] = defaultdict(float)
     for strato, persone in pesi.items():
         quote[strato[indice]] += persone
     return {k: 100 * v / totale for k, v in quote.items()}
