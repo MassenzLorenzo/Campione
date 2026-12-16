@@ -46,6 +46,25 @@ Postgres (UE)          Provider LLM + embedding (via llm/)
 | `risposta_reale` | righe importate da CSV (step 6), usate per la calibrazione |
 | `vendita_reale` | vendite inserite dopo il lancio (step 8) |
 
+### Schema nel database (INF-03)
+Modelli in `apps/api/db/models.py`, migrazioni Alembic in `apps/api/db/migrations/versions/`. `risposta_reale` e `vendita_reale` non esistono ancora: le aggiungono S6-01 e S8-01 con una migrazione nuova.
+
+Regole comuni: chiave `id` UUID, `created_at` e `updated_at` su ogni tabella, chiavi esterne con `ON DELETE CASCADE` verso `test` o `run_simulazione` (cancellare un test cancella tutto il resto). Tipi e stati sono testo con un vincolo `CHECK` sui valori ammessi, non enum di Postgres, così si cambiano con una migrazione semplice.
+
+| Tabella | Colonne principali | Vincoli |
+|---|---|---|
+| `test` | `nome`, `step_corrente`, `prezzo_scelto` | `step_corrente` tra 1 e 8 |
+| `prodotto` | `test_id`, `nome`, `categoria`, `descrizione`, `confezione`, `prezzo_indicativo` | uno per test; prezzo > 0 |
+| `target` | `test_id`, `filtri` (JSON, forma decisa da S2-01), `n_profili` | uno per test; `n_profili` > 0 |
+| `run_simulazione` | `test_id`, `tipo`, `stato`, `seed`, `modello`, `versione_prompt`, `costo_eur`, `errore` | `tipo`: compreresti, prezzo; `stato`: in_coda, in_corso, completata, fallita |
+| `risposta_simulata` | `run_id`, `profilo` (JSON, sintetico), `segmento`, `prezzo`, `commento`, `distribuzione` (5 valori), `classe` | `classe`: si, forse, no |
+| `risultato` | `run_id`, `segmento`, `prezzo`, `classe`, `quota`, `intervallo_basso`, `intervallo_alto`, `affidabilita`, `n_risposte` | `intervallo_basso ≤ quota ≤ intervallo_alto`, tutto tra 0 e 1; una riga per run, segmento, prezzo e classe |
+| `scenario` | `test_id`, `test_variante_id`, `nome`, `parametri` (JSON) | la variante resta se si cancella, il legame diventa vuoto |
+
+Quote e intervalli sono frazioni tra 0 e 1; i prezzi sono in euro con due decimali. `prezzo` è vuoto nelle run "Lo compreresti?" e pieno nelle run di pricing.
+
+Per cambiare lo schema: modifica `db/models.py`, poi `uv run alembic revision --autogenerate -m "cosa cambia"`, rileggi la migrazione generata e lancia `uv run alembic upgrade head`. Il test `test_models_match_migrations` fallisce se un modello cambia senza migrazione. Le migrazioni già in `main` non si modificano.
+
 ## Cosa resta fuori dal prototipo
 - Collegamento a Shopify, WooCommerce o Amazon (modalità "con storico").
 - Interviste automatiche su Prolific: nel prototipo le risposte vere si importano da CSV.
