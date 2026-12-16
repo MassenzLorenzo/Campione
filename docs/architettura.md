@@ -39,7 +39,7 @@ Postgres (UE)          Provider LLM + embedding (via llm/)
 | `test` | un percorso 1–8 di un utente, step corrente, prezzo scelto |
 | `prodotto` | scheda dello step 1 |
 | `target` | segmenti dello step 2 |
-| `run_simulazione` | tipo (compreresti, prezzo), stato, seed, modello, versione prompt, costo |
+| `run_simulazione` | tipo (compreresti, prezzo), stato, seed, modello, versione prompt, chiamate, token e costo |
 | `risposta_simulata` | profilo, commento, distribuzione 1–5, classe |
 | `risultato` | aggregati per run e segmento, con intervalli |
 | `scenario` | variante di un test con parametri cambiati (step 7) |
@@ -56,7 +56,7 @@ Regole comuni: chiave `id` UUID, `created_at` e `updated_at` su ogni tabella, ch
 | `test` | `nome`, `step_corrente`, `prezzo_scelto` | `step_corrente` tra 1 e 8 |
 | `prodotto` | `test_id`, `nome`, `categoria`, `descrizione`, `confezione`, `prezzo_indicativo`, `canale_vendita`, `immagine_url` | uno per test; prezzo > 0; `categoria`: food, beauty, altro (S1-01) |
 | `target` | `test_id`, `filtri` (JSON: `fasce_eta`, `sessi`, `ripartizioni`, `quinti_reddito`, liste vuote = tutti; S2-01), `n_profili` (clienti simulati del test: sempre 200, presi dentro il target con le proporzioni Istat, `motore/target.py`) | uno per test; `n_profili` > 0 |
-| `run_simulazione` | `test_id`, `tipo`, `stato`, `seed`, `modello`, `versione_prompt`, `costo_eur`, `errore` | `tipo`: compreresti, prezzo; `stato`: in_coda, in_corso, completata, fallita |
+| `run_simulazione` | `test_id`, `tipo`, `stato`, `seed`, `modello`, `versione_prompt`, `costo_eur`, `n_chiamate`, `token_input`, `token_output`, `costo_usd`, `errore` | `tipo`: compreresti, prezzo; `stato`: in_coda, in_corso, completata, fallita |
 | `risposta_simulata` | `run_id`, `profilo` (JSON, sintetico), `segmento`, `prezzo`, `commento`, `distribuzione` (5 valori), `classe` | `classe`: si, forse, no |
 | `risultato` | `run_id`, `segmento`, `prezzo`, `classe`, `quota`, `intervallo_basso`, `intervallo_alto`, `affidabilita`, `n_risposte` | `intervallo_basso ≤ quota ≤ intervallo_alto`, tutto tra 0 e 1; una riga per run, segmento, prezzo e classe |
 | `scenario` | `test_id`, `test_variante_id`, `nome`, `parametri` (JSON) | la variante resta se si cancella, il legame diventa vuoto |

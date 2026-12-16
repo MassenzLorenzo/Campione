@@ -87,6 +87,10 @@ class RunSimulazione(IdMixin, TimestampMixin, Base):
         CheckConstraint(_one_of("tipo", TIPI_RUN), name="tipo"),
         CheckConstraint(_one_of("stato", STATI_RUN), name="stato"),
         CheckConstraint("costo_eur >= 0", name="costo_non_negativo"),
+        CheckConstraint(
+            "n_chiamate >= 0 AND token_input >= 0 AND token_output >= 0 AND costo_usd >= 0",
+            name="uso_non_negativo",
+        ),
     )
 
     test_id: Mapped[uuid.UUID] = _test_fk()
@@ -96,6 +100,13 @@ class RunSimulazione(IdMixin, TimestampMixin, Base):
     modello: Mapped[str] = mapped_column(String(100))
     versione_prompt: Mapped[str] = mapped_column(String(50))
     costo_eur: Mapped[Decimal] = mapped_column(
+        Numeric(10, 4), default=Decimal(0), server_default="0"
+    )
+    # Model usage from llm.RunLedger.totals() (MOT-01). Cost in dollars, as in the price list.
+    n_chiamate: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    token_input: Mapped[int] = mapped_column(BigInteger, default=0, server_default="0")
+    token_output: Mapped[int] = mapped_column(BigInteger, default=0, server_default="0")
+    costo_usd: Mapped[Decimal] = mapped_column(
         Numeric(10, 4), default=Decimal(0), server_default="0"
     )
     errore: Mapped[str | None] = mapped_column(Text)
