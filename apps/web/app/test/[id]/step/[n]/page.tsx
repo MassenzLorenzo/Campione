@@ -6,6 +6,7 @@ import { Caricamento } from "@/components/percorso/caricamento";
 import { ErroreApi } from "@/components/percorso/errore-api";
 import { NavigazioneStep } from "@/components/percorso/navigazione-step";
 import { SchermataInArrivo } from "@/components/percorso/schermata-in-arrivo";
+import { ContenutoTarget } from "@/components/target/contenuto-target";
 import { leggiTest } from "@/lib/api/test";
 import {
   DESCRIZIONE_STEP,
@@ -46,7 +47,11 @@ async function Step({ params, searchParams }: Parametri) {
       <div className="mt-sezione grid gap-sezione lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <IntestazioneStep numero={numero} descrizione={DESCRIZIONE_STEP[numero]} />
         <div className="flex min-w-0 flex-col gap-6">
-          <SchermataInArrivo numero={numero} />
+          {numero === 2 ? (
+            <ContenutoTarget testId={id} />
+          ) : (
+            <SchermataInArrivo numero={numero} />
+          )}
         </div>
       </div>
       <NavigazioneStep

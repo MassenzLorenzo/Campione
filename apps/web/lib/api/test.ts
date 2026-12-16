@@ -3,21 +3,16 @@
  * Non lanciano mai: ogni problema diventa un esito con un messaggio in italiano.
  */
 
-import { apiUrl } from "@/lib/api/indirizzo";
+import { chiamaApi, indirizzoApiTest, putJson } from "@/lib/api/richiesta";
 import type { StepInput, Test } from "@/lib/api/tipi";
 import type { NumeroStep } from "@/lib/percorso";
 
-const TIMEOUT_MS = 5000;
+export { MESSAGGIO_NON_RAGGIUNGIBILE, MESSAGGIO_RISPOSTA_STRANA } from "@/lib/api/richiesta";
 
 export type EsitoTest =
   | { esito: "ok"; test: Test }
   | { esito: "non-trovato" }
   | { esito: "errore"; messaggio: string };
-
-export const MESSAGGIO_NON_RAGGIUNGIBILE =
-  "Non riusciamo a contattare il server di Campione. Riprova tra poco.";
-export const MESSAGGIO_RISPOSTA_STRANA =
-  "Il server ha risposto in un modo che non ci aspettavamo. Riprova tra poco.";
 
 function eTest(body: unknown): body is Test {
   return (
@@ -30,35 +25,14 @@ function eTest(body: unknown): body is Test {
   );
 }
 
-function indirizzo(testId: string, parte = ""): string {
-  return `${apiUrl()}/test/${encodeURIComponent(testId)}${parte}`;
-}
-
-async function esitoDaRisposta(risposta: Response): Promise<EsitoTest> {
-  if (risposta.status === 404) return { esito: "non-trovato" };
-  if (!risposta.ok) return { esito: "errore", messaggio: MESSAGGIO_RISPOSTA_STRANA };
-  const body: unknown = await risposta.json();
-  return eTest(body)
-    ? { esito: "ok", test: body }
-    : { esito: "errore", messaggio: MESSAGGIO_RISPOSTA_STRANA };
-}
-
 async function chiama(url: string, init: RequestInit = {}): Promise<EsitoTest> {
-  try {
-    const risposta = await fetch(url, {
-      ...init,
-      cache: "no-store",
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    });
-    return await esitoDaRisposta(risposta);
-  } catch {
-    return { esito: "errore", messaggio: MESSAGGIO_NON_RAGGIUNGIBILE };
-  }
+  const esito = await chiamaApi(url, eTest, init);
+  return esito.esito === "ok" ? { esito: "ok", test: esito.dati } : esito;
 }
 
 /** GET /test/{id}: il test con lo step più avanzato raggiunto. */
 export function leggiTest(testId: string): Promise<EsitoTest> {
-  return chiama(indirizzo(testId));
+  return chiama(indirizzoApiTest(testId));
 }
 
 /**
@@ -67,9 +41,5 @@ export function leggiTest(testId: string): Promise<EsitoTest> {
  */
 export function aggiornaStep(testId: string, step: NumeroStep): Promise<EsitoTest> {
   const corpo: StepInput = { step };
-  return chiama(indirizzo(testId, "/step"), {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(corpo),
-  });
+  return chiama(indirizzoApiTest(testId, "/step"), putJson(corpo));
 }
