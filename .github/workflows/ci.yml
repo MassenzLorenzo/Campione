@@ -62,7 +62,7 @@ jobs:
       - name: Tests
         run: uv run pytest
 
-      # Same image Railway deploys (INF-04): it must build, migrate an empty database and answer /health
+      # Same image the VPS runs (INF-04, ADR 0008): it must build, migrate an empty database and answer /health
       - name: Docker image starts
         run: |
           docker build -t campione-api .
@@ -70,6 +70,14 @@ jobs:
           for i in $(seq 1 30); do curl -fsS localhost:8001/health && exit 0; sleep 1; done
           docker logs api
           exit 1
+
+      # Files copied to the VPS (deploy/vps): the script passes shellcheck, the compose file is valid
+      - name: VPS deploy files
+        working-directory: deploy/vps
+        run: |
+          shellcheck aggiorna.sh
+          touch api.env
+          docker compose config --quiet
 
   web:
     name: web (eslint, tsc, build)

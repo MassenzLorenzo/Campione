@@ -36,7 +36,7 @@ Per il modello di embedding (`paraphrase-multilingual-MiniLM-L12-v2`, licenza Ap
 | Servizio | A cosa serve | Regione dei dati | Accordo sul trattamento dei dati (DPA) | Stato |
 |---|---|---|---|---|
 | **Vercel** | Hosting del web (`apps/web`) | Francoforte (`fra1`). La regione predefinita sarebbe Washington (`iad1`) | Il DPA di Vercel riguarda i piani Pro ed Enterprise. Per il piano gratuito (Hobby) non è chiaro | `fra1` impostato in INF-04 (#57, `docs/deploy.md`). Fonti: [regioni delle funzioni](https://vercel.com/docs/functions/configuring-functions/region), [DPA](https://vercel.com/legal/dpa). **Da decidere** il piano in base al DPA |
-| **Hosting dell'API** | API (`apps/api`) e worker delle simulazioni | **Da decidere** | **Da decidere** | La prova gratuita di Railway è scaduta: la scelta è di nuovo aperta. Se resta Railway: regione EU West, Amsterdam (`europe-west4-drams3a`), e DPA con le clausole contrattuali standard UE (decisione 2021/914), verificati tramite ricerca ([regioni](https://docs.railway.com/deployments/regions), [DPA](https://railway.com/legal/dpa)) |
+| **Hosting dell'API** | API (`apps/api`) e worker delle simulazioni | VPS di Aruba Cloud, data center DC1: **da confermare** nel pannello (si ritiene Arezzo, Italia) | **Da verificare** nelle condizioni di Aruba Cloud | Scelto nell'ADR `docs/decisions/0008-api-su-vps.md` al posto di Railway, la cui prova gratuita è scaduta. I segreti stanno solo sul server (`/opt/campione/api.env`) |
 | **Neon** | Database Postgres | AWS Francoforte (`aws-eu-central-1`) | **Da verificare** | Scelto nell'ADR `docs/decisions/0005-database-postgres-ue.md` |
 | **Provider dei modelli (LLM)** | Commenti dei clienti simulati | **Da decidere** | **Da decidere** | Scelta in MOT-01 (#7). Requisiti nel §4 |
 | **Embedding** | Da commento a voto 1–5 (metodo SSR) | Sul nostro server, quindi la regione dell'hosting dell'API | Non serve: nessun servizio esterno | Deciso nell'ADR 0003 |
@@ -171,7 +171,7 @@ Conseguenze per Campione:
 
 - [ ] Confermare l'esclusione di M5 e Amazon Reviews 2023 (§1.1).
 - [ ] Rileggere sulle pagine originali le fonti marcate "da verificare" (regole Kaggle M5, condizioni d'uso Amazon.it, versione CC BY-SA delle foto Open Food Facts, linee guida sull'articolo 50, regolamento di modifica dell'AI Act).
-- [ ] Scegliere l'hosting dell'API in UE, con DPA.
+- [ ] Hosting dell'API (ADR 0008): confermare il data center di Aruba e verificare il DPA.
 - [ ] Decidere il piano Vercel in base al DPA.
 - [ ] MOT-01: scegliere il provider dei modelli con i requisiti del §4 e completare la riga nella tabella del §2.
 - [ ] APP-01: scegliere il servizio di accesso e la regione.

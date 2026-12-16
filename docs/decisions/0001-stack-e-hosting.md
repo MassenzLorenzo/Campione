@@ -15,7 +15,7 @@ Prototipo in 4 settimane, team di dimensione variabile, budget quasi zero, dati 
 ## Decisione
 Opzione 1, in un monorepo:
 - `apps/web`: Next.js (App Router) + TypeScript + Tailwind, componenti shadcn/ui, grafici con Recharts. Hosting su Vercel, funzioni in regione UE.
-- `apps/api`: FastAPI, Python 3.12, gestione pacchetti con uv, SQLAlchemy 2 + Alembic, Pydantic. Hosting su Railway in regione UE.
+- `apps/api`: FastAPI, Python 3.12, gestione pacchetti con uv, SQLAlchemy 2 + Alembic, Pydantic. Hosting su Railway in regione UE (sostituito dall'ADR 0008: l'API gira sul VPS di Lorenzo).
 - Database: Postgres gestito con piano gratuito in UE (Neon o Supabase, da fissare in INF-03).
 - Simulazioni lunghe: tabella dei job e worker nello stesso servizio API. Niente Redis o code esterne finché non serve.
 - Modelli: un solo modulo `llm` con provider configurabile (MOT-01).

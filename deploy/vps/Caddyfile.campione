@@ -1,0 +1,6 @@
+# Blocco da aggiungere al Caddyfile del VPS (docs/deploy.md). Caddy ottiene da solo il
+# certificato HTTPS e passa le richieste al container dell'API, che sta sulla sua rete Docker.
+campione-api.lorenzomassenz.com {
+	encode zstd gzip
+	reverse_proxy campione-api:8000
+}

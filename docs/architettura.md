@@ -9,7 +9,7 @@ Browser
 apps/web  (Next.js su Vercel, UE)
   │  REST + OpenAPI, polling dello stato delle run
   ▼
-apps/api  (FastAPI su Railway, UE)
+apps/api  (FastAPI su un VPS Aruba, dietro Caddy: ADR 0008)
   ├── routers/      un modulo per step: prodotto, target, pricing, compreresti, margini, review, persone_vere, vendite
   ├── motore/       logica pura e testabile, senza HTTP né database
   │     ├── profili.py      panel italiano da Istat (DAT-01)
