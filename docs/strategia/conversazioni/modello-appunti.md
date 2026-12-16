@@ -34,7 +34,7 @@ Copiare questo file in `B-0X.md` (brand) o `A-0X.md` (agenzia). Non inserire nom
 
 ## Segnali di problema (non di soluzione)
 - Il problema esiste? Sì / No / Non chiaro
-- Quanto pesa (1–5): 
+- Quanto pesa (1–5):
 - Chi paga oggi per risolverlo e quanto:
 - Ha chiesto spontaneamente un test/servizio simile? Sì / No
 - Disponibile a un seguito? Sì / No (contatto fuori dal repo)
