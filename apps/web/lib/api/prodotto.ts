@@ -4,7 +4,12 @@
  */
 
 import { apiUrl } from "@/lib/api/indirizzo";
-import { MESSAGGIO_NON_RAGGIUNGIBILE, MESSAGGIO_RISPOSTA_STRANA } from "@/lib/api/test";
+import {
+  type Esito,
+  indirizzoApiTest,
+  MESSAGGIO_NON_RAGGIUNGIBILE,
+  MESSAGGIO_RISPOSTA_STRANA,
+} from "@/lib/api/richiesta";
 import type { Prodotto, ProdottoInput, Test } from "@/lib/api/tipi";
 
 const TIMEOUT_MS = 5000;
@@ -12,15 +17,14 @@ const TIMEOUT_MS = 5000;
 export const MESSAGGIO_SCHEDA_NON_VALIDA =
   "Il server non ha accettato la scheda: controlla i campi e riprova.";
 
-export type Esito<T> =
-  | { esito: "ok"; dati: T }
-  | { esito: "non-trovato" }
-  | { esito: "errore"; messaggio: string };
-
 function eOggettoConId(body: unknown): body is { id: string } {
   return typeof body === "object" && body !== null && "id" in body && typeof body.id === "string";
 }
 
+/**
+ * Come chiamaApi di richiesta.ts, ma con un messaggio dedicato al 422:
+ * una scheda rifiutata dal server va spiegata, non trattata come risposta strana.
+ */
 async function chiama<T>(url: string, metodo: "POST" | "PUT", corpo: ProdottoInput): Promise<Esito<T>> {
   let risposta: Response;
   try {
@@ -57,9 +61,5 @@ export function creaTest(prodotto: ProdottoInput): Promise<Esito<Test>> {
 
 /** PUT /test/{id}/prodotto: sostituisce la scheda prodotto di un test. */
 export function modificaProdotto(testId: string, prodotto: ProdottoInput): Promise<Esito<Prodotto>> {
-  return chiama<Prodotto>(
-    `${apiUrl()}/test/${encodeURIComponent(testId)}/prodotto`,
-    "PUT",
-    prodotto,
-  );
+  return chiama<Prodotto>(indirizzoApiTest(testId, "/prodotto"), "PUT", prodotto);
 }

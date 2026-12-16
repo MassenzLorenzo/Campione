@@ -228,7 +228,7 @@ export const scenariFinti = [
     nome: "Scenario C",
     descrizione: "Tubetto da 75 ml, solo 45–54 anni",
     prezzo: 16,
-    si: { valore: 35, intervallo: { min: 28, max: 42 }, affidabilita: { livello: "bassa", punteggio: 4 } },
+    si: { valore: 35, intervallo: { min: 28, max: 42 }, affidabilita: { livello: "bassa", punteggio: 3 } },
     pareggio_pezzi: { valore: 342, intervallo: { min: 328, max: 358 } },
     attuale: false,
   },

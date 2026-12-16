@@ -7,6 +7,7 @@ import { ErroreApi } from "@/components/percorso/errore-api";
 import { NavigazioneStep } from "@/components/percorso/navigazione-step";
 import { SchermataInArrivo } from "@/components/percorso/schermata-in-arrivo";
 import { ID_FORM_PRODOTTO, StepProdotto } from "@/components/percorso/step-prodotto";
+import { ContenutoTarget } from "@/components/target/contenuto-target";
 import { leggiTest } from "@/lib/api/test";
 import type { Test } from "@/lib/api/tipi";
 import {
@@ -35,6 +36,7 @@ function ContenutoStep({ test, numero }: { test: Test; numero: NumeroStep }) {
       />
     );
   }
+  if (numero === 2) return <ContenutoTarget testId={test.id} />;
   return <SchermataInArrivo numero={numero} />;
 }
 
