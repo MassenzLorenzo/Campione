@@ -30,6 +30,26 @@ export function statoDopoModifica(
   return { tipo: "da-salvare", prodotto: esito.prodotto };
 }
 
+/** Cosa fare quando un salvataggio sull'API è andato a buon fine. */
+export interface DopoSalvataggio {
+  stato: StatoSalvataggio;
+  /** La bozza del browser si cancella solo se non contiene modifiche non ancora salvate. */
+  cancellaBozza: boolean;
+}
+
+/**
+ * Confronta i valori del form adesso con la scheda appena salvata: se nel frattempo
+ * l'utente ha modificato qualcosa, la modifica non è salvata e la bozza va tenuta.
+ */
+export function statoDopoSalvataggio(
+  valoriAttuali: ValoriScheda,
+  salvato: ProdottoInput,
+  immagineUrl: string | null,
+): DopoSalvataggio {
+  const stato = statoDopoModifica(valoriAttuali, salvato, immagineUrl);
+  return { stato, cancellaBozza: stato.tipo === "salvato" };
+}
+
 /** Il testo accanto al form. `nuovoTest`: il test non esiste ancora sull'API. */
 export function testoStato(stato: StatoSalvataggio, nuovoTest: boolean): string {
   if (nuovoTest) {

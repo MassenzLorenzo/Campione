@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ProdottoInput } from "./tipi";
 import { MESSAGGIO_SCHEDA_NON_VALIDA, creaTest, modificaProdotto } from "./prodotto";
-import { MESSAGGIO_NON_RAGGIUNGIBILE, MESSAGGIO_RISPOSTA_STRANA } from "./test";
+import { MESSAGGIO_NON_RAGGIUNGIBILE, MESSAGGIO_RISPOSTA_STRANA } from "./richiesta";
 
 const PRODOTTO: ProdottoInput = {
   nome: "Crema",
