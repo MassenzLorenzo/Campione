@@ -4,7 +4,7 @@
  */
 
 import { apiUrl } from "@/lib/api/indirizzo";
-import { chiamaApi, indirizzoApiTest, putJson, type Esito } from "@/lib/api/richiesta";
+import { chiamaApi, indirizzoApiTest, corpoJson, type Esito } from "@/lib/api/richiesta";
 import type { Prodotto, ProdottoInput, Test } from "@/lib/api/tipi";
 
 export const MESSAGGIO_SCHEDA_NON_VALIDA =
@@ -22,7 +22,7 @@ function conId<T extends { id: string }>(body: unknown): body is T {
 
 /** POST /test: crea un test nuovo con la sua scheda prodotto. */
 export function creaTest(prodotto: ProdottoInput): Promise<Esito<Test>> {
-  return chiamaApi(`${apiUrl()}/test`, conId<Test>, putJson(prodotto, "POST"), MESSAGGI);
+  return chiamaApi(`${apiUrl()}/test`, conId<Test>, corpoJson(prodotto, "POST"), MESSAGGI);
 }
 
 /** PUT /test/{id}/prodotto: sostituisce la scheda prodotto di un test. */
@@ -30,7 +30,7 @@ export function modificaProdotto(testId: string, prodotto: ProdottoInput): Promi
   return chiamaApi(
     indirizzoApiTest(testId, "/prodotto"),
     conId<Prodotto>,
-    putJson(prodotto),
+    corpoJson(prodotto),
     MESSAGGI,
   );
 }

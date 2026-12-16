@@ -1,4 +1,5 @@
-Chiude #
+Closes #
+<!-- GitHub chiude la issue al merge solo con le parole inglesi (Closes, Fixes, Resolves). Se la PR copre solo una parte della issue, scrivi "Parte di #" e la issue resta aperta. -->
 
 ## Cosa cambia
 <!-- Due o tre righe. Se tocca l'interfaccia, uno screenshot o il link all'anteprima. -->

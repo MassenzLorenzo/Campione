@@ -23,7 +23,7 @@ export function indirizzoApiTest(testId: string, parte = ""): string {
 }
 
 /** Le opzioni per mandare un corpo JSON con PUT o POST. */
-export function putJson(corpo: unknown, method: "PUT" | "POST" = "PUT"): RequestInit {
+export function corpoJson(corpo: unknown, method: "PUT" | "POST" = "PUT"): RequestInit {
   return {
     method,
     headers: { "Content-Type": "application/json" },

@@ -13,5 +13,5 @@ Lavora sulla issue #$ARGUMENTS del repo.
 6. Implementa a piccoli passi, con commit chiari. Scrivi i test insieme al codice.
 7. Esegui lint, controllo dei tipi e test della parte toccata finché sono verdi.
 8. Esegui i controlli di `/prepara-review`.
-9. Fai push del branch e apri la PR in bozza con `gh pr create --draft`, compilando il modello della PR e scrivendo `Chiude #$ARGUMENTS`.
+9. Fai push del branch e apri la PR in bozza con `gh pr create --draft`, compilando il modello della PR e scrivendo `Closes #$ARGUMENTS` (GitHub riconosce solo le parole inglesi), oppure `Parte di #$ARGUMENTS` se la PR non soddisfa tutti i criteri "Fatto quando".
 10. Riassumi cosa hai fatto, cosa resta aperto e cosa deve controllare Lorenzo nella review.

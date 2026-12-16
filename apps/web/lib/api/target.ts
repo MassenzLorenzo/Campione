@@ -3,7 +3,7 @@
  * Non lanciano mai: ogni problema diventa un esito con un messaggio in italiano.
  */
 
-import { chiamaApi, indirizzoApiTest, putJson, type Esito } from "@/lib/api/richiesta";
+import { chiamaApi, indirizzoApiTest, corpoJson, type Esito } from "@/lib/api/richiesta";
 import type { Conteggio, Target, TargetInput } from "@/lib/api/tipi";
 
 export type EsitoTarget = Esito<Target>;
@@ -43,5 +43,5 @@ export function leggiTarget(testId: string): Promise<EsitoTarget> {
 
 /** PUT /test/{id}/target: salva il target e restituisce come si distribuiscono i profili. */
 export function aggiornaTarget(testId: string, scelta: TargetInput): Promise<EsitoTarget> {
-  return chiamaApi(indirizzoApiTest(testId, "/target"), eTarget, putJson(scelta));
+  return chiamaApi(indirizzoApiTest(testId, "/target"), eTarget, corpoJson(scelta));
 }
