@@ -119,6 +119,8 @@ Cosa riporta la review della direzione (STR-01, #41), con fonti consultate il 16
 | **Consenso e informativa ai partecipanti** | Tocca al ricercatore: informativa prima della raccolta, base giuridica, eventuali trasferimenti fuori UE | Da fare (§6.2) |
 | **Regione dei dati** | Dove Prolific conserva i dati | **Da verificare** |
 
+Aggiornamento VAL-04: secondo le pagine di Prolific riassunte dalla ricerca web, Prolific si dichiara titolare dei dati degli account e non responsabile per conto dei ricercatori, quindi senza DPA, tranne per lo strumento in beta per sondaggi brevi. **Da verificare**: dettagli e domande per Prolific in `docs/strategia/prolific.md` §4.
+
 Conseguenze per Campione:
 - nel CSV dello step 6 **non va salvato il codice Prolific**: si sostituisce con un numero progressivo prima dell'import, così le risposte nel nostro database diventano anonime (CLAUDE.md: niente dati personali reali);
 - i questionari girano su un nostro strumento o su uno strumento esterno con DPA: va scelto in VAL-04.
