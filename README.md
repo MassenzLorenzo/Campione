@@ -54,7 +54,7 @@ Apri http://localhost:3000: la home dice se l'API è raggiungibile.
 ### Controlli prima di una PR
 ```bash
 cd apps/api && uv run ruff check . && uv run ruff format --check . && uv run mypy . && uv run pytest
-cd apps/web && npm run lint && npx tsc --noEmit && npm run build
+cd apps/web && npm run lint && npx tsc --noEmit && npm test && npm run build
 ```
 
 ### Spegnere tutto
