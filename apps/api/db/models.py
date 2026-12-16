@@ -87,11 +87,17 @@ class RunSimulazione(IdMixin, TimestampMixin, Base):
         CheckConstraint(_one_of("tipo", TIPI_RUN), name="tipo"),
         CheckConstraint(_one_of("stato", STATI_RUN), name="stato"),
         CheckConstraint("costo_eur >= 0", name="costo_non_negativo"),
+        CheckConstraint("avanzamento BETWEEN 0 AND 100", name="avanzamento"),
+        CheckConstraint("profili_falliti >= 0", name="profili_falliti_non_negativo"),
     )
 
     test_id: Mapped[uuid.UUID] = _test_fk()
     tipo: Mapped[str] = mapped_column(String(20))
-    stato: Mapped[str] = mapped_column(String(20), default="in_coda", server_default="in_coda")
+    stato: Mapped[str] = mapped_column(
+        String(20), default="in_coda", server_default="in_coda", index=True
+    )
+    avanzamento: Mapped[float] = mapped_column(Float, default=0.0, server_default="0")
+    profili_falliti: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     seed: Mapped[int] = mapped_column(BigInteger)
     modello: Mapped[str] = mapped_column(String(100))
     versione_prompt: Mapped[str] = mapped_column(String(50))

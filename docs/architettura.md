@@ -56,7 +56,7 @@ Regole comuni: chiave `id` UUID, `created_at` e `updated_at` su ogni tabella, ch
 | `test` | `nome`, `step_corrente`, `prezzo_scelto` | `step_corrente` tra 1 e 8 |
 | `prodotto` | `test_id`, `nome`, `categoria`, `descrizione`, `confezione`, `prezzo_indicativo`, `canale_vendita`, `immagine_url` | uno per test; prezzo > 0; `categoria`: food, beauty, altro (S1-01) |
 | `target` | `test_id`, `filtri` (JSON: `fasce_eta`, `sessi`, `ripartizioni`, `quinti_reddito`, liste vuote = tutti; S2-01), `n_profili` (clienti simulati del test: sempre 200, presi dentro il target con le proporzioni Istat, `motore/target.py`) | uno per test; `n_profili` > 0 |
-| `run_simulazione` | `test_id`, `tipo`, `stato`, `seed`, `modello`, `versione_prompt`, `costo_eur`, `errore` | `tipo`: compreresti, prezzo; `stato`: in_coda, in_corso, completata, fallita |
+| `run_simulazione` | `test_id`, `tipo`, `stato`, `avanzamento`, `profili_falliti`, `seed`, `modello`, `versione_prompt`, `costo_eur`, `errore` | `tipo`: compreresti, prezzo; `stato`: in_coda, in_corso, completata, fallita; `avanzamento` tra 0 e 100 |
 | `risposta_simulata` | `run_id`, `profilo` (JSON, sintetico), `segmento`, `prezzo`, `commento`, `distribuzione` (5 valori), `classe` | `classe`: si, forse, no |
 | `risultato` | `run_id`, `segmento`, `prezzo`, `classe`, `quota`, `intervallo_basso`, `intervallo_alto`, `affidabilita`, `n_risposte` | `intervallo_basso ≤ quota ≤ intervallo_alto`, tutto tra 0 e 1; una riga per run, segmento, prezzo e classe |
 | `scenario` | `test_id`, `test_variante_id`, `nome`, `parametri` (JSON) | la variante resta se si cancella, il legame diventa vuoto |
@@ -64,6 +64,14 @@ Regole comuni: chiave `id` UUID, `created_at` e `updated_at` su ogni tabella, ch
 Quote e intervalli sono frazioni tra 0 e 1; i prezzi sono in euro con due decimali. `prezzo` è vuoto nelle run "Lo compreresti?" e pieno nelle run di pricing.
 
 Per cambiare lo schema: modifica `db/models.py`, poi `uv run alembic revision --autogenerate -m "cosa cambia"`, rileggi la migrazione generata e lancia `uv run alembic upgrade head`. Il test `test_models_match_migrations` fallisce se un modello cambia senza migrazione. Le migrazioni già in `main` non si modificano.
+
+## Simulazioni in background (MOT-03)
+La tabella `run_simulazione` fa da coda; non ci sono code esterne.
+- Un endpoint mette la run in coda con `jobs.coda.crea_run`, fa il commit e risponde subito con l'id (regola 3).
+- Il worker (`jobs/worker.py`) parte con l'API: `JOBS_CONCORRENZA` cicli prendono le run `in_coda` (`FOR UPDATE SKIP LOCKED`, quindi mai due volte la stessa) e le eseguono in un thread.
+- Ogni tipo di run ha un esecutore (`jobs/esecutore.py`, registro `ESECUTORI`) in tre parti: `prepara` legge dal database e restituisce i lavori (uno per profilo e ripetizione), `esegui` fa un lavoro senza database, `concludi` salva i risultati. Un lavoro che fallisce viene contato in `profili_falliti` e saltato; se riesce meno di metà dei lavori la run fallisce.
+- L'avanzamento si salva dopo ogni lavoro e arriva a 100 solo quando i risultati sono salvati. Il frontend lo legge con `GET /run/{id}` ogni 2 secondi.
+- Al riavvio le run rimaste `in_corso` diventano `fallita` con un messaggio che chiede di rilanciarle; anche fermando l'API la run in corso si interrompe al lavoro successivo. Questo presuppone una sola istanza dell'API, come nel deploy del prototipo.
 
 ## Contratto API
 Il contratto tra `apps/api` e `apps/web` sono gli schemi Pydantic in `apps/api/schemas/` (CTR-01). Da lì escono l'OpenAPI e i tipi TypeScript, così frontend e backend lavorano in parallelo.
