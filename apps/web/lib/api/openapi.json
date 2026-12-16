@@ -56,9 +56,6 @@
               }
             }
           },
-          "501": {
-            "description": "Non ancora disponibile"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -101,8 +98,45 @@
               }
             }
           },
-          "501": {
-            "description": "Non ancora disponibile"
+          "404": {
+            "description": "Test non trovato"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "1 · prodotto"
+        ],
+        "summary": "Cancella Test",
+        "description": "Cancella il test e tutto quello che contiene (prodotto, target, run, scenari).",
+        "operationId": "cancella_test_test__test_id__delete",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Test non trovato"
           },
           "422": {
             "description": "Validation Error",
@@ -156,8 +190,8 @@
               }
             }
           },
-          "501": {
-            "description": "Non ancora disponibile"
+          "404": {
+            "description": "Test non trovato"
           },
           "422": {
             "description": "Validation Error",
