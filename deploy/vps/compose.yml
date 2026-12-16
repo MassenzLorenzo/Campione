@@ -1,0 +1,41 @@
+# API di Campione sul VPS (INF-04, ADR 0008).
+# Sul server vive in /opt/campione insieme a:
+#   aggiorna.sh  lo script che la aggiorna (lo lancia GitHub Actions dopo ogni merge su main);
+#   api.env      i segreti dell'API, per esempio DATABASE_URL: esiste solo sul server;
+#   .env         API_TAG (il commit in produzione, lo scrive aggiorna.sh) e CADDY_NETWORK.
+# L'API non apre porte: la raggiunge solo Caddy, attraverso la sua rete Docker.
+name: campione
+
+services:
+  api:
+    image: ghcr.io/massenzlorenzo/campione-api:${API_TAG:-latest}
+    container_name: campione-api
+    env_file:
+      - path: api.env
+        required: true
+    environment:
+      PORT: "8000"
+    restart: unless-stopped
+    # Il VPS ospita anche altri servizi: l'API non può prendersi tutta la memoria.
+    mem_limit: ${API_MEMORIA:-1g}
+    networks: [caddy]
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  caddy:
+    external: true
+    name: ${CADDY_NETWORK:-infrastruttura_default}
