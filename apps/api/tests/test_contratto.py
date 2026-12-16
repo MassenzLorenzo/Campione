@@ -36,11 +36,12 @@ ENDPOINT_DEL_CONTRATTO: list[tuple[str, str, dict[str, Any] | None, str]] = [
     ("GET", "/test/t1/review", None, "S7-01"),
     ("POST", "/test/t1/scenari", {"nome": "Scenario B", "prezzo": 12}, "S7-02"),
     ("GET", "/test/t1/scenari", None, "S7-02"),
-    ("GET", "/run/r1", None, "MOT-03"),
 ]
 
-# Già implementati: hanno i loro test (tests/test_prodotto.py, tests/test_target.py).
+# Già implementati: hanno i loro test (tests/test_prodotto.py, tests/test_target.py,
+# tests/jobs/test_endpoint_run.py).
 PATH_IMPLEMENTATI = {
+    "/run/{run_id}",
     "/test",
     "/test/{test_id}",
     "/test/{test_id}/prodotto",
@@ -61,10 +62,7 @@ def test_endpoint_non_ancora_implementati_rispondono_501(
 
 def test_ogni_path_del_contratto_e_coperto_dai_test() -> None:
     paths = set(app.openapi()["paths"]) - {"/health"}
-    covered = {
-        p.replace("/test/t1", "/test/{test_id}").replace("/run/r1", "/run/{run_id}")
-        for _, p, _, _ in ENDPOINT_DEL_CONTRATTO
-    }
+    covered = {p.replace("/test/t1", "/test/{test_id}") for _, p, _, _ in ENDPOINT_DEL_CONTRATTO}
 
     assert paths == covered | PATH_IMPLEMENTATI
 

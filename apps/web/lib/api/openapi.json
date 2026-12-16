@@ -831,8 +831,8 @@
               }
             }
           },
-          "501": {
-            "description": "Non ancora disponibile"
+          "404": {
+            "description": "Simulazione non trovata."
           },
           "422": {
             "description": "Validation Error",
