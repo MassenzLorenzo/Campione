@@ -29,3 +29,22 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
+
+
+class CorsSettings(BaseSettings):
+    """Domini del sito che possono chiamare l'API dal browser.
+
+    Oggi il sito chiama l'API solo dal server di Next.js, quindi di default è tutto chiuso.
+    `CORS_ORIGINS`: domini separati da virgola. `CORS_ORIGIN_REGEX`: per le anteprime di
+    Vercel, che cambiano indirizzo a ogni PR. Separate da `Settings` perché non servono
+    al database: l'app si avvia anche senza.
+    """
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    cors_origins: str = ""
+    cors_origin_regex: str | None = None
+
+    @property
+    def origins(self) -> list[str]:
+        return [o.strip().rstrip("/") for o in self.cors_origins.split(",") if o.strip()]
