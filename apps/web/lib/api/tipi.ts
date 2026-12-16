@@ -17,6 +17,7 @@ export type ProdottoInput = Schemi["ProdottoInput"];
 export type Prodotto = Schemi["Prodotto"];
 export type Test = Schemi["Test"];
 export type PrezzoSceltoInput = Schemi["PrezzoSceltoInput"];
+export type StepInput = Schemi["StepInput"];
 
 export type TargetInput = Schemi["TargetInput"];
 export type Target = Schemi["Target"];

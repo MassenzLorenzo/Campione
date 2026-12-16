@@ -2,7 +2,17 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from config import CorsSettings
-from routers import compreresti, health, margini, pricing, prodotto, review, run, target
+from routers import (
+    compreresti,
+    health,
+    margini,
+    percorso,
+    pricing,
+    prodotto,
+    review,
+    run,
+    target,
+)
 
 
 def create_app(cors: CorsSettings | None = None) -> FastAPI:
@@ -10,6 +20,7 @@ def create_app(cors: CorsSettings | None = None) -> FastAPI:
     _add_cors(app, cors or CorsSettings())
     app.include_router(health.router)
     app.include_router(prodotto.router)
+    app.include_router(percorso.router)
     app.include_router(target.router)
     app.include_router(pricing.router)
     app.include_router(compreresti.router)

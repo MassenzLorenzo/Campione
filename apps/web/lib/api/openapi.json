@@ -262,6 +262,65 @@
         }
       }
     },
+    "/test/{test_id}/step": {
+      "put": {
+        "tags": [
+          "percorso"
+        ],
+        "summary": "Aggiorna Step",
+        "description": "Salva lo step raggiunto con Avanti. Si avanza di uno step alla volta.",
+        "operationId": "aggiorna_step_test__test_id__step_put",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StepInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Test"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Test non trovato"
+          },
+          "409": {
+            "description": "Si può avanzare di un solo step alla volta"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/test/{test_id}/target": {
       "put": {
         "tags": [
@@ -1608,6 +1667,22 @@
           "affidabilita"
         ],
         "title": "ScenarioVolume"
+      },
+      "StepInput": {
+        "properties": {
+          "step": {
+            "type": "integer",
+            "maximum": 8.0,
+            "minimum": 1.0,
+            "title": "Step",
+            "description": "Step raggiunto con Avanti"
+          }
+        },
+        "type": "object",
+        "required": [
+          "step"
+        ],
+        "title": "StepInput"
       },
       "Target": {
         "properties": {

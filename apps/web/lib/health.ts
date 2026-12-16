@@ -1,11 +1,8 @@
-const DEFAULT_API_URL = "http://localhost:8000";
+import { apiUrl } from "@/lib/api/indirizzo";
+
 const HEALTH_TIMEOUT_MS = 3000;
 
 export type ApiHealth = "ok" | "non-raggiungibile";
-
-function apiUrl(): string {
-  return process.env.API_URL ?? DEFAULT_API_URL;
-}
 
 function isHealthyBody(body: unknown): boolean {
   return typeof body === "object" && body !== null && "status" in body && body.status === "ok";

@@ -44,6 +44,7 @@ PATH_IMPLEMENTATI = {
     "/test",
     "/test/{test_id}",
     "/test/{test_id}/prodotto",
+    "/test/{test_id}/step",
     "/test/{test_id}/target",
 }
 
